@@ -650,11 +650,11 @@ class online_learning_hal(base_learning_hal):
             self.input_g = np.vstack((self.input_d, self.input_e))
             self.input_h, self.input_i = np.array_split(self.input_f, 2, 0)
 
-            self.input_a, self.input_b, self.input_c = np.array_split(self.input_test, 3, 0)
-            self.input_d = np.vstack((self.input_a, self.input_b))
-            self.input_e, self.input_f = np.array_split(self.input_c, 2, 0)
-            self.input_g = np.vstack((self.input_d, self.input_e))
-            self.input_h, self.input_i = np.array_split(self.input_f, 2, 0)
+            self.output_a, self.output_b, self.output_c = np.array_split(self.output_test, 3, 0)
+            self.output_d = np.vstack((self.output_a, self.output_b))
+            self.output_e, self.output_f = np.array_split(self.output_c, 2, 0)
+            self.output_g = np.vstack((self.output_d, self.output_e))
+            self.output_h, self.output_i = np.array_split(self.output_f, 2, 0)
 
             self.input_tr = self.input_g
             self.output_tr = self.output_g

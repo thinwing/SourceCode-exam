@@ -226,7 +226,7 @@ def data_integrate_CQR(data_path, method, loss, gamma, trial=config.trial):
     cov_db_temp = np.zeros([trial, 3])
     cov_db_interval = np.zeros([3, 2])
     #input_neo = np.zeros([trial,config.Iter_CQR])
-    neo = int(config.Iter/6)
+    neo = int(config.Iter/9)
     input_neo = np.zeros([trial,neo])
 
     alpha_rel = 0.95
@@ -381,7 +381,7 @@ def data_integrate_CQRhal(data_path, method, loss, gamma, trial=config.trial):
     cov_db_temp = np.zeros([trial, 3])
     cov_db_interval = np.zeros([3, 2])
     #input_neo = np.zeros([trial,config.Iter_CQR])
-    neo = int(config.Iter/6)
+    neo = int(config.Iter/9)
     input_neo = np.zeros([trial,neo])
 
     alpha_rel = 0.95

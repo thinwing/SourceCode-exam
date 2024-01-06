@@ -54,12 +54,13 @@ def outlier_create_hal(input, output_true, noise_real, outlier_type):
     
     output_noise = output
     Iter = config.Iter
-    size = int(0.05*Iter)
+    size = int(0.04*Iter)
         
     if outlier_type == 'sparse':
         arr = np.random.choice(Iter, size=size, replace=False)
         arr1, arr2 = np.array_split(arr, 2, 0)
         zero = np.zeros((4500, 1))
+        print(len(arr1))
         for s in arr1:
             #zero[s] =  np.random.randint(10, 101)
             zero[s] =  np.sqrt(1000) * np.abs(np.random.randn())

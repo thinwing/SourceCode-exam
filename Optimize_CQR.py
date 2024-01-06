@@ -182,8 +182,11 @@ class online_learning(base_learning):
             #キャリブレーションセットで適合性スコア計算
             self.func_low_c = self.func_calib[0].T
             self.func_high_c = self.func_calib[1].T
+            print(self.output_ca)
+            print(self.func_high_c.reshape(-1, 1))
             self.scores_c = np.maximum(self.output_ca - self.func_high_c.reshape(-1, 1), self.func_low_c.reshape(-1, 1) - self.output_ca)
             self.confQuantAdapt_c = np.percentile(self.scores_c, config.alpha_range * 100)
+            print(self.confQuantAdapt_c)
             #print('pray')
             #print(self.scores_c)
             #print(config.alpha_range)
@@ -743,10 +746,13 @@ class online_learning_hal(base_learning_hal):
             #キャリブレーションセットで適合性スコア計算
             self.func_low_c = self.func_calib[0].T
             self.func_high_c = self.func_calib[1].T
+            self.func_hi=self.func_high_c.reshape(-1, 1)
+            print(self.output_ca.shape)
+            print(self.func_hi.shape)
             self.scores_c = np.maximum(self.output_ca - self.func_high_c.reshape(-1, 1), self.func_low_c.reshape(-1, 1) - self.output_ca)
             self.confQuantAdapt_c = np.percentile(self.scores_c, config.alpha_range * 100)
+            print(self.confQuantAdapt_c)
             self.X_c = np.full([len(self.scores_c), 1], self.confQuantAdapt_c)
-
             #テストセットでカーネル計算
             self.test_vector = ol_tr.kernel_vector(self.input_te)
             #テストセットで区間構築

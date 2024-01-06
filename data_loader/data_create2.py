@@ -64,6 +64,10 @@ def dt_create(Iter, input_dim):
 
     if Iter % 2 == 0:
         inputa, inputb = np.array_split(input_train, 2, 0)
+        #inputA, inputB, inputC = np.array_split(input_train, 3, 0)
+        #inputa = inputA
+        #inputb = np.vstack((inputB, inputC))
+        
     else:
         print('Make Iter divisible by 2.')
         exit

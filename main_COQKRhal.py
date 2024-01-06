@@ -3,6 +3,9 @@ import data as dt
 import optimize
 import Optimize_CQR
 import Optimize_CQR2
+import optimize_cqr3
+import optimize_cqr4
+import optimize_cqr5
 from integrate import data_integrate as integrate
 from integrate import data_integrate_CQRhal as integrate_CQR
 from algorithms.online.gradient_descent import online_learning as grad
@@ -67,7 +70,7 @@ elif config.optimize_flag == 'custom':
     for noise_type in config.noise_types:
         for outlier_type in config.outlier_types:
             #for outlier_rate in config.outlier_rate:
-                outlier_rate = 0.05
+                outlier_rate = 0.04
                 with open('log5.txt', 'a') as f:
                     f.write('\nhal')
                     f.write('\nnoise_type : ' + str(noise_type))
@@ -102,8 +105,10 @@ elif config.optimize_flag == 'custom':
                                 learn.save()
                                 
                             elif eval('address.' + str(method))['processing'] == 'online':
-                                learn = Optimize_CQR.online_learning_hal(observation=observation, noise=noise, data=data, alpha=alpha, method=eval('address.' + str(method)), trial=i+1, outlier_rate=outlier_rate)
-                                grd = Optimize_CQR.gtCQR(data_path=learn.data_path, observation=observation, noise=noise, data=data, alpha=alpha)
+                                #learn = Optimize_CQR.online_learning_hal(observation=observation, noise=noise, data=data, alpha=alpha, method=eval('address.' + str(method)), trial=i+1, outlier_rate=outlier_rate)
+                                #grd = Optimize_CQR.gtCQR(data_path=learn.data_path, observation=observation, noise=noise, data=data, alpha=alpha)
+                                learn = optimize_cqr3.online_learning_hal(observation=observation, noise=noise, data=data, alpha=alpha, method=eval('address.' + str(method)), trial=i+1, outlier_rate=outlier_rate)
+                                grd = optimize_cqr3.gtCQR(data_path=learn.data_path, observation=observation, noise=noise, data=data, alpha=alpha)
                                 grd_truth = grd[1]
                                 
                                 #truth_path = 'exp_data/dim=1/linear_expansion/sparse/outlier_rate=0.05/Iter=3000/trial=' + str(i+1) + '/outlier.npz'
