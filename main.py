@@ -73,7 +73,7 @@ elif config.optimize_flag == 'custom':
     for noise_type in config.noise_types:
         for outlier_type in config.outlier_types:
             #for outlier_rate in config.outlier_rate:
-                outlier_rate = 0.05
+                outlier_rate = config.outlier_rate
                 with open('log.txt', 'a') as f:
                     f.write('\n' + 'noise_type : ' + str(noise_type))
                     f.write('\noutlier_type : ' + str(outlier_type))

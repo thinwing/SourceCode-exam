@@ -6,13 +6,14 @@ def outlier_create_lo(input, output_true, noise_real, outlier_type):
     
     output_noise = output
     Iter = config.Iter
-    size = int(0.05*Iter)
+    size = int(config.outlier_rate*Iter)
         
     if outlier_type == 'sparse':
         arr = np.random.choice(Iter, size=size, replace=False)
-        zero = np.zeros((4500, 1))
+        zero = np.zeros((Iter, 1))
         for s in arr:
-            zero[s] = -1 * np.random.randint(10, 101)
+            #zero[s] = -1 * np.random.randint(10, 101)
+            zero[s] = -1 * np.sqrt(1000) * np.abs(np.random.randn())
         print(zero[s])    
         output = output + zero
         
@@ -30,13 +31,14 @@ def outlier_create_hi(input, output_true, noise_real, outlier_type):
     
     output_noise = output
     Iter = config.Iter
-    size = int(0.05*Iter)
+    size = int(config.outlier_rate*Iter)
         
     if outlier_type == 'sparse':
         arr = np.random.choice(Iter, size=size, replace=False)
-        zero = np.zeros((4500, 1))
+        zero = np.zeros((Iter, 1))
         for s in arr:
-            zero[s] = np.random.randint(10, 101)
+            zero[s] = np.sqrt(1000) * np.abs(np.random.randn())
+            #zero[s] = np.random.randint(10, 101)
         print(zero[s])    
         output = output + zero
         
@@ -54,19 +56,19 @@ def outlier_create_hal(input, output_true, noise_real, outlier_type):
     
     output_noise = output
     Iter = config.Iter
-    size = int(0.04*Iter)
+    size = int(config.outlier_rate*Iter)
         
     if outlier_type == 'sparse':
         arr = np.random.choice(Iter, size=size, replace=False)
         arr1, arr2 = np.array_split(arr, 2, 0)
-        zero = np.zeros((4500, 1))
+        zero = np.zeros((Iter, 1))
         print(len(arr1))
         for s in arr1:
-            #zero[s] =  np.random.randint(10, 101)
-            zero[s] =  np.sqrt(1000) * np.abs(np.random.randn())
+            zero[s] =  np.random.randint(10, 101)
+            #zero[s] =  np.sqrt(1000) * np.abs(np.random.randn())
         for t in arr2:
-            #zero[t] =  -1 * np.random.randint(10, 101)
-            zero[t] =  -1 * np.sqrt(1000) * np.abs(np.random.randn())
+            zero[t] =  -1 * np.random.randint(10, 101)
+            #zero[t] =  -1 * np.sqrt(1000) * np.abs(np.random.randn())
         print(zero[s])    
         output = output + zero
         

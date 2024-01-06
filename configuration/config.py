@@ -19,10 +19,10 @@ Iter_CQR = int(Iter/3)# figure
 #Iter_a = 2000
 #Iter_b = 1000
 Iter_batch = 500
-trial = 25
+trial = 15
 outlier_rate_temp = np.arange(6) * 0.02
 #outlier_rate = outlier_rate_temp[:]
-outlier_rate = np.array([0.05])
+outlier_rate = 0.05
 
 noise_type_all = ('normal', 'linear_expansion', 'exp_wave',)
 noise_types = ('linear_expansion',)
@@ -57,43 +57,8 @@ regular = 1
 sigma_rbf = 0.1
 
 ## Gradient methods
-
-#step_size = 0.005
-
-#↓これ良さげ
-#step_size = 0.05
-
-#step_size = 0.1
-
-#↓これ一番いい
-#step_size = 0.0005
-
-#↓CQR1はこれがよさげ？
-#step_size = 0.001
-
-#5％の場合は0.00付近
-#0.00は区間が短い
-#0.は区間が長い
-
-#↓従来手法強すぎ伝説
-#step_size = 0.00025
-
-#CQRがけっこうすごい結果になった
-#step_size = 0.005
-#結果出すだけならこれで良さげ
-
 #↓CQR1ではこれが一番よさそう
-#step_size = 0.001 itibutrialdeiiataideta
-#データ数4500ですごくいい結果が出た
-
-#↓CQR1ではこれが一番よさそう
-#0.0001←CQRでそこそこいい結果が出た
-
-#halはこれでいこう
-#step_size = 0.005
-
-#↓CQR1ではこれが一番よさそう
-step_size = 0.005
+step_size = 0.00025
 coherence = 10.0
 num_rff = 50 # no meaning
 

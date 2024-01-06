@@ -226,9 +226,6 @@ def data_integrate_CQR(data_path, method, loss, gamma, trial=config.trial):
     cov_db_temp = np.zeros([trial, 3])
     cov_db_interval = np.zeros([3, 2])
     #input_neo = np.zeros([trial,config.Iter_CQR])
-    neo = int(config.Iter/9)
-    input_neo = np.zeros([trial,neo])
-
     alpha_rel = 0.95
     deg_free = trial - 1
 
@@ -244,6 +241,8 @@ def data_integrate_CQR(data_path, method, loss, gamma, trial=config.trial):
             coverage_all = result['coverage_all'] / trial
             coverage_db = result['coverage_db'] / trial
             range_ave = result['range_ave'] / trial
+            neo = len(result['input_te'])
+            input_neo = np.zeros([trial,neo])
             input_neo[0,:] = result['input_te'].reshape(-1)
 
         else:
@@ -275,10 +274,6 @@ def data_integrate_CQRhi(data_path, method, loss, gamma, trial=config.trial):
     cov_temp = np.zeros(trial)
     cov_db_temp = np.zeros([trial, 3])
     cov_db_interval = np.zeros([3, 2])
-    #input_neo = np.zeros([trial,config.Iter_CQR])
-    neo = int(config.Iter/6)
-    input_neo = np.zeros([trial,neo])
-
     alpha_rel = 0.95
     deg_free = trial - 1
 
@@ -294,6 +289,8 @@ def data_integrate_CQRhi(data_path, method, loss, gamma, trial=config.trial):
             coverage_all = result['coverage_all'] / trial
             coverage_db = result['coverage_db'] / trial
             range_ave = result['range_ave'] / trial
+            neo = len(result['input_te'])
+            input_neo = np.zeros([trial,neo])
             input_neo[0,:] = result['input_te'].reshape(-1)
 
         else:
@@ -328,10 +325,6 @@ def data_integrate_CQRlo(data_path, method, loss, gamma, trial=config.trial):
     cov_temp = np.zeros(trial)
     cov_db_temp = np.zeros([trial, 3])
     cov_db_interval = np.zeros([3, 2])
-    #input_neo = np.zeros([trial,config.Iter_CQR])
-    neo = int(config.Iter/6)
-    input_neo = np.zeros([trial,neo])
-
     alpha_rel = 0.95
     deg_free = trial - 1
 
@@ -347,6 +340,8 @@ def data_integrate_CQRlo(data_path, method, loss, gamma, trial=config.trial):
             coverage_all = result['coverage_all'] / trial
             coverage_db = result['coverage_db'] / trial
             range_ave = result['range_ave'] / trial
+            neo = len(result['input_te'])
+            input_neo = np.zeros([trial,neo])
             input_neo[0,:] = result['input_te'].reshape(-1)
 
         else:
@@ -380,10 +375,6 @@ def data_integrate_CQRhal(data_path, method, loss, gamma, trial=config.trial):
     cov_temp = np.zeros(trial)
     cov_db_temp = np.zeros([trial, 3])
     cov_db_interval = np.zeros([3, 2])
-    #input_neo = np.zeros([trial,config.Iter_CQR])
-    neo = int(config.Iter/9)
-    input_neo = np.zeros([trial,neo])
-
     alpha_rel = 0.95
     deg_free = trial - 1
 
@@ -399,6 +390,8 @@ def data_integrate_CQRhal(data_path, method, loss, gamma, trial=config.trial):
             coverage_all = result['coverage_all'] / trial
             coverage_db = result['coverage_db'] / trial
             range_ave = result['range_ave'] / trial
+            neo = len(result['input_te'])
+            input_neo = np.zeros([trial,neo])
             input_neo[0,:] = result['input_te'].reshape(-1)
 
         else:
