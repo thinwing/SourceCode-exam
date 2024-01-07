@@ -95,7 +95,7 @@ alpha_range = 0.95
 # methods
 # 'NN', 'QRF', 'single_kernel', 'single_rff', 'multi_kernel', 'multi_rff'
 method_all = ('NN', 'QRF', 'KQR', 'single_kernel', 'single_rff', 'multi_kernel', 'multi_rff',)
-method = 'single_kernel'
+method = 'multi_kernel'
 methods = ('single_kernel', 'multi_kernel')
 
 # Loss function
