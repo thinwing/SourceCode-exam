@@ -38,7 +38,7 @@ def gtCQR(data_path, observation, noise, data, alpha):
     np.savez_compressed(data_path, input_train=data['input_train'], input_test=data['input_test'], output_true_train=data['output_true_train'], output_true_test=data['output_true_test'], observation_train=observation['output_train'], observation_test=observation['output_test']) 
     return sr, sr2
 
-class base_learning_hal():
+class base_learning_lo():
     def __init__(self, observation, noise, data, alpha, method, trial, outlier_rate):
         # Data LOADING
         self.output_train = observation['output_train']
@@ -59,13 +59,13 @@ class base_learning_hal():
         self.method = method
         
         self.data_path_temp = 'result/text/dim=' + str(len(self.input_train[0])) + '/' + str(noise['noise_type']) + '/' + str(observation['outlier_type']) + '/outlier_rate=' + str(outlier_rate) + '/Iter=' + str(self.Iter) + '/alpha=' + str(alpha_range) 
-        self.data_path = self.data_path_temp + '/hal/trial=' + str(trial) + '/'
+        self.data_path = self.data_path_temp + '/lo/trial=' + str(trial) + '/'
         mkdir(self.data_path, exist_ok=True)
              
     def eval(self, ground_truth):
-        self.coverage_all = coverage(func_est=self.func_est_final, output_test=self.output_te, alpha=self.alpha, Iter=self.Iter, method=self.method)
+        self.coverage_all = coverage(func_est=self.func_est_final, output_test=self.output_test, alpha=self.alpha, Iter=self.Iter, method=self.method)
         # print(self.coverage_all)
-        self.coverage = coverage(func_est=self.func_est_final, output_test=self.output_te, alpha=self.alpha, Iter=self.Iter, method=self.method)
+        self.coverage = coverage(func_est=self.func_est_final, output_test=self.output_test, alpha=self.alpha, Iter=self.Iter, method=self.method)
         print("-----------------------------------")
         num_div = int(len(self.coverage[0]) / 10)
         print("coverage_")
@@ -79,14 +79,14 @@ class base_learning_hal():
         print("coverage")
         for i in range(10):
             print((self.coverage[1,i*num_div:i*num_div+5] - self.coverage[0,i*num_div:i*num_div+5]).reshape(1, -1))
-        self.range_func_est_ave, self.coverage_db = error(func_est=self.func_est_ul, gt=ground_truth, Iter=self.Iter, method=self.method)
+        self.range_func_est_ave, self.coverage_db = error(func_est=self.func_est_final, gt=ground_truth, Iter=self.Iter, method=self.method)
         print("-----------------------------------")
         print("error")
         print(10 * np.log10(self.coverage_db[2]).reshape(1, -1))
         print(np.argmin(self.coverage_db[2]).reshape(1, -1))
         print(np.min(10 * np.log10(self.coverage_db[2])).reshape(1, -1))
        
-class online_learning_hal(base_learning_hal):
+class online_learning_lo(base_learning_lo):
     def pre_learning(self):
         ol = eval(self.method['method'])(input=self.input_train, dict_band=self.method['dict_band'])
         ol.dict_define(self.method['variable'])
@@ -135,11 +135,11 @@ class online_learning_hal(base_learning_hal):
             self.learned = gd.learning(step_size=config.step_size)
             self.func_est = self.learned[0]
             self.func_est_semi = self.func_est[:, - 1, :]
-            self.func_est_fin = np.zeros([len(self.alpha), 1, len(self.output_tr)])      
+            self.func_est_fin = np.zeros([len(self.alpha), 1, len(self.output_train)])      
             #self.func_est_fin = self.func_est[:, - 1, :]
             self.kernel_weight = self.learned[1]
-            errt = 0
-            for i in self.Iter_tr
+            self.errt = 0
+            for i in range(self.Iter_tr):
                 self.calib_vector = ol_tr.kernel_vector(self.input_ca)
                 #キャリブレーションセットで区間構築
                 self.func_calib = np.zeros([len(self.alpha), 1, len(self.output_ca)])      
@@ -168,7 +168,7 @@ class online_learning_hal(base_learning_hal):
                 self.test_out = self.output_te[i]
                 self.test_vector = ol_tr.kernel_vector(self.test_in)
                 #テストセットで区間構築
-                self.func_test = np.zeros([len(self.alpha), 1, len(self.test)])
+                self.func_test = np.zeros([len(self.alpha), 1, len(self.test_in)])
                 for a in range(len(self.alpha)):
                     self.func_test[a,:,:] = np.dot(self.kernel_weight[a].T, self.test_vector)
                 self.func_low_t = self.func_test[0].T
@@ -176,13 +176,17 @@ class online_learning_hal(base_learning_hal):
                 self.lower_t = self.func_low_t.reshape(-1, 1) - self.X_c.reshape(-1, 1)
                 self.higher_t = self.func_high_t.reshape(-1, 1) + self.X_c.reshape(-1, 1)
                 if self.lower_t <= self.test_out <= self.higher_t:
-                    errt = errt + 1/self.Iter_tr
-                self.input_ca.pop(0)
-                self.output_ca.pop(0)
+                    self.errt = self.errt + 1/(self.Iter_tr)
+                
+                self.test_in = self.test_in.reshape(-1, 1)
+                self.test_out = self.test_out.reshape(-1, 1)
+                
+                self.input_ca = np.delete(self.input_ca, 0, axis=0)
+                self.output_ca = np.delete(self.output_ca, 0, axis=0)
                 self.input_ca = np.vstack((self.input_ca,self.test_in))
                 self.output_ca = np.vstack((self.output_ca,self.test_out))
 
-            self.final_vector = self.input_train
+            self.final_vector = ol_tr.kernel_vector(self.input_train)
             for a in range(len(self.alpha)):
                 self.func_est_fin[a,:,:] = np.dot(self.kernel_weight[a].T, self.final_vector)
             self.XX = np.full([len(self.input_train), 1], self.confQuantAdapt_c)
@@ -190,11 +194,11 @@ class online_learning_hal(base_learning_hal):
             self.func_high_f = self.func_est_fin[1].T
             self.lower_f = self.func_low_f.reshape(-1, 1) - self.XX.reshape(-1, 1)
             self.higher_f = self.func_high_f.reshape(-1, 1) + self.XX.reshape(-1, 1)
-            self.func_est_final = np.hstack(self.lower_f, self.higher_f)
+            self.func_est_final = np.hstack((self.lower_f, self.higher_f)).T
 
     def save(self):
         data_path = self.data_path + '/online/' + str(self.loss['loss']) + '/\u03b3=' + str(self.loss['gamma']) + '/CQR' 
         mkdir(data_path, exist_ok=True) 
         data_path = data_path + '/' + str(self.method['save_name']) + '.npz'
         print(data_path)
-        np.savez_compressed(data_path, coverage=self.errt, coverage_all=self.coverage, range_ave=self.range_func_est_ave, coverage_db=self.coverage_db, func_est=self.func_est_final, func_est_all=self.func_est_ul, input_te = self.input_te, input_test = self.input_test)
+        np.savez_compressed(data_path, coverage=self.errt, coverage_all=self.coverage, range_ave=self.range_func_est_ave, coverage_db=self.coverage_db, func_est=self.func_est_final, func_est_all=self.func_est_final, input_te = self.input_te, input_test = self.input_test)
