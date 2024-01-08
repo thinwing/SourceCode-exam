@@ -41,8 +41,7 @@ for noise_type in config.noise_types:
                 observation = np.load(data_path + 'outlier.npz')
                 noise = np.load(data_path + 'noise.npz')
                 data = np.load(data_path + 'data.npz')
-                #ACI_data = runACI(output=observation['output_test'], input=data['input_test'], alpha=alpha_all, alpha_range=alpha_range, step=0.005, tinit=1000, splitSize=0.5)
-                ACI_data = runACI3(Y=observation['output_test'], X=data['input_test'], alpha=alpha_range, gamma=0.005, tinit=500, splitSize=0.75, updateMethod="Simple", momentumBW=0.95)
+                ACI_data = runACI(output=observation['output_test'], input=data['input_test'], alpha=alpha_all, alpha_range=alpha_range, step=0.005, tinit=1000, splitSize=0.5)
                 coverage = ACI_data[0]
                 input_ACI = ACI_data[1]
                 func_est_final = ACI_data[2]
