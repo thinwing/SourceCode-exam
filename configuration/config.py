@@ -14,7 +14,7 @@ limit = 1
 input_dim = 1
 output_dim = 1
 # Iter = 20000
-Iter = 4500
+Iter = 3000
 Iter_CQR = int(Iter/3)# figure
 #Iter_a = 2000
 #Iter_b = 1000
@@ -73,8 +73,8 @@ regular_pdm = np.array([0.0])
 ## Pinball Loss : Moreau Envelope
 # gamma = 0.0001
 # gamma = 100.0
-#gamma = 10.0 ** (np.arange(1) - 1)
-gamma = np.array([1.0, 10.0, 100.0, 1000.0])
+gamma = 10.0 ** (np.arange(5) - 1)
+#gamma = np.array([1.0, 10.0, 100.0, 1000.0])
 #gamma = np.array([0.1])
 # gamma_conditional = 0.1
 gamma_default = 0.1
@@ -95,7 +95,7 @@ alpha_range = 0.95
 # methods
 # 'NN', 'QRF', 'single_kernel', 'single_rff', 'multi_kernel', 'multi_rff'
 method_all = ('NN', 'QRF', 'KQR', 'single_kernel', 'single_rff', 'multi_kernel', 'multi_rff',)
-method = 'single_kernel'
+method = 'multi_kernel'
 methods = ('single_kernel', 'multi_kernel')
 
 # Loss function

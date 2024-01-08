@@ -20,10 +20,10 @@ class _graph():
 
             #fig_range(data_path=data_path, list=list)
 
-            #figACI(data_path=data_path, trial = trial_temp, list=list)
+            figACI(data_path=data_path, trial = trial_temp, list=list)
             #fig_rangeACI(data_path=data_path, trial = trial_temp, list=list)
 
-            figCQR(data_path=data_path, trial = trial_temp, list=list)
+            #figCQR(data_path=data_path, trial = trial_temp, list=list)
             #fig_rangeCQR(data_path=data_path, trial = trial_temp, list=list)    
         
     def bo_coverage(self, list):
@@ -41,11 +41,11 @@ class _graph():
         #gamma_coverage(data_path=self.data_path, loss_list=loss_list, method='single_kernel', alpha=alpha)
         #gamma_error(data_path=self.data_path, loss_list=loss_list, method='single_kernel', alpha=alpha)
         
-        #gamma_coveragehi(data_path=self.data_path, loss_list=loss_list, method='single_kernel', alpha=alpha)
-        #gamma_errorhi(data_path=self.data_path, loss_list=loss_list, method='single_kernel', alpha=alpha)
+        gamma_coveragehi(data_path=self.data_path, loss_list=loss_list, method='single_kernel', alpha=alpha)
+        gamma_errorhi(data_path=self.data_path, loss_list=loss_list, method='single_kernel', alpha=alpha)
         
-        #gamma_coveragelo(data_path=self.data_path, loss_list=loss_list, method='single_kernel', alpha=alpha)
-        #gamma_errorlo(data_path=self.data_path, loss_list=loss_list, method='single_kernel', alpha=alpha)
+        gamma_coveragelo(data_path=self.data_path, loss_list=loss_list, method='single_kernel', alpha=alpha)
+        gamma_errorlo(data_path=self.data_path, loss_list=loss_list, method='single_kernel', alpha=alpha)
         
         gamma_coveragehal(data_path=self.data_path, loss_list=loss_list, method='single_kernel', alpha=alpha)
         gamma_errorhal(data_path=self.data_path, loss_list=loss_list, method='single_kernel', alpha=alpha)
