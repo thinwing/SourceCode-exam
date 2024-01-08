@@ -79,9 +79,9 @@ def runACI(output, input, alpha, alpha_range, step, tinit, splitSize):
         
         alphat += step * (adaptErrSeq[t - tinit] - 1 + alpha_range)
 
-        if t >= (T - tinit):
+        if t >= (T - 1000):
             print(adaptErrSeq[t - tinit])
-            coverage = coverage + adaptErrSeq[t - tinit]/tinit
+            coverage = coverage + adaptErrSeq[t - tinit]/1000
         #covlen = (np.where((scores <= 0), 1, 0))
         #print(t)
         #print(covlen)
@@ -89,10 +89,10 @@ def runACI(output, input, alpha, alpha_range, step, tinit, splitSize):
     
     low = QR.predict(input_test=input, num_split=config.num_split, num_estimator=config.num_estimator, max_depth=config.max_depth)[0]
     high = QR.predict(input_test=input, num_split=config.num_split, num_estimator=config.num_estimator, max_depth=config.max_depth)[1]
-    X = np.full([len(input), 1], confQuantAdapt)
-    lower_n = low.reshape(-1, 1) - X
-    higher_n = high.reshape(-1, 1) + X
+    XX = np.full([len(input), 1], confQuantAdapt)
+    lower_n = low.reshape(-1, 1) - XX
+    higher_n = high.reshape(-1, 1) + XX
     func_est_final = np.hstack((lower_n, higher_n)).T
     coverage = 1 - coverage
 
-    return coverage, input, func_est_final
+    return coverage, X, func_est_final

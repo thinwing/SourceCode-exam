@@ -11,7 +11,6 @@ class online_learning():
         self.output_train = output_train
         
     def learning(self, step_size):
-        print(len(self.kernel_vector))
         print('self.Iter')
         print(self.Iter)
         kernel_weight = np.zeros([len(self.alpha), len(self.kernel_vector), 1])
