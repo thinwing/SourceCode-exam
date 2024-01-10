@@ -159,9 +159,9 @@ class ACIlearning_hal():
         self.data_path = self.data_path_temp + '/hal/trial=' + str(trial) + '/'
         mkdir(self.data_path, exist_ok=True)
              
-    def eval_ACI(self, ground_truth, coverage, func_est_final, input):
+    def eval_ACI(self, ground_truth, coverage, coverage_full, func_est_final, input):
         self.coverage = coverage
-        self.coverage_all = coverage
+        self.coverage_all = coverage_full
         self.grd_truth = ground_truth
         self.func_est_final = func_est_final
         self.input = input

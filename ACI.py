@@ -12,6 +12,7 @@ def runACI(output, input, alpha, alpha_range, step, tinit, splitSize):
     adaptErrSeq = np.zeros(T - tinit)
     alphat = alpha_range
     coverage = 0.0
+    coverage_all = 0.0
     
     for t in range(tinit, T):
         print(f"Done {t} time steps")
@@ -79,9 +80,13 @@ def runACI(output, input, alpha, alpha_range, step, tinit, splitSize):
         
         alphat += step * (adaptErrSeq[t - tinit] - 1 + alpha_range)
 
+        if t >= (T - 500):
+            print(adaptErrSeq[t - tinit])
+            coverage = coverage + adaptErrSeq[t - tinit]/500
+
         if t >= (T - 1000):
             print(adaptErrSeq[t - tinit])
-            coverage = coverage + adaptErrSeq[t - tinit]/1000
+            coverage_all = coverage_all + adaptErrSeq[t - tinit]/1000
         #covlen = (np.where((scores <= 0), 1, 0))
         #print(t)
         #print(covlen)
@@ -94,5 +99,6 @@ def runACI(output, input, alpha, alpha_range, step, tinit, splitSize):
     higher_n = high.reshape(-1, 1) + XX
     func_est_final = np.hstack((lower_n, higher_n)).T
     coverage = 1 - coverage
+    coverage_all = 1 - coverage_all    
 
-    return coverage, X, func_est_final
+    return coverage, X, func_est_final, coverage_all
