@@ -1,3 +1,77 @@
+#提案法に使うかも？
+for i in range(self.Iter_tr):
+                ol_tr = eval(self.method['method'])(input=self.input_tr, dict_band=self.method['dict_band'])        
+                ol_tr.dict_define(self.method['variable'])
+                self.train_vector = ol_tr.kernel_vector(self.input_tr)
+                #トレーニングセットで重み計算
+                gd = grad(alpha=self.alpha, loss=loss, Iter=self.Iter_tr, kernel_vector=self.train_vector, kernel_vector_eval=self.train_vector, output_train=self.output_tr)
+                self.learned = gd.learning(step_size=config.step_size)
+                self.calib_vector = ol_tr.kernel_vector(self.input_ca)
+                #キャリブレーションセットで区間構築
+                self.func_calib = np.zeros([len(self.alpha), 1, len(self.output_ca)])      
+                self.kernel_weight = self.learned[1]
+                for a in range(len(self.alpha)):
+                    self.func_calib[a,:,:] = np.dot(self.kernel_weight[a].T, self.calib_vector)
+                
+                #おまけ
+                #self.input_ca = self.input_ca.reshape(-1)
+                #self.func_calib[0] = self.func_calib[0].reshape(-1)
+                #self.func_calib[1] = self.func_calib[1].reshape(-1)
+                #savepath = 'beta'
+                #range_get(input_test=self.input_ca, func_est=self.func_calib, savepath=savepath)
+
+                #for i in range(self.Iter):        
+                    # Pinball Moreau
+                #キャリブレーションセットで適合性スコア計算
+                self.func_low_c = self.func_calib[0].T
+                self.func_high_c = self.func_calib[1].T
+                self.func_hi=self.func_high_c.reshape(-1, 1)
+                self.scores_c = np.maximum(self.output_ca - self.func_high_c.reshape(-1, 1), self.func_low_c.reshape(-1, 1) - self.output_ca)
+                self.confQuantAdapt_c = np.percentile(self.scores_c, config.alpha_range * 100)
+                print(self.confQuantAdapt_c)
+                self.X_c = self.confQuantAdapt_c
+                #テストセットでカーネル計算
+                self.test_in = self.input_te[i]
+                self.test_out = self.output_te[i]
+                self.test_vector = ol_tr.kernel_vector(self.test_in)
+                #テストセットで区間構築
+                self.func_test = np.zeros([len(self.alpha), 1, len(self.test_in)])
+                for a in range(len(self.alpha)):
+                    self.func_test[a,:,:] = np.dot(self.kernel_weight[a].T, self.test_vector)
+                self.func_low_t = self.func_test[0].T
+                self.func_high_t = self.func_test[1].T            
+                self.lower_t = self.func_low_t.reshape(-1, 1) - self.X_c.reshape(-1, 1)
+                self.higher_t = self.func_high_t.reshape(-1, 1) + self.X_c.reshape(-1, 1)
+                if self.lower_t <= self.test_out <= self.higher_t:
+                    self.errt = self.errt + 1/(self.Iter_tr)
+                
+                self.test_in = self.test_in.reshape(-1, 1)
+                self.test_out = self.test_out.reshape(-1, 1)
+                
+                self.new_vector = ol_tr.kernel_vector(self.input_ca[0])
+                print(self.new_vector.shape)
+                for a in range(len(self.alpha)):
+                    self.kernel_weight[a] = updating(output=self.output_ca[0], kernel_vector=self.new_vector, step_size=config.step_size, alpha=self.alpha[a], kernel_weight=self.kernel_weight[a], loss=self.loss) 
+
+                self.input_tr = np.delete(self.input_tr, 0, axis=0)
+                self.output_tr = np.delete(self.output_tr, 0, axis=0)
+                self.input_tr = np.vstack((self.input_tr,self.input_ca[0]))
+                self.output_tr = np.vstack((self.output_tr,self.output_ca[0]))
+                self.input_ca = np.delete(self.input_ca, 0, axis=0)
+                self.output_ca = np.delete(self.output_ca, 0, axis=0)
+                self.input_ca = np.vstack((self.input_ca,self.test_in))
+                self.output_ca = np.vstack((self.output_ca,self.test_out))
+                print(len(self.output_ca))
+
+            self.final_vector = ol_tr.kernel_vector(self.input_train)
+            for a in range(len(self.alpha)):
+                self.func_est_fin[a,:,:] = np.dot(self.kernel_weight[a].T, self.final_vector)
+            self.XX = np.full([len(self.input_train), 1], self.confQuantAdapt_c)
+            self.func_low_f = self.func_est_fin[0].T
+            self.func_high_f = self.func_est_fin[1].T
+            self.lower_f = self.func_low_f.reshape(-1, 1) - self.XX.reshape(-1, 1)
+            self.higher_f = self.func_high_f.reshape(-1, 1) + self.XX.reshape(-1, 1)
+            self.func_est_final = np.hstack((self.lower_f, self.higher_f)).T
 #保管庫
 data_path_temp = data_path
     data_path ='truth/' + str(noise_type) + '/' + str(outlier_type) + '/outlier_rate=' + str(outlier_rate)  +'/Iter=' + str(config.Iter) + '/trial=' + str(i+1)  

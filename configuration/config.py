@@ -14,15 +14,15 @@ limit = 1
 input_dim = 1
 output_dim = 1
 # Iter = 20000
-Iter = 3000
+Iter = 5000
 Iter_CQR = int(Iter/3)# figure
 #Iter_a = 2000
 #Iter_b = 1000
 Iter_batch = 500
-trial = 50
+trial = 25
 outlier_rate_temp = np.arange(6) * 0.02
 #outlier_rate = outlier_rate_temp[:]
-outlier_rate = 0.05
+outlier_rate = 0.04
 
 noise_type_all = ('normal', 'linear_expansion', 'exp_wave',)
 noise_types = ('linear_expansion',)
@@ -35,7 +35,7 @@ outlier_types = ('sparse',)
 
 noise_type = 'linear_expansion'
 outlier_type = 'sparse'
-outlier_rate_single = 0.05
+outlier_rate_single = 0.04
 
 #--------- algorithms ---------#
 num_estimator = 1000
@@ -73,8 +73,9 @@ regular_pdm = np.array([0.0])
 ## Pinball Loss : Moreau Envelope
 # gamma = 0.0001
 # gamma = 100.0
-gamma = 10.0 ** (np.arange(5) - 1)
-#gamma = np.array([1.0, 10.0, 100.0, 1000.0])
+gamma = 10.0 ** (np.arange(1) - 1)
+#gamma = np.array([10.0, 100.0, 1000.0])
+#gamma = np.array([100.0, 1000.0])
 #gamma = np.array([0.1])
 # gamma_conditional = 0.1
 gamma_default = 0.1

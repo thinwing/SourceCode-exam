@@ -99,7 +99,8 @@ def gamma_coverage(data_path, loss_list, method='single_kernel', alpha=config.al
             
             result_coverage[index_gamma] = coverage[-1]
             print(result_coverage[index_gamma])
-        ax1.plot(gamma, result_coverage, label='OCQKR', color='blue', linewidth=grp.linewidth, marker='o', markersize=grp.marker_size)
+        #ax1.plot(gamma, result_coverage, label='OCQKR', color='blue', linewidth=grp.linewidth, marker='o', markersize=grp.marker_size)
+        ax1.plot(gamma, result_coverage, label='CQKR', color='blue', linewidth=grp.linewidth, marker='o', markersize=grp.marker_size)
     # proposed OCQMKR               
         for index_gamma, gamma_temp in enumerate(gamma):
             # data load
@@ -112,7 +113,8 @@ def gamma_coverage(data_path, loss_list, method='single_kernel', alpha=config.al
             
             result_coverage[index_gamma] = coverage[-1]
             print(result_coverage[index_gamma])
-        ax1.plot(gamma, result_coverage, label='OCQMKR', color='orange', linewidth=grp.linewidth, marker='x', markersize=grp.marker_size)
+        #ax1.plot(gamma, result_coverage, label='OCQMKR', color='orange', linewidth=grp.linewidth, marker='x', markersize=grp.marker_size)
+        ax1.plot(gamma, result_coverage, label='CQMKR', color='orange', linewidth=grp.linewidth, marker='x', markersize=grp.marker_size)
     #ここまで追加パッチ
 
     #ax1.set_title('Range of r = ' + str(alpha) + ' and coverage by \u03b3', fontsize=grp.font_size)
@@ -124,7 +126,7 @@ def gamma_coverage(data_path, loss_list, method='single_kernel', alpha=config.al
     #ax1.set_ylim(0, 1)
     #ax1.set_xticks(gamma_base)
     ax1.grid()
-    ax1.legend(fontsize=grp.font_size)
+    ax1.legend(fontsize=grp.font_sizel)
     #ax1.hlines(0.95, 0, 10000, linewidth=4, color='black',linestyle='dashed')
     ax1.hlines(0, 0, 10000, linewidth=4, color='black',linestyle='dashed')
 
@@ -213,7 +215,8 @@ def gamma_error(data_path, loss_list, method='single_kernel', alpha=config.alpha
                 coverage = method_result['coverage_db'][i] 
                 result_coverage[index_gamma] = coverage[-1]
 
-            ax1.plot(gamma, result_coverage, label='OCQKR', color='blue', linewidth=grp.linewidth, marker='o', markersize=grp.marker_size)
+            #ax1.plot(gamma, result_coverage, label='OCQKR', color='blue', linewidth=grp.linewidth, marker='o', markersize=grp.marker_size)
+            ax1.plot(gamma, result_coverage, label='CQKR', color='blue', linewidth=grp.linewidth, marker='o', markersize=grp.marker_size)
 # proposed OCQKR
             for index_gamma, gamma_temp in enumerate(gamma):
                 # data load
@@ -223,15 +226,16 @@ def gamma_error(data_path, loss_list, method='single_kernel', alpha=config.alpha
                 coverage = method_result['coverage_db'][i] 
                 result_coverage[index_gamma] = coverage[-1]
 
-            ax1.plot(gamma, result_coverage, label='OCQMKR', color='orange', linewidth=grp.linewidth, marker='x', markersize=grp.marker_size)
+            #ax1.plot(gamma, result_coverage, label='OCQMKR', color='orange', linewidth=grp.linewidth, marker='x', markersize=grp.marker_size)
+            ax1.plot(gamma, result_coverage, label='CQMKR', color='orange', linewidth=grp.linewidth, marker='x', markersize=grp.marker_size)
 
         ax1.set_title('Error between ground truth and estimate result', fontsize=grp.font_size)
-        ax1.set_ylabel('Error', fontsize=grp.font_size)
+        ax1.set_ylabel('Error [dB]', fontsize=grp.font_size)
         ax1.set_xlabel(r'$\gamma$', fontsize=grp.font_size)
         ax1.set_xscale('log')
         #ax1.set_xticks(gamma_base)
         ax1.grid()
-        ax1.legend(fontsize=grp.font_size)
+        ax1.legend(fontsize=grp.font_sizel)
         
         save_path = data_path.replace('text', 'graph')
         mkdir(save_path, exist_ok=True)

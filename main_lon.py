@@ -3,7 +3,7 @@ import data as dt
 import optimize
 import optimize_cqre
 from integrate import data_integrate as integrate
-from integrate import data_integrate_CQRlo as integrate_CQR
+from integrate2 import data_integrate_CQRlo as integrate_CQR
 from algorithms.online.gradient_descent import online_learning as grad
 
 import datetime
@@ -74,7 +74,8 @@ elif config.optimize_flag == 'custom':
                     f.write('\noutlier_rate : ' + str(outlier_rate))
                     f.write('\n---------------------------------------------')
 
-                for index_method, method in enumerate(config.methods):
+                #for index_method, method in enumerate(config.methods):
+                    method = 'multi_kernel'
                     with open('log5.txt', 'a') as f:
                         f.write('\nMethod : ' + str(method))
 

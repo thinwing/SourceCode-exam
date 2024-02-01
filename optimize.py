@@ -50,7 +50,9 @@ class base_learning():
     def eval(self, ground_truth):
         self.coverage_all = coverage(func_est=self.func_est, output_test=self.output_test, alpha=self.alpha, Iter=self.Iter, method=self.method)
         # print(self.coverage_all)
-        self.coverage = coverage(func_est=self.func_est, output_test=self.output_test_noise, alpha=self.alpha, Iter=self.Iter, method=self.method)
+        self.func_est_te = self.func_est[-int(len(self.func_est) / 10):]
+        self.output_te = self.output_test[-int(len(self.output_test) / 10):]
+        self.coverage = coverage(func_est=self.func_est_te, output_test=self.output_te, alpha=self.alpha, Iter=self.Iter, method=self.method)
         print("-----------------------------------")
         num_div = int(len(self.coverage[0]) / 10)
         print("coverage_")
@@ -137,7 +139,9 @@ class base_learning_lo():
     def eval(self, ground_truth):
         self.coverage_all = coverage(func_est=self.func_est, output_test=self.output_test, alpha=self.alpha, Iter=self.Iter, method=self.method)
         # print(self.coverage_all)
-        self.coverage = coverage(func_est=self.func_est, output_test=self.output_test_noise, alpha=self.alpha, Iter=self.Iter, method=self.method)
+        self.func_est_te = self.func_est[-int(len(self.func_est) / 10):]
+        self.output_te = self.output_test[-int(len(self.output_test) / 10):]
+        self.coverage = coverage(func_est=self.func_est_te, output_test=self.output_te, alpha=self.alpha, Iter=self.Iter, method=self.method)
         print("-----------------------------------")
         num_div = int(len(self.coverage[0]) / 10)
         print("coverage_")
@@ -224,7 +228,9 @@ class base_learning_hi():
     def eval(self, ground_truth):
         self.coverage_all = coverage(func_est=self.func_est, output_test=self.output_test, alpha=self.alpha, Iter=self.Iter, method=self.method)
         # print(self.coverage_all)
-        self.coverage = coverage(func_est=self.func_est, output_test=self.output_test_noise, alpha=self.alpha, Iter=self.Iter, method=self.method)
+        self.func_est_te = self.func_est[-int(len(self.func_est) / 10):]
+        self.output_te = self.output_test[-int(len(self.output_test) / 10):]
+        self.coverage = coverage(func_est=self.func_est_te, output_test=self.output_te, alpha=self.alpha, Iter=self.Iter, method=self.method)
         print("-----------------------------------")
         num_div = int(len(self.coverage[0]) / 10)
         print("coverage_")
@@ -311,7 +317,12 @@ class base_learning_hal():
     def eval(self, ground_truth):
         self.coverage_all = coverage(func_est=self.func_est, output_test=self.output_test, alpha=self.alpha, Iter=self.Iter, method=self.method)
         # print(self.coverage_all)
-        self.coverage = coverage(func_est=self.func_est, output_test=self.output_test_noise, alpha=self.alpha, Iter=self.Iter, method=self.method)
+        print(self.func_est_final.shape)
+        self.func_est_te = np.zeros((2, 1200))
+        self.func_est_te[0] = self.func_est_final[0,-int(len(self.func_est[0]) / 5):]
+        self.func_est_te[1] = self.func_est_final[1,-int(len(self.func_est[1]) / 5):]
+        self.output_te = self.output_test[-int(len(self.output_test) / 5):]
+        self.coverage = coverage(func_est=self.func_est_te, output_test=self.output_te, alpha=self.alpha, Iter=int(self.Iter/10), method=self.method)
         print("-----------------------------------")
         num_div = int(len(self.coverage[0]) / 10)
         print("coverage_")

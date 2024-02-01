@@ -64,11 +64,11 @@ def outlier_create_hal(input, output_true, noise_real, outlier_type):
         zero = np.zeros((Iter, 1))
         print(len(arr1))
         for s in arr1:
-            zero[s] =  np.random.randint(10, 101)
-            #zero[s] =  np.sqrt(1000) * np.abs(np.random.randn())
+            #zero[s] =  np.random.randint(10, 101)
+            zero[s] =  np.sqrt(1000) * np.abs(np.random.randn())
         for t in arr2:
-            zero[t] =  -1 * np.random.randint(10, 101)
-            #zero[t] =  -1 * np.sqrt(1000) * np.abs(np.random.randn())
+            #zero[t] =  -1 * np.random.randint(10, 101)
+            zero[t] =  -1 * np.sqrt(1000) * np.abs(np.random.randn())
         print(zero[s])    
         output = output + zero
         

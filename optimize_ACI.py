@@ -34,9 +34,9 @@ class ACIlearning():
         self.data_path = self.data_path_temp + '/trial=' + str(trial) + '/'
         mkdir(self.data_path, exist_ok=True)
              
-    def eval_ACI(self, ground_truth, coverage, func_est_final, input):
+    def eval_ACI(self, ground_truth, coverage, coverage_all, func_est_final, input):
         self.coverage = coverage
-        self.coverage_all = coverage
+        self.coverage_all = coverage_all
         self.grd_truth = ground_truth
         self.func_est_final = func_est_final
         self.input = input
@@ -57,7 +57,7 @@ class ACIlearning():
     def save_ACI(self):
         data_path = self.data_path + '/online/' + str(self.loss['loss']) + '/\u03b3=' + str(self.loss['gamma']) 
         mkdir(data_path, exist_ok=True) 
-        data_path = data_path + '/ACI.npz'
+        data_path = data_path + '/ACI2.npz'
         np.savez_compressed(data_path, coverage=self.coverage, coverage_all=self.coverage_all, range_ave=self.range_func_est_ave, coverage_db=self.coverage_db, func_est=self.func_est_final, input=self.input)
 
 class ACIlearning_lo():
@@ -75,9 +75,9 @@ class ACIlearning_lo():
         self.data_path = self.data_path_temp + '/lo/trial=' + str(trial) + '/'
         mkdir(self.data_path, exist_ok=True)
              
-    def eval_ACI(self, ground_truth, coverage, func_est_final, input):
+    def eval_ACI(self, ground_truth, coverage, coverage_all, func_est_final, input):
         self.coverage = coverage
-        self.coverage_all = coverage
+        self.coverage_all = coverage_all
         self.grd_truth = ground_truth
         self.func_est_final = func_est_final
         self.input = input
@@ -98,7 +98,7 @@ class ACIlearning_lo():
     def save_ACI(self):
         data_path = self.data_path + '/online/' + str(self.loss['loss']) + '/\u03b3=' + str(self.loss['gamma']) 
         mkdir(data_path, exist_ok=True) 
-        data_path = data_path + '/ACI.npz'
+        data_path = data_path + '/ACI2.npz'
         np.savez_compressed(data_path, coverage=self.coverage, coverage_all=self.coverage_all, range_ave=self.range_func_est_ave, coverage_db=self.coverage_db, func_est=self.func_est_final, input=self.input)
 
 
@@ -117,9 +117,9 @@ class ACIlearning_hi():
         self.data_path = self.data_path_temp + '/hi/trial=' + str(trial) + '/'
         mkdir(self.data_path, exist_ok=True)
              
-    def eval_ACI(self, ground_truth, coverage, func_est_final, input):
+    def eval_ACI(self, ground_truth, coverage, coverage_all, func_est_final, input):
         self.coverage = coverage
-        self.coverage_all = coverage
+        self.coverage_all = coverage_all
         self.grd_truth = ground_truth
         self.func_est_final = func_est_final
         self.input = input
@@ -140,7 +140,7 @@ class ACIlearning_hi():
     def save_ACI(self):
         data_path = self.data_path + '/online/' + str(self.loss['loss']) + '/\u03b3=' + str(self.loss['gamma']) 
         mkdir(data_path, exist_ok=True) 
-        data_path = data_path + '/ACI.npz'
+        data_path = data_path + '/ACI2.npz'
         np.savez_compressed(data_path, coverage=self.coverage, coverage_all=self.coverage_all, range_ave=self.range_func_est_ave, coverage_db=self.coverage_db, func_est=self.func_est_final, input=self.input)
 
 
@@ -159,9 +159,9 @@ class ACIlearning_hal():
         self.data_path = self.data_path_temp + '/hal/trial=' + str(trial) + '/'
         mkdir(self.data_path, exist_ok=True)
              
-    def eval_ACI(self, ground_truth, coverage, func_est_final, input):
+    def eval_ACI(self, ground_truth, coverage, coverage_all, func_est_final, input):
         self.coverage = coverage
-        self.coverage_all = coverage
+        self.coverage_all = coverage_all
         self.grd_truth = ground_truth
         self.func_est_final = func_est_final
         self.input = input
@@ -182,5 +182,5 @@ class ACIlearning_hal():
     def save_ACI(self):
         data_path = self.data_path + '/online/' + str(self.loss['loss']) + '/\u03b3=' + str(self.loss['gamma']) 
         mkdir(data_path, exist_ok=True) 
-        data_path = data_path + '/ACI.npz'
+        data_path = data_path + '/ACI2.npz'
         np.savez_compressed(data_path, coverage=self.coverage, coverage_all=self.coverage_all, range_ave=self.range_func_est_ave, coverage_db=self.coverage_db, func_est=self.func_est_final, input=self.input)

@@ -143,7 +143,7 @@ class online_learning(base_learning):
             self.Iter_tr = int(len(self.input_tr))
             #data_path = data_path_temp + '/exp_data.npz'
             #トレーニングセットでカーネル計算
-            ol_tr = eval(self.method['method'])(input=self.input_tr, dict_band=self.method['dict_band'])
+            ol_tr = eval(self.method['method'])(input=self.input_test, dict_band=self.method['dict_band'])
             ol_tr.dict_define(self.method['variable'])
             self.train_vector = ol_tr.kernel_vector(self.input_tr)
             #トレーニングセットで重み計算
@@ -335,7 +335,7 @@ class online_learning_lo(base_learning_lo):
             self.Iter_tr = int(len(self.input_tr))
             #data_path = data_path_temp + '/exp_data.npz'
             #トレーニングセットでカーネル計算
-            ol_tr = eval(self.method['method'])(input=self.input_tr, dict_band=self.method['dict_band'])        
+            ol_tr = eval(self.method['method'])(input=self.input_test, dict_band=self.method['dict_band'])        
             ol_tr.dict_define(self.method['variable'])
             self.train_vector = ol_tr.kernel_vector(self.input_tr)
             #トレーニングセットで重み計算
@@ -520,7 +520,7 @@ class online_learning_hi(base_learning_hi):
             self.Iter_tr = int(len(self.input_tr))
             #data_path = data_path_temp + '/exp_data.npz'
             #トレーニングセットでカーネル計算
-            ol_tr = eval(self.method['method'])(input=self.input_tr, dict_band=self.method['dict_band'])        
+            ol_tr = eval(self.method['method'])(input=self.input_test, dict_band=self.method['dict_band'])        
             ol_tr.dict_define(self.method['variable'])
             self.train_vector = ol_tr.kernel_vector(self.input_tr)
             #トレーニングセットで重み計算
@@ -676,37 +676,41 @@ class online_learning_hal(base_learning_hal):
         else:
             print('mise')
             print(self.Iter)
-            #トレーニングセット，キャリブレーションセット，テストセットに分割
-            #self.input_a, self.input_b, self.input_te = np.array_split(self.input_test, 3, 0)
-            #self.input_c = np.vstack((self.input_a, self.input_b))
-            #self.output_a, self.output_b, self.output_te = np.array_split(self.output_test, 3, 0)
-            #self.output_c = np.vstack((self.output_a, self.output_b))
-            #trainPoints = np.random.choice(np.arange(self.Iter*2), size=int(self.Iter), replace=False)
-            #calpoints = np.delete(np.arange(self.Iter*2), trainPoints)
-            self.input_a, self.input_b, self.input_c = np.array_split(self.input_test, 3, 0)
-            self.input_d = np.vstack((self.input_a, self.input_b))
-            self.input_e, self.input_f = np.array_split(self.input_c, 2, 0)
-            self.input_g = np.vstack((self.input_d, self.input_e))
-            self.output_a, self.output_b, self.output_c = np.array_split(self.output_test, 3, 0)
-            self.output_d = np.vstack((self.output_a, self.output_b))
-            self.output_e, self.output_f = np.array_split(self.output_c, 2, 0)
-            #self.output_g = np.vstack((self.output_d, self.output_e))
-            #trainPoints = np.random.choice(np.arange(2500), size=2000, replace=False)
-            #calpoints = np.delete(np.arange(2500), trainPoints)
-            #self.input_tr = self.input_g[trainPoints, :]
-            #self.output_tr = self.output_g[trainPoints]
-            #self.input_ca = self.input_g[calpoints, :]
-            #self.output_ca = self.output_g[calpoints]
-            self.input_tr = self.input_d
-            self.output_tr = self.output_d
-            self.input_ca = self.input_e
-            self.output_ca = self.output_e
-            self.input_te = self.input_f
-            self.output_te = self.output_f
-            self.Iter_tr = int(len(self.input_tr))
+            self.last_sixth1 = self.input_test[-int(len(self.input_test) / 10):]
+            self.last_sixth2 = self.output_test[-int(len(self.output_test) / 10):]
+
+            # 最初の5/6をランダムに4/6と1/6に振り分ける
+            self.first_five_sixths_array1 = self.input_test[:-int(len(self.input_test) / 10)]
+            self.first_five_sixths_array2 = self.output_test[:-int(len(self.output_test) / 10)]
+
+            #self.permutation_indices_array1 = np.random.permutation(len(self.first_five_sixths_array1))
+
+            #self.five_sixths_array1 = self.input_test[self.permutation_indices_array1]
+            #self.five_sixths_array2 = self.output_test[self.permutation_indices_array1]
+
+            #self.split_index = int(len(self.first_five_sixths_array1) * 4/5)
+
+            #self.first_part1 = self.five_sixths_array1[:self.split_index]
+            #self.second_part1 = self.five_sixths_array1[self.split_index:]
+
+            #self.first_part2 = self.five_sixths_array2[:self.split_index]
+            #self.second_part2 = self.five_sixths_array2[self.split_index:]
+            
+            self.first_part1 = self.first_five_sixths_array1[:-int(len(self.input_test) / 10)]
+            self.second_part1 = self.first_five_sixths_array1[-int(len(self.input_test) / 10):]
+            self.first_part2 = self.first_five_sixths_array2[:-int(len(self.input_test) / 10)]
+            self.second_part2 = self.first_five_sixths_array2[-int(len(self.input_test) / 10):]
+
+            self.input_tr = self.first_part1
+            self.output_tr = self.first_part2
+            self.input_ca = self.second_part1
+            self.output_ca = self.second_part2
+            self.input_te = self.last_sixth1
+            self.output_te = self.last_sixth2
+            self.Iter_tr = len(self.input_tr)
             #data_path = data_path_temp + '/exp_data.npz'
             #トレーニングセットでカーネル計算
-            ol_tr = eval(self.method['method'])(input=self.input_tr, dict_band=self.method['dict_band'])        
+            ol_tr = eval(self.method['method'])(input=self.input_test, dict_band=self.method['dict_band'])        
             ol_tr.dict_define(self.method['variable'])
             self.train_vector = ol_tr.kernel_vector(self.input_tr)
             #トレーニングセットで重み計算

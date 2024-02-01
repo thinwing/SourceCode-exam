@@ -41,10 +41,11 @@ for noise_type in config.noise_types:
                 observation = np.load(data_path + 'outlier.npz')
                 noise = np.load(data_path + 'noise.npz')
                 data = np.load(data_path + 'data.npz')
-                ACI_data = runACI(output=observation['output_test'], input=data['input_test'], alpha=alpha_all, alpha_range=alpha_range, step=0.005, tinit=1000, splitSize=0.5)
+                ACI_data = runACI(output=observation['output_test'], input=data['input_test'], alpha=alpha_all, alpha_range=alpha_range, step=0.005, tinit=2000, splitSize=0.8)
                 coverage = ACI_data[0]
                 input_ACI = ACI_data[1]
                 func_est_final = ACI_data[2]
+                coverage_all = ACI_data[3]
                 now = datetime.datetime.now()
                 #data_path_temp = data_path
                 #data_path = 'truth/' + str(noise_type) + '/' + str(outlier_type) + '/outlier_rate=' + str(outlier_rate)  +'/Iter=' + str(config.Iter) + '/trial=' + str(i+1) + '/' 
@@ -57,7 +58,7 @@ for noise_type in config.noise_types:
                 
                 learn = optimize_ACI.ACIlearning_hi(observation=observation, noise=noise, Iter=config.Iter, alpha=alpha, trial=i+1, outlier_rate=outlier_rate)
                 grd_truth = grd_truth = optimize_ACI.gt(data_path=learn.data_path, observation=observation, noise=noise, data=data, alpha=alpha)
-                learn.eval_ACI(ground_truth=grd_truth, coverage=coverage, func_est_final=func_est_final, input=input_ACI)
+                learn.eval_ACI(ground_truth=grd_truth, coverage=coverage, coverage_all=coverage_all, func_est_final=func_est_final, input=input_ACI)
                 learn.save_ACI()
                 with open('log4.txt', 'a') as f:
                     f.write('\n' + '\t' + str(i + 1) + ' / ' + str(config.trial) + ' : ' + str(now))
