@@ -520,12 +520,12 @@ class online_learning_hal(base_learning_hal):
             #self.output_ca = self.output_e
             #self.input_te = self.input_f
             #self.output_te = self.output_f
-            self.last_sixth1 = self.input_test[-int(len(self.input_test)*1 / 4):]
-            self.last_sixth2 = self.output_test[-int(len(self.output_test)*1 / 4):]
+            self.last_sixth1 = self.input_test[-int(len(self.input_test)*1 / 5):]
+            self.last_sixth2 = self.output_test[-int(len(self.output_test)*1 / 5):]
 
             # 最初の5/6をランダムに4/6と1/6に振り分ける
-            self.first_five_sixths_array1 = self.input_test[:-int(len(self.input_test)*1 / 4)]
-            self.first_five_sixths_array2 = self.output_test[:-int(len(self.output_test)*1 / 4)]
+            self.first_five_sixths_array1 = self.input_test[:-int(len(self.input_test)*1 / 5)]
+            self.first_five_sixths_array2 = self.output_test[:-int(len(self.output_test)*1 / 5)]
 
             #self.permutation_indices_array1 = np.random.permutation(len(self.first_five_sixths_array1))
 
@@ -540,10 +540,10 @@ class online_learning_hal(base_learning_hal):
             #self.first_part2 = self.five_sixths_array2[:self.split_index]
             #self.second_part2 = self.five_sixths_array2[self.split_index:]
             
-            self.first_part1 = self.first_five_sixths_array1[:-int(len(self.input_test)*1 / 4)]
-            self.second_part1 = self.first_five_sixths_array1[-int(len(self.input_test)*1 / 4):]
-            self.first_part2 = self.first_five_sixths_array2[:-int(len(self.input_test)*1 / 4)]
-            self.second_part2 = self.first_five_sixths_array2[-int(len(self.input_test)*1 / 4):]
+            self.first_part1 = self.first_five_sixths_array1[:-int(len(self.input_test)*1 / 5)]
+            self.second_part1 = self.first_five_sixths_array1[-int(len(self.input_test)*1 / 5):]
+            self.first_part2 = self.first_five_sixths_array2[:-int(len(self.input_test)*1 / 5)]
+            self.second_part2 = self.first_five_sixths_array2[-int(len(self.input_test)*1 / 5):]
 
             self.input_tr = self.first_part1
             self.output_tr = self.first_part2
@@ -554,7 +554,7 @@ class online_learning_hal(base_learning_hal):
             self.Iter_tr = len(self.input_tr)
             self.Iter_te = len(self.input_te)
 
-            ol_tr = eval(self.method['method'])(input=self.input_test, dict_band=self.method['dict_band'])        
+            ol_tr = eval(self.method['method'])(input=self.first_five_sixths_array1, dict_band=self.method['dict_band'])        
             ol_tr.dict_define(self.method['variable'])
             self.train_vector = ol_tr.kernel_vector(self.input_tr)
             #トレーニングセットで重み計算
@@ -616,7 +616,6 @@ class online_learning_hal(base_learning_hal):
                 self.new_vector = ol_tr.kernel_vector(self.input_ca[0])
                 for a in range(len(self.alpha)):
                     self.kernel_weight[a] = updating(output=self.output_ca[0], kernel_vector=self.new_vector, step_size=config.step_size, alpha=self.alpha[a], kernel_weight=self.kernel_weight[a], loss=self.loss)
-                print(self.kernel_weight[a])
                 self.input_ca = np.delete(self.input_ca, 0, axis=0)
                 self.output_ca = np.delete(self.output_ca, 0, axis=0)
                 self.input_ca = np.vstack((self.input_ca,self.test_in))

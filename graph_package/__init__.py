@@ -24,6 +24,9 @@ from .figure_gamma_coverage import gamma_error
 from .figure_gamma_coveragehal import gamma_coveragehal
 from .figure_gamma_coveragehal import gamma_errorhal
 
+from .figure_gamma_coveragehal2 import gamma_coveragehal2
+from .figure_gamma_coveragehal2 import gamma_errorhal2
+
 from .figure_gamma_coveragehi import gamma_coveragehi
 from .figure_gamma_coveragehi import gamma_errorhi
 

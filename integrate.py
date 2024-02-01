@@ -217,7 +217,12 @@ def data_integrate_hal(data_path, method, loss, gamma, trial=config.trial):
             range_ave += result['range_ave'] / trial
         
         cov_db_temp[i] = result['coverage_db'][:, -1].reshape(-1) 
-        cov_temp[i] = (((result['coverage'])[1] - (result['coverage'])[0]).reshape(-1))[-1]
+        cov = result['coverage']
+        print(cov)
+        if cov.ndim == 0:
+            cov_temp[i] = (result['coverage']).reshape(-1)
+        else:
+            cov_temp[i] = (((result['coverage'])[1] - (result['coverage'])[0]).reshape(-1))[-1]
 
     cov_ave = st.tmean(cov_temp)
     cov_scale = np.sqrt(st.tvar(cov_temp) / trial)

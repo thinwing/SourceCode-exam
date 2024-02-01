@@ -22,7 +22,7 @@ Iter_batch = 500
 trial = 25
 outlier_rate_temp = np.arange(6) * 0.02
 #outlier_rate = outlier_rate_temp[:]
-outlier_rate = 0.04
+outlier_rate = 0.03
 
 noise_type_all = ('normal', 'linear_expansion', 'exp_wave',)
 noise_types = ('linear_expansion',)
@@ -35,7 +35,7 @@ outlier_types = ('sparse',)
 
 noise_type = 'linear_expansion'
 outlier_type = 'sparse'
-outlier_rate_single = 0.04
+outlier_rate_single = 0.03
 
 #--------- algorithms ---------#
 num_estimator = 1000
