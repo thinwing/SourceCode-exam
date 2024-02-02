@@ -676,12 +676,12 @@ class online_learning_hal(base_learning_hal):
         else:
             print('mise')
             print(self.Iter)
-            self.last_sixth1 = self.input_test[-int(len(self.input_test) / 10):]
-            self.last_sixth2 = self.output_test[-int(len(self.output_test) / 10):]
+            self.last_sixth1 = self.input_test[-int(len(self.input_test) / 6):]
+            self.last_sixth2 = self.output_test[-int(len(self.output_test) / 6):]
 
             # 最初の5/6をランダムに4/6と1/6に振り分ける
-            self.first_five_sixths_array1 = self.input_test[:-int(len(self.input_test) / 10)]
-            self.first_five_sixths_array2 = self.output_test[:-int(len(self.output_test) / 10)]
+            self.first_five_sixths_array1 = self.input_test[:-int(len(self.input_test) / 6)]
+            self.first_five_sixths_array2 = self.output_test[:-int(len(self.output_test) / 6)]
 
             #self.permutation_indices_array1 = np.random.permutation(len(self.first_five_sixths_array1))
 
@@ -696,10 +696,10 @@ class online_learning_hal(base_learning_hal):
             #self.first_part2 = self.five_sixths_array2[:self.split_index]
             #self.second_part2 = self.five_sixths_array2[self.split_index:]
             
-            self.first_part1 = self.first_five_sixths_array1[:-int(len(self.input_test) / 10)]
-            self.second_part1 = self.first_five_sixths_array1[-int(len(self.input_test) / 10):]
-            self.first_part2 = self.first_five_sixths_array2[:-int(len(self.input_test) / 10)]
-            self.second_part2 = self.first_five_sixths_array2[-int(len(self.input_test) / 10):]
+            self.first_part1 = self.first_five_sixths_array1[:-int(len(self.input_test) / 6)]
+            self.second_part1 = self.first_five_sixths_array1[-int(len(self.input_test) / 6):]
+            self.first_part2 = self.first_five_sixths_array2[:-int(len(self.input_test) / 6)]
+            self.second_part2 = self.first_five_sixths_array2[-int(len(self.input_test) / 6):]
 
             self.input_tr = self.first_part1
             self.output_tr = self.first_part2

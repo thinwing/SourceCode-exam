@@ -41,8 +41,9 @@ def dt_create(Iter, input_dim):
     else:
         center = np.random.rand(2, input_dim)
 
-    if Iter % 2 == 0:
-        inputa, inputb = np.array_split(input_train, 2, 0)
+    if Iter % 10 == 0:
+        inputa = input_train[-int(len(self.input_train) / 10):]
+        inputb = input_train[:-int(len(self.input_train) / 10)]
     else:
         print('Make Iter divisible by 2.')
         exit

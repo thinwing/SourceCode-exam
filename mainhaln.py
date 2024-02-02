@@ -76,8 +76,8 @@ elif config.optimize_flag == 'custom':
                     f.write('\noutlier_rate : ' + str(outlier_rate))
                     f.write('\n---------------------------------------------')
 
-                #for index_method, method in enumerate(config.methods):
-                    method = 'multi_kernel'
+                for index_method, method in enumerate(config.methods):
+                    #method = 'single_kernel'
                     with open('log5.txt', 'a') as f:
                         f.write('\nMethod : ' + str(method))
 

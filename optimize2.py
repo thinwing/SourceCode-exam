@@ -357,9 +357,10 @@ class online_learning_hal(base_learning_hal):
             self.func_est = self.learned[0]
             self.errt = 0
             print(self.func_est.shape)
-            for i in range(4001, self.Iter):
+            self.Iter_X = int(self.Iter * 4/5) + 1
+            for i in range(self.Iter_X, self.Iter):
                 if self.func_est[0,i-1,i] <= self.output_train[i] <= self.func_est[1,i-1,i]:
-                    self.errt += 1/1000
+                    self.errt += 1/(self.Iter - self.Iter_X + 1)
             self.kernel_weight = self.learned[1]
             self.func_est_final = self.func_est[:, - 1, :]
             self.Iter = gd.Iter

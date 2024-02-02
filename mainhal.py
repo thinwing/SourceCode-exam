@@ -75,7 +75,7 @@ elif config.optimize_flag == 'custom':
                     f.write('\n---------------------------------------------')
 
                 #for index_method, method in enumerate(config.methods):
-                    method = 'multi_kernel'
+                    method = 'single_kernel'
                     with open('log6.txt', 'a') as f:
                         f.write('\nMethod : ' + str(method))
 
@@ -102,12 +102,12 @@ elif config.optimize_flag == 'custom':
                                 learn.save()
                                 
                             elif eval('address.' + str(method))['processing'] == 'online':
-                                learn = optimize2.online_learning_hal(observation=observation, noise=noise, data=data, alpha=alpha, method=eval('address.' + str(method)), trial=i+1, outlier_rate=outlier_rate)
+                                learn = optimize.online_learning_hal(observation=observation, noise=noise, data=data, alpha=alpha, method=eval('address.' + str(method)), trial=i+1, outlier_rate=outlier_rate)
                                 #out_path = 'exp_data/dim=1/linear_expansion/sparse/outlier_rate=0.05/Iter=3000/trial=' + str(i+1) + '/outlier.npz'
                                 #tru = np.load(truth_path)
                                 #out = tru['out']
                                 #grd_truth = optimize.gt(data_path=learn.data_path, observation=observation, noise=noise, data=data, alpha=alpha, out=out)
-                                grd_truth = optimize2.gt(data_path=learn.data_path, observation=observation, noise=noise, data=data, alpha=alpha)
+                                grd_truth = optimize.gt(data_path=learn.data_path, observation=observation, noise=noise, data=data, alpha=alpha)
                                 learn.pre_learning()
                                 for loss_temp in config.losses:
                                     if str(loss_temp) == 'pinball':
