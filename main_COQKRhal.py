@@ -80,7 +80,7 @@ elif config.optimize_flag == 'custom':
                     f.write('\n---------------------------------------------')
 
                 #for index_method, method in enumerate(config.methods):
-                    method = 'single_kernel'
+                    method = 'multi_kernel'
                     with open('log5.txt', 'a') as f:
                         f.write('\nMethod : ' + str(method))
 

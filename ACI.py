@@ -83,9 +83,9 @@ def runACI(output, input, alpha, alpha_range, step, tinit, splitSize):
         if t >= (T - 1000):
             print(adaptErrSeq[t - tinit])
             coverage_all = coverage_all + adaptErrSeq[t - tinit]/1000
-        if t >= (T - 500):
+        if t >= (T - 600):
             print(adaptErrSeq[t - tinit])
-            coverage = coverage + adaptErrSeq[t - tinit]/500
+            coverage = coverage + adaptErrSeq[t - tinit]/600
         #covlen = (np.where((scores <= 0), 1, 0))
         #print(t)
         #print(covlen)

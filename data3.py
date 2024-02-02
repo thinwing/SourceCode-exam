@@ -10,7 +10,7 @@ def dtlo(data_path=data_path, Iter=config.Iter, input_dim=config.input_dim, nois
     mkdir(data_path, exist_ok=True)
     data_path += '/'
     # data create > save as npz file
-    input_train, output_true_train, input_test, output_true_test = dt_data2(Iter=Iter, input_dim=input_dim)
+    input_train, output_true_train, input_test, output_true_test = dt_data3(Iter=Iter, input_dim=input_dim)
     
     np.savez_compressed(data_path + 'data.npz', input_train=input_train, output_true_train=output_true_train, input_test=input_test, output_true_test=output_true_test)
      
@@ -38,7 +38,7 @@ def dthi(data_path=data_path, Iter=config.Iter, input_dim=config.input_dim, nois
     mkdir(data_path, exist_ok=True)
     data_path += '/'
     # data create > save as npz file
-    input_train, output_true_train, input_test, output_true_test = dt_data2(Iter=Iter, input_dim=input_dim)
+    input_train, output_true_train, input_test, output_true_test = dt_data3(Iter=Iter, input_dim=input_dim)
     
     np.savez_compressed(data_path + 'data.npz', input_train=input_train, output_true_train=output_true_train, input_test=input_test, output_true_test=output_true_test)
      
@@ -66,7 +66,7 @@ def dthal(data_path=data_path, Iter=config.Iter, input_dim=config.input_dim, noi
     mkdir(data_path, exist_ok=True)
     data_path += '/'
     # data create > save as npz file
-    input_train, output_true_train, input_test, output_true_test = dt_data2(Iter=Iter, input_dim=input_dim)
+    input_train, output_true_train, input_test, output_true_test = dt_data3(Iter=Iter, input_dim=input_dim)
     
     np.savez_compressed(data_path + 'data.npz', input_train=input_train, output_true_train=output_true_train, input_test=input_test, output_true_test=output_true_test)
      
@@ -88,7 +88,7 @@ def dthal(data_path=data_path, Iter=config.Iter, input_dim=config.input_dim, noi
     output_test_noise = output_train_noise
     
     np.savez_compressed(data_path + 'outlier.npz', output_train=output_train, output_test=output_test, output_train_noise=output_train_noise, output_test_noise=output_test_noise, outlier_type=outlier_type)
-    
+
 if __name__ == '__main__':
     #for i in range(11, config.trial):
         i = 10

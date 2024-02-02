@@ -76,8 +76,8 @@ elif config.optimize_flag == 'custom':
                     f.write('\noutlier_rate : ' + str(outlier_rate))
                     f.write('\n---------------------------------------------')
 
-                for index_method, method in enumerate(config.methods):
-                    #method = 'single_kernel'
+                #for index_method, method in enumerate(config.methods):
+                    method = 'multi_kernel'
                     with open('log5.txt', 'a') as f:
                         f.write('\nMethod : ' + str(method))
 
@@ -116,7 +116,7 @@ elif config.optimize_flag == 'custom':
 
                                 #learn = Optimize_CQR2.online_learning(observation=observation, noise=noise, data=data, alpha=alpha, method=eval('address.' + str(method)), trial=i+1, outlier_rate=outlier_rate)
                                 #grd_truth = Optimize_CQR2.gtCQR(data_path=learn.data_path, observation=observation, noise=noise, data=data, alpha=alpha)
-                                learn.pre_learning()
+                                #learn.pre_learning()
                                 for loss_temp in config.losses:
                                     if str(loss_temp) == 'pinball':
                                         loss = eval('address.' + str(loss_temp))
