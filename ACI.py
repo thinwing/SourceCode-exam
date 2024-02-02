@@ -80,6 +80,9 @@ def runACI(output, input, alpha, alpha_range, step, tinit, splitSize):
         
         alphat += step * (adaptErrSeq[t - tinit] - 1 + alpha_range)
 
+        if t >= (T - 1000):
+            print(adaptErrSeq[t - tinit])
+            coverage_all = coverage_all + adaptErrSeq[t - tinit]/1000
         if t >= (T - 500):
             print(adaptErrSeq[t - tinit])
             coverage = coverage + adaptErrSeq[t - tinit]/500
@@ -95,5 +98,6 @@ def runACI(output, input, alpha, alpha_range, step, tinit, splitSize):
     higher_n = high.reshape(-1, 1) + XX
     func_est_final = np.hstack((lower_n, higher_n)).T
     coverage = 1 - coverage
+    coverage_all = 1 - coverage_all
 
     return coverage, X, func_est_final, coverage_all
