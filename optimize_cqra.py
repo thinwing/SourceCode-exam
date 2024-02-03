@@ -112,12 +112,11 @@ class online_learning_lo(base_learning_lo):
 
         else:
             print(self.Iter)
-            self.last_sixth1 = self.input_test[-int(len(self.input_test) / 5):]
-            self.last_sixth2 = self.output_test[-int(len(self.output_test) / 5):]
+            self.last_sixth1 = self.input_test[-int(len(self.input_test)*1 / 5):]
+            self.last_sixth2 = self.output_test[-int(len(self.output_test)*1 / 5):]
 
-            # 最初の5/6をランダムに4/6と1/6に振り分ける
-            self.first_five_sixths_array1 = self.input_test[:-int(len(self.input_test) / 5)]
-            self.first_five_sixths_array2 = self.output_test[:-int(len(self.output_test) / 5)]
+            self.first_five_sixths_array1 = self.input_test[:-int(len(self.input_test)*1 / 5)]
+            self.first_five_sixths_array2 = self.output_test[:-int(len(self.output_test)*1 / 5)]
 
             #self.permutation_indices_array1 = np.random.permutation(len(self.first_five_sixths_array1))
 
@@ -132,8 +131,10 @@ class online_learning_lo(base_learning_lo):
             #self.first_part2 = self.five_sixths_array2[:self.split_index]
             #self.second_part2 = self.five_sixths_array2[self.split_index:]
             
-            self.first_part1, self.second_part1 = np.array_split(self.first_five_sixths_array1, 2, 0)
-            self.first_part2, self.second_part2 = np.array_split(self.first_five_sixths_array2, 2, 0)
+            self.first_part1 = self.first_five_sixths_array1[:-int(len(self.input_test)*1 / 5)]
+            self.second_part1 = self.first_five_sixths_array1[-int(len(self.input_test)*1 / 5):]
+            self.first_part2 = self.first_five_sixths_array2[:-int(len(self.input_test)*1 / 5)]
+            self.second_part2 = self.first_five_sixths_array2[-int(len(self.input_test)*1 / 5):]
 
             self.input_tr = self.first_part1
             self.output_tr = self.first_part2
@@ -144,14 +145,13 @@ class online_learning_lo(base_learning_lo):
             self.Iter_tr = len(self.input_tr)
             self.Iter_te = len(self.input_te)
 
-            ol_tr = eval(self.method['method'])(input=self.input_test, dict_band=self.method['dict_band'])        
+            ol_tr = eval(self.method['method'])(input=self.first_five_sixths_array1, dict_band=self.method['dict_band'])        
             ol_tr.dict_define(self.method['variable'])
             self.train_vector = ol_tr.kernel_vector(self.input_tr)
             #トレーニングセットで重み計算
             gd = grad(alpha=self.alpha, loss=loss, Iter=self.Iter_tr, kernel_vector=self.train_vector, kernel_vector_eval=self.train_vector, output_train=self.output_tr)
             self.learned = gd.learning(step_size=config.step_size)
             self.func_est = self.learned[0]
-            self.func_est_semi = self.func_est[:, - 1, :]
             self.func_est_fin = np.zeros([len(self.alpha), 1, len(self.output_train)])      
             #self.func_est_fin = self.func_est[:, - 1, :]
             self.kernel_weight = self.learned[1]
@@ -179,6 +179,7 @@ class online_learning_lo(base_learning_lo):
                 self.func_hi=self.func_high_c.reshape(-1, 1)
                 self.scores_c = np.maximum(self.output_ca - self.func_high_c.reshape(-1, 1), self.func_low_c.reshape(-1, 1) - self.output_ca)
                 self.confQuantAdapt_c = np.percentile(self.scores_c, self.alphat * 100)
+                print(self.alphat)
                 print(self.confQuantAdapt_c)
                 self.X_c = self.confQuantAdapt_c
                 #テストセットでカーネル計算
@@ -302,12 +303,11 @@ class online_learning_hi(base_learning_hi):
 
         else:
             print(self.Iter)
-            self.last_sixth1 = self.input_test[-int(len(self.input_test) / 5):]
-            self.last_sixth2 = self.output_test[-int(len(self.output_test) / 5):]
+            self.last_sixth1 = self.input_test[-int(len(self.input_test)*1 / 5):]
+            self.last_sixth2 = self.output_test[-int(len(self.output_test)*1 / 5):]
 
-            # 最初の5/6をランダムに4/6と1/6に振り分ける
-            self.first_five_sixths_array1 = self.input_test[:-int(len(self.input_test) / 5)]
-            self.first_five_sixths_array2 = self.output_test[:-int(len(self.output_test) / 5)]
+            self.first_five_sixths_array1 = self.input_test[:-int(len(self.input_test)*1 / 5)]
+            self.first_five_sixths_array2 = self.output_test[:-int(len(self.output_test)*1 / 5)]
 
             #self.permutation_indices_array1 = np.random.permutation(len(self.first_five_sixths_array1))
 
@@ -322,8 +322,10 @@ class online_learning_hi(base_learning_hi):
             #self.first_part2 = self.five_sixths_array2[:self.split_index]
             #self.second_part2 = self.five_sixths_array2[self.split_index:]
             
-            self.first_part1, self.second_part1 = np.array_split(self.first_five_sixths_array1, 2, 0)
-            self.first_part2, self.second_part2 = np.array_split(self.first_five_sixths_array2, 2, 0)
+            self.first_part1 = self.first_five_sixths_array1[:-int(len(self.input_test)*1 / 5)]
+            self.second_part1 = self.first_five_sixths_array1[-int(len(self.input_test)*1 / 5):]
+            self.first_part2 = self.first_five_sixths_array2[:-int(len(self.input_test)*1 / 5)]
+            self.second_part2 = self.first_five_sixths_array2[-int(len(self.input_test)*1 / 5):]
             
             self.input_tr = self.first_part1
             self.output_tr = self.first_part2
@@ -334,14 +336,13 @@ class online_learning_hi(base_learning_hi):
             self.Iter_tr = len(self.input_tr)
             self.Iter_te = len(self.input_te)
 
-            ol_tr = eval(self.method['method'])(input=self.input_test, dict_band=self.method['dict_band'])        
+            ol_tr = eval(self.method['method'])(input=self.first_five_sixths_array1, dict_band=self.method['dict_band'])        
             ol_tr.dict_define(self.method['variable'])
             self.train_vector = ol_tr.kernel_vector(self.input_tr)
             #トレーニングセットで重み計算
             gd = grad(alpha=self.alpha, loss=loss, Iter=self.Iter_tr, kernel_vector=self.train_vector, kernel_vector_eval=self.train_vector, output_train=self.output_tr)
             self.learned = gd.learning(step_size=config.step_size)
             self.func_est = self.learned[0]
-            self.func_est_semi = self.func_est[:, - 1, :]
             self.func_est_fin = np.zeros([len(self.alpha), 1, len(self.output_train)])      
             #self.func_est_fin = self.func_est[:, - 1, :]
             self.kernel_weight = self.learned[1]
@@ -369,6 +370,7 @@ class online_learning_hi(base_learning_hi):
                 self.func_hi=self.func_high_c.reshape(-1, 1)
                 self.scores_c = np.maximum(self.output_ca - self.func_high_c.reshape(-1, 1), self.func_low_c.reshape(-1, 1) - self.output_ca)
                 self.confQuantAdapt_c = np.percentile(self.scores_c, self.alphat * 100)
+                print(self.alphat)
                 print(self.confQuantAdapt_c)
                 self.X_c = self.confQuantAdapt_c
                 #テストセットでカーネル計算
@@ -561,7 +563,6 @@ class online_learning_hal(base_learning_hal):
             gd = grad(alpha=self.alpha, loss=loss, Iter=self.Iter_tr, kernel_vector=self.train_vector, kernel_vector_eval=self.train_vector, output_train=self.output_tr)
             self.learned = gd.learning(step_size=config.step_size)
             self.func_est = self.learned[0]
-            self.func_est_semi = self.func_est[:, - 1, :]
             self.func_est_fin = np.zeros([len(self.alpha), 1, len(self.output_train)])      
             #self.func_est_fin = self.func_est[:, - 1, :]
             self.kernel_weight = self.learned[1]
@@ -710,12 +711,12 @@ class online_learning(base_learning):
 
         else:
             print(self.Iter)
-            self.last_sixth1 = self.input_test[-int(len(self.input_test) / 5):]
-            self.last_sixth2 = self.output_test[-int(len(self.output_test) / 5):]
+            self.last_sixth1 = self.input_test[-int(len(self.input_test)*1 / 5):]
+            self.last_sixth2 = self.output_test[-int(len(self.output_test)*1 / 5):]
 
             # 最初の5/6をランダムに4/6と1/6に振り分ける
-            self.first_five_sixths_array1 = self.input_test[:-int(len(self.input_test) / 5)]
-            self.first_five_sixths_array2 = self.output_test[:-int(len(self.output_test) / 5)]
+            self.first_five_sixths_array1 = self.input_test[:-int(len(self.input_test)*1 / 5)]
+            self.first_five_sixths_array2 = self.output_test[:-int(len(self.output_test)*1 / 5)]
 
             #self.permutation_indices_array1 = np.random.permutation(len(self.first_five_sixths_array1))
 
@@ -730,9 +731,11 @@ class online_learning(base_learning):
             #self.first_part2 = self.five_sixths_array2[:self.split_index]
             #self.second_part2 = self.five_sixths_array2[self.split_index:]
             
-            self.first_part1, self.second_part1 = np.array_split(self.first_five_sixths_array1, 2, 0)
-            self.first_part2, self.second_part2 = np.array_split(self.first_five_sixths_array2, 2, 0)
-            
+            self.first_part1 = self.first_five_sixths_array1[:-int(len(self.input_test)*1 / 5)]
+            self.second_part1 = self.first_five_sixths_array1[-int(len(self.input_test)*1 / 5):]
+            self.first_part2 = self.first_five_sixths_array2[:-int(len(self.input_test)*1 / 5)]
+            self.second_part2 = self.first_five_sixths_array2[-int(len(self.input_test)*1 / 5):]
+
             self.input_tr = self.first_part1
             self.output_tr = self.first_part2
             self.input_ca = self.second_part1
@@ -742,14 +745,13 @@ class online_learning(base_learning):
             self.Iter_tr = len(self.input_tr)
             self.Iter_te = len(self.input_te)
 
-            ol_tr = eval(self.method['method'])(input=self.input_test, dict_band=self.method['dict_band'])        
+            ol_tr = eval(self.method['method'])(input=self.first_five_sixths_array1, dict_band=self.method['dict_band'])        
             ol_tr.dict_define(self.method['variable'])
             self.train_vector = ol_tr.kernel_vector(self.input_tr)
             #トレーニングセットで重み計算
             gd = grad(alpha=self.alpha, loss=loss, Iter=self.Iter_tr, kernel_vector=self.train_vector, kernel_vector_eval=self.train_vector, output_train=self.output_tr)
             self.learned = gd.learning(step_size=config.step_size)
             self.func_est = self.learned[0]
-            self.func_est_semi = self.func_est[:, - 1, :]
             self.func_est_fin = np.zeros([len(self.alpha), 1, len(self.output_train)])      
             #self.func_est_fin = self.func_est[:, - 1, :]
             self.kernel_weight = self.learned[1]
@@ -778,6 +780,7 @@ class online_learning(base_learning):
                 self.func_hi=self.func_high_c.reshape(-1, 1)
                 self.scores_c = np.maximum(self.output_ca - self.func_high_c.reshape(-1, 1), self.func_low_c.reshape(-1, 1) - self.output_ca)
                 self.confQuantAdapt_c = np.percentile(self.scores_c, self.alphat * 100)
+                print(self.alphat)
                 print(self.confQuantAdapt_c)
                 self.X_c = self.confQuantAdapt_c
                 #テストセットでカーネル計算
