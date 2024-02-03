@@ -615,12 +615,15 @@ class online_learning_hal(base_learning_hal):
                 self.test_out = self.test_out.reshape(-1, 1)
                 
                 self.new_vector = ol_tr.kernel_vector(self.input_ca[0])
+                print(self.new_vector.shape)
                 for a in range(len(self.alpha)):
                     self.kernel_weight[a] = updating(output=self.output_ca[0], kernel_vector=self.new_vector, step_size=config.step_size, alpha=self.alpha[a], kernel_weight=self.kernel_weight[a], loss=self.loss)
+                
                 self.input_ca = np.delete(self.input_ca, 0, axis=0)
                 self.output_ca = np.delete(self.output_ca, 0, axis=0)
                 self.input_ca = np.vstack((self.input_ca,self.test_in))
                 self.output_ca = np.vstack((self.output_ca,self.test_out))
+                print(len(self.output_ca))
 
             self.final_vector = ol_tr.kernel_vector(self.input_train)
             for a in range(len(self.alpha)):

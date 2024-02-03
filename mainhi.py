@@ -2,6 +2,7 @@ import graph
 #import data as dt
 import data2 as dt
 import optimize
+import optimize2
 from integrate import data_integrate_hi as integrate
 
 import datetime
@@ -51,8 +52,8 @@ if config.optimize_flag == 'all':
                                 learn.save()
                                 
                             elif eval('address.' + config.method)['processing'] == 'online':
-                                learn = optimize.online_learning_hi(observation=observation, noise=noise, data=data, alpha=alpha, method=eval('address.' + method), trial=i+1)
-                                grd_truth = optimize.gt(data_path=learn.data_path, observation=observation, noise=noise, data=data, alpha=alpha)
+                                learn = optimize2.online_learning_hi(observation=observation, noise=noise, data=data, alpha=alpha, method=eval('address.' + method), trial=i+1)
+                                grd_truth = optimize2.gt(data_path=learn.data_path, observation=observation, noise=noise, data=data, alpha=alpha)
                                 learn.pre_learning()
                                 for loss in config.loss_all:
                                     learn.learning(loss=eval('address.' + loss))
@@ -101,12 +102,12 @@ elif config.optimize_flag == 'custom':
                                 learn.save()
                                 
                             elif eval('address.' + str(method))['processing'] == 'online':
-                                learn = optimize.online_learning_hi(observation=observation, noise=noise, data=data, alpha=alpha, method=eval('address.' + str(method)), trial=i+1, outlier_rate=outlier_rate)
+                                learn = optimize2.online_learning_hi(observation=observation, noise=noise, data=data, alpha=alpha, method=eval('address.' + str(method)), trial=i+1, outlier_rate=outlier_rate)
                                 #out_path = 'exp_data/dim=1/linear_expansion/sparse/outlier_rate=0.05/Iter=3000/trial=' + str(i+1) + '/outlier.npz'
                                 #tru = np.load(truth_path)
                                 #out = tru['out']
                                 #grd_truth = optimize.gt(data_path=learn.data_path, observation=observation, noise=noise, data=data, alpha=alpha, out=out)
-                                grd_truth = optimize.gt(data_path=learn.data_path, observation=observation, noise=noise, data=data, alpha=alpha)
+                                grd_truth = optimize2.gt(data_path=learn.data_path, observation=observation, noise=noise, data=data, alpha=alpha)
                                 learn.pre_learning()
                                 for loss_temp in config.losses:
                                     if str(loss_temp) == 'pinball':
@@ -127,7 +128,10 @@ elif config.optimize_flag == 'custom':
                                             with open('log6.txt', 'a') as f:
                                                 f.write('\n' +'gamma = ' + str(gamma))
                                                 f.write('\n' + '\t' + str(i + 1) + ' / ' + str(config.trial) + ' : ' + str(now))
-                                                f.write('\n' + '\t\tCoverage rate = ' + str((learn.coverage[1] - learn.coverage[0])[-1]))
+                                                if isinstance(learn.coverage, float):
+                                                    f.write('\n' + '\t\tCoverage rate = ' + str((learn.coverage)))
+                                                else:
+                                                    f.write('\n' + '\t\tCoverage rate = ' + str((learn.coverage[1] - learn.coverage[0])[-1]))
                             else:
                                 print('ERROR: You should choose a method correctly.')
 
