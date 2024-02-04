@@ -14,7 +14,7 @@ limit = 1
 input_dim = 1
 output_dim = 1
 # Iter = 20000
-Iter = 3000
+Iter = 4000
 Iter_CQR = int(Iter/3)# figure
 #Iter_a = 2000
 #Iter_b = 1000
@@ -73,7 +73,7 @@ regular_pdm = np.array([0.0])
 ## Pinball Loss : Moreau Envelope
 # gamma = 0.0001
 #gamma = 10.0
-gamma = 10.0 ** (np.arange(3) - 1)
+gamma = 10.0 ** (np.arange(1) - 1)
 #gamma = np.array([1.0, 10.0])
 #gamma = np.array([100.0, 1000.0])
 #gamma = np.array([10.0])

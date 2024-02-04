@@ -12,8 +12,8 @@ def outlier_create_lo(input, output_true, noise_real, outlier_type):
         arr = np.random.choice(Iter, size=size, replace=False)
         zero = np.zeros((Iter, 1))
         for s in arr:
-            zero[s] = -1 * np.random.randint(10, 101)
-            #zero[s] = -1 * np.sqrt(1000) * np.abs(np.random.randn())
+            #zero[s] = -1 * np.random.randint(10, 101)
+            zero[s] = -1 * np.sqrt(1000) * np.abs(np.random.randn())
         print(zero[s])    
         output = output + zero
         
@@ -37,8 +37,8 @@ def outlier_create_hi(input, output_true, noise_real, outlier_type):
         arr = np.random.choice(Iter, size=size, replace=False)
         zero = np.zeros((Iter, 1))
         for s in arr:
-            #zero[s] = np.sqrt(1000) * np.abs(np.random.randn())
-            zero[s] = np.random.randint(10, 101)
+            zero[s] = np.sqrt(1000) * np.abs(np.random.randn())
+            #zero[s] = np.random.randint(10, 101)
         print(zero[s])    
         output = output + zero
         
