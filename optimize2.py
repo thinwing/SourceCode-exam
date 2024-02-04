@@ -50,33 +50,16 @@ class base_learning():
     def eval(self, ground_truth):
         self.coverage_all = coverage(func_est=self.func_est, output_test=self.output_test, alpha=self.alpha, Iter=self.Iter, method=self.method)
         # print(self.coverage_all)
-        self.func_est_te = self.func_est[-int(len(self.func_est) / 10):]
-        self.output_te = self.output_test[-int(len(self.output_test) / 10):]
-        self.coverage = coverage(func_est=self.func_est_te, output_test=self.output_te, alpha=self.alpha, Iter=self.Iter, method=self.method)
-        print("-----------------------------------")
-        num_div = int(len(self.coverage[0]) / 10)
-        print("coverage_")
-        for i in range(10):
-            print(self.coverage[0,i*num_div:i*num_div+5].reshape(1, -1))
-        print(">>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>")
-        for i in range(10):
-            print(self.coverage[1,i*num_div:i*num_div+5].reshape(1, -1))
-
-        print("^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^")
-        print("coverage")
-        for i in range(10):
-            print((self.coverage[1,i*num_div:i*num_div+5] - self.coverage[0,i*num_div:i*num_div+5]).reshape(1, -1))
+        print(self.func_est_final.shape)
+        #self.coverage = coverage(func_est=self.func_est_te, output_test=self.output_te, alpha=self.alpha, Iter=int(self.Iter/10), method=self.method)
+        self.coverage = self.errt
         self.range_func_est_ave, self.coverage_db = error(func_est=self.func_est, gt=ground_truth, Iter=self.Iter, method=self.method)
-        print("-----------------------------------")
-        print("error")
-        for i in range(10):
-            print(10 * np.log10(self.coverage_db[2, i*num_div:i*num_div+5]).reshape(1, -1))
-        print(np.argmin(self.coverage_db[2]).reshape(1, -1))
-        print(np.min(10 * np.log10(self.coverage_db[2])).reshape(1, -1))
 
 class online_learning(base_learning):
     def pre_learning(self):
-        ol = eval(self.method['method'])(input=self.input_train, dict_band=self.method['dict_band'])        
+        self.last_sixth1 = self.input_train[:-int(len(self.input_test)*1 / 5)]
+        self.last_sixth2 = self.output_train[:-int(len(self.output_test)*1 / 5)]
+        ol = eval(self.method['method'])(input=self.last_sixth1, dict_band=self.method['dict_band'])        
 
         ol.dict_define(self.method['variable'])
         self.kernel_vector = ol.kernel_vector(self.input_train)
@@ -101,6 +84,12 @@ class online_learning(base_learning):
             gd = grad(alpha=self.alpha, loss=loss, Iter=self.Iter, kernel_vector=self.kernel_vector, kernel_vector_eval=self.kernel_vector_eval, output_train=self.output_train)
             self.learned = gd.learning(step_size=config.step_size)
             self.func_est = self.learned[0]
+            self.errt = 0
+            print(self.func_est.shape)
+            self.Iter_X = int(self.Iter * 4/5)
+            for i in range(self.Iter_X, self.Iter):
+                if self.func_est[0,i-1,i] <= self.output_train[i] <= self.func_est[1,i-1,i]:
+                    self.errt += 1/(self.Iter - self.Iter_X + 1)
             self.kernel_weight = self.learned[1]
             self.func_est_final = self.func_est[:, - 1, :]
             self.Iter = gd.Iter
@@ -140,33 +129,16 @@ class base_learning_lo():
     def eval(self, ground_truth):
         self.coverage_all = coverage(func_est=self.func_est, output_test=self.output_test, alpha=self.alpha, Iter=self.Iter, method=self.method)
         # print(self.coverage_all)
-        self.func_est_te = self.func_est[-int(len(self.func_est) / 10):]
-        self.output_te = self.output_test[-int(len(self.output_test) / 10):]
-        self.coverage = coverage(func_est=self.func_est_te, output_test=self.output_te, alpha=self.alpha, Iter=self.Iter, method=self.method)
-        print("-----------------------------------")
-        num_div = int(len(self.coverage[0]) / 10)
-        print("coverage_")
-        for i in range(10):
-            print(self.coverage[0,i*num_div:i*num_div+5].reshape(1, -1))
-        print(">>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>")
-        for i in range(10):
-            print(self.coverage[1,i*num_div:i*num_div+5].reshape(1, -1))
-
-        print("^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^")
-        print("coverage")
-        for i in range(10):
-            print((self.coverage[1,i*num_div:i*num_div+5] - self.coverage[0,i*num_div:i*num_div+5]).reshape(1, -1))
+        print(self.func_est_final.shape)
+        #self.coverage = coverage(func_est=self.func_est_te, output_test=self.output_te, alpha=self.alpha, Iter=int(self.Iter/10), method=self.method)
+        self.coverage = self.errt
         self.range_func_est_ave, self.coverage_db = error(func_est=self.func_est, gt=ground_truth, Iter=self.Iter, method=self.method)
-        print("-----------------------------------")
-        print("error")
-        for i in range(10):
-            print(10 * np.log10(self.coverage_db[2, i*num_div:i*num_div+5]).reshape(1, -1))
-        print(np.argmin(self.coverage_db[2]).reshape(1, -1))
-        print(np.min(10 * np.log10(self.coverage_db[2])).reshape(1, -1))
 
 class online_learning_lo(base_learning_lo):
     def pre_learning(self):
-        ol = eval(self.method['method'])(input=self.input_train, dict_band=self.method['dict_band'])        
+        self.last_sixth1 = self.input_train[:-int(len(self.input_test)*1 / 5)]
+        self.last_sixth2 = self.output_train[:-int(len(self.output_test)*1 / 5)]
+        ol = eval(self.method['method'])(input=self.last_sixth1, dict_band=self.method['dict_band'])        
 
         ol.dict_define(self.method['variable'])
         self.kernel_vector = ol.kernel_vector(self.input_train)
@@ -191,6 +163,12 @@ class online_learning_lo(base_learning_lo):
             gd = grad(alpha=self.alpha, loss=loss, Iter=self.Iter, kernel_vector=self.kernel_vector, kernel_vector_eval=self.kernel_vector_eval, output_train=self.output_train)
             self.learned = gd.learning(step_size=config.step_size)
             self.func_est = self.learned[0]
+            self.errt = 0
+            print(self.func_est.shape)
+            self.Iter_X = int(self.Iter * 4/5)
+            for i in range(self.Iter_X, self.Iter):
+                if self.func_est[0,i-1,i] <= self.output_train[i] <= self.func_est[1,i-1,i]:
+                    self.errt += 1/(self.Iter - self.Iter_X + 1)
             self.kernel_weight = self.learned[1]
             self.func_est_final = self.func_est[:, - 1, :]
             self.Iter = gd.Iter
@@ -230,33 +208,17 @@ class base_learning_hi():
     def eval(self, ground_truth):
         self.coverage_all = coverage(func_est=self.func_est, output_test=self.output_test, alpha=self.alpha, Iter=self.Iter, method=self.method)
         # print(self.coverage_all)
-        self.func_est_te = self.func_est[-int(len(self.func_est) / 10):]
-        self.output_te = self.output_test[-int(len(self.output_test) / 10):]
-        self.coverage = coverage(func_est=self.func_est_te, output_test=self.output_te, alpha=self.alpha, Iter=self.Iter, method=self.method)
-        print("-----------------------------------")
-        num_div = int(len(self.coverage[0]) / 10)
-        print("coverage_")
-        for i in range(10):
-            print(self.coverage[0,i*num_div:i*num_div+5].reshape(1, -1))
-        print(">>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>")
-        for i in range(10):
-            print(self.coverage[1,i*num_div:i*num_div+5].reshape(1, -1))
-
-        print("^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^")
-        print("coverage")
-        for i in range(10):
-            print((self.coverage[1,i*num_div:i*num_div+5] - self.coverage[0,i*num_div:i*num_div+5]).reshape(1, -1))
+        print(self.func_est_final.shape)
+        #self.coverage = coverage(func_est=self.func_est_te, output_test=self.output_te, alpha=self.alpha, Iter=int(self.Iter/10), method=self.method)
+        self.coverage = self.errt
         self.range_func_est_ave, self.coverage_db = error(func_est=self.func_est, gt=ground_truth, Iter=self.Iter, method=self.method)
-        print("-----------------------------------")
-        print("error")
-        for i in range(10):
-            print(10 * np.log10(self.coverage_db[2, i*num_div:i*num_div+5]).reshape(1, -1))
-        print(np.argmin(self.coverage_db[2]).reshape(1, -1))
-        print(np.min(10 * np.log10(self.coverage_db[2])).reshape(1, -1))
 
 class online_learning_hi(base_learning_hi):
     def pre_learning(self):
-        ol = eval(self.method['method'])(input=self.input_train, dict_band=self.method['dict_band'])        
+        self.last_sixth1 = self.input_train[:-int(len(self.input_test)*1 / 5)]
+        self.last_sixth2 = self.output_train[:-int(len(self.output_test)*1 / 5)]
+        print(len(self.last_sixth1))
+        ol = eval(self.method['method'])(input=self.last_sixth1, dict_band=self.method['dict_band'])        
 
         ol.dict_define(self.method['variable'])
         self.kernel_vector = ol.kernel_vector(self.input_train)
@@ -281,6 +243,12 @@ class online_learning_hi(base_learning_hi):
             gd = grad(alpha=self.alpha, loss=loss, Iter=self.Iter, kernel_vector=self.kernel_vector, kernel_vector_eval=self.kernel_vector_eval, output_train=self.output_train)
             self.learned = gd.learning(step_size=config.step_size)
             self.func_est = self.learned[0]
+            self.errt = 0
+            print(self.func_est.shape)
+            self.Iter_X = int(self.Iter * 4/5)
+            for i in range(self.Iter_X, self.Iter):
+                if self.func_est[0,i-1,i] <= self.output_train[i] <= self.func_est[1,i-1,i]:
+                    self.errt += 1/(self.Iter - self.Iter_X + 1)
             self.kernel_weight = self.learned[1]
             self.func_est_final = self.func_est[:, - 1, :]
             self.Iter = gd.Iter
@@ -332,7 +300,6 @@ class online_learning_hal(base_learning_hal):
         ol = eval(self.method['method'])(input=self.last_sixth1, dict_band=self.method['dict_band'])        
 
         ol.dict_define(self.method['variable'])
-
         self.kernel_vector = ol.kernel_vector(self.input_train)
         self.kernel_vector_eval = ol.kernel_vector(self.input_test)
         
@@ -357,9 +324,10 @@ class online_learning_hal(base_learning_hal):
             self.func_est = self.learned[0]
             self.errt = 0
             print(self.func_est.shape)
-            for i in range(4001, self.Iter):
+            self.Iter_X = int(self.Iter * 4/5)
+            for i in range(self.Iter_X, self.Iter):
                 if self.func_est[0,i-1,i] <= self.output_train[i] <= self.func_est[1,i-1,i]:
-                    self.errt += 1/1000
+                    self.errt += 1/(self.Iter - self.Iter_X + 1)
             self.kernel_weight = self.learned[1]
             self.func_est_final = self.func_est[:, - 1, :]
             self.Iter = gd.Iter

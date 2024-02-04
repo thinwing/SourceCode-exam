@@ -1,7 +1,7 @@
 import graph
 import data as dt
 import optimize
-import optimize_cqre
+import optimize_cqra
 from integrate import data_integrate as integrate
 from integrate2 import data_integrate_CQRlo as integrate_CQR
 from algorithms.online.gradient_descent import online_learning as grad
@@ -104,8 +104,8 @@ elif config.optimize_flag == 'custom':
                             elif eval('address.' + str(method))['processing'] == 'online':
                                 #learn = Optimize_CQR.online_learning_lo(observation=observation, noise=noise, data=data, alpha=alpha, method=eval('address.' + str(method)), trial=i+1, outlier_rate=outlier_rate)
                                 #grd = Optimize_CQR.gtCQR(data_path=learn.data_path, observation=observation, noise=noise, data=data, alpha=alpha)
-                                learn = optimize_cqre.online_learning_lo(observation=observation, noise=noise, data=data, alpha=alpha, method=eval('address.' + str(method)), trial=i+1, outlier_rate=outlier_rate)
-                                grd = optimize_cqre.gtCQR(data_path=learn.data_path, observation=observation, noise=noise, data=data, alpha=alpha)
+                                learn = optimize_cqra.online_learning_lo(observation=observation, noise=noise, data=data, alpha=alpha, method=eval('address.' + str(method)), trial=i+1, outlier_rate=outlier_rate)
+                                grd = optimize_cqra.gtCQR(data_path=learn.data_path, observation=observation, noise=noise, data=data, alpha=alpha)
                                 grd_truth = grd[1]
                                 
                                 #truth_path = 'exp_data/dim=1/linear_expansion/sparse/outlier_rate=0.05/Iter=3000/trial=' + str(i+1) + '/outlier.npz'
