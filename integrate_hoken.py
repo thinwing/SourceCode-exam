@@ -8,9 +8,9 @@ import optimize
 #from integrate import data_integrate_lo as integrate
 #from integrate import data_integrate_CQRlo as integrateCQR
 
-from integrate import data_integrate_hi as integrate
-from integrate import data_integrate_CQRhi as integrateCQR
-from integrate2 import data_integrate_CQRhi as integrateCQR2
+from integrate import data_integrate_lo as integrate
+from integrate import data_integrate_CQRlo as integrateCQR
+from integrate2 import data_integrate_CQRlo as integrateCQR2
 
 import datetime
 import configuration.config as config
@@ -23,12 +23,12 @@ import numpy as np
 for method in config.methods:
     for loss_temp in config.losses:
         for gamma in config.gamma:
-            data_path_temp = 'result/text/dim=1/linear_expansion/sparse/outlier_rate=0.03/Iter=3000/alpha=0.95'
+            data_path_temp = 'result/text/dim=1/linear_expansion/sparse/outlier_rate=0.03/Iter=5000/alpha=0.95'
             integrate(data_path=data_path_temp, method=str(method), loss=loss_temp, gamma=gamma, trial=config.trial)
 
 for method in config.methods:
     for loss_temp in config.losses:
         for gamma in config.gamma:
-            data_path_temp = 'result/text/dim=1/linear_expansion/sparse/outlier_rate=0.03/Iter=1000/alpha=0.95'
+            data_path_temp = 'result/text/dim=1/linear_expansion/sparse/outlier_rate=0.03/Iter=1666/alpha=0.95'
             #integrateCQR(data_path=data_path_temp, method=str(method), loss=loss_temp, gamma=gamma, trial=config.trial)
             integrateCQR2(data_path=data_path_temp, method=str(method), loss=loss_temp, gamma=gamma, trial=config.trial)
