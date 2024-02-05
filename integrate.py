@@ -80,7 +80,11 @@ def data_integrate(data_path, method, loss, gamma, trial=config.trial):
             range_ave += result['range_ave'] / trial
         
         cov_db_temp[i] = result['coverage_db'][:, -1].reshape(-1) 
-        cov_temp[i] = (((result['coverage'])[1] - (result['coverage'])[0]).reshape(-1))[-1]
+        cov = result['coverage']
+        if cov.ndim == 0:
+            cov_temp[i] = (result['coverage']).reshape(-1)
+        else:
+            cov_temp[i] = (((result['coverage'])[1] - (result['coverage'])[0]).reshape(-1))[-1]
 
     cov_ave = st.tmean(cov_temp)
     cov_scale = np.sqrt(st.tvar(cov_temp) / trial)
@@ -124,7 +128,11 @@ def data_integrate_hi(data_path, method, loss, gamma, trial=config.trial):
             range_ave += result['range_ave'] / trial
         
         cov_db_temp[i] = result['coverage_db'][:, -1].reshape(-1) 
-        cov_temp[i] = (((result['coverage'])[1] - (result['coverage'])[0]).reshape(-1))[-1]
+        cov = result['coverage']
+        if cov.ndim == 0:
+            cov_temp[i] = (result['coverage']).reshape(-1)
+        else:
+            cov_temp[i] = (((result['coverage'])[1] - (result['coverage'])[0]).reshape(-1))[-1]
 
     cov_ave = st.tmean(cov_temp)
     cov_scale = np.sqrt(st.tvar(cov_temp) / trial)
@@ -170,7 +178,11 @@ def data_integrate_lo(data_path, method, loss, gamma, trial=config.trial):
             range_ave += result['range_ave'] / trial
         
         cov_db_temp[i] = result['coverage_db'][:, -1].reshape(-1) 
-        cov_temp[i] = (((result['coverage'])[1] - (result['coverage'])[0]).reshape(-1))[-1]
+        cov = result['coverage']
+        if cov.ndim == 0:
+            cov_temp[i] = (result['coverage']).reshape(-1)
+        else:
+            cov_temp[i] = (((result['coverage'])[1] - (result['coverage'])[0]).reshape(-1))[-1]
 
     cov_ave = st.tmean(cov_temp)
     cov_scale = np.sqrt(st.tvar(cov_temp) / trial)
@@ -218,7 +230,6 @@ def data_integrate_hal(data_path, method, loss, gamma, trial=config.trial):
         
         cov_db_temp[i] = result['coverage_db'][:, -1].reshape(-1) 
         cov = result['coverage']
-        print(cov)
         if cov.ndim == 0:
             cov_temp[i] = (result['coverage']).reshape(-1)
         else:
@@ -270,7 +281,11 @@ def data_integrate_CQR(data_path, method, loss, gamma, trial=config.trial):
             range_ave += result['range_ave'] / trial
             
         cov_db_temp[i] = result['coverage_db'][:, -1].reshape(-1) 
-        cov_temp[i] = (((result['coverage'])[1] - (result['coverage'])[0]).reshape(-1))[-1]
+        cov = result['coverage']
+        if cov.ndim == 0:
+            cov_temp[i] = (result['coverage']).reshape(-1)
+        else:
+            cov_temp[i] = (((result['coverage'])[1] - (result['coverage'])[0]).reshape(-1))[-1]
 
     cov_ave = st.tmean(cov_temp)
     cov_scale = np.sqrt(st.tvar(cov_temp) / trial)
@@ -314,7 +329,11 @@ def data_integrate_CQRhi(data_path, method, loss, gamma, trial=config.trial):
             range_ave += result['range_ave'] / trial
         
         cov_db_temp[i] = result['coverage_db'][:, -1].reshape(-1) 
-        cov_temp[i] = (((result['coverage'])[1] - (result['coverage'])[0]).reshape(-1))[-1]
+        cov = result['coverage']
+        if cov.ndim == 0:
+            cov_temp[i] = (result['coverage']).reshape(-1)
+        else:
+            cov_temp[i] = (((result['coverage'])[1] - (result['coverage'])[0]).reshape(-1))[-1]
 
     cov_ave = st.tmean(cov_temp)
     cov_scale = np.sqrt(st.tvar(cov_temp) / trial)
@@ -361,7 +380,11 @@ def data_integrate_CQRlo(data_path, method, loss, gamma, trial=config.trial):
             range_ave += result['range_ave'] / trial
             
         cov_db_temp[i] = result['coverage_db'][:, -1].reshape(-1) 
-        cov_temp[i] = (((result['coverage'])[1] - (result['coverage'])[0]).reshape(-1))[-1]
+        cov = result['coverage']
+        if cov.ndim == 0:
+            cov_temp[i] = (result['coverage']).reshape(-1)
+        else:
+            cov_temp[i] = (((result['coverage'])[1] - (result['coverage'])[0]).reshape(-1))[-1]
 
     cov_ave = st.tmean(cov_temp)
     cov_scale = np.sqrt(st.tvar(cov_temp) / trial)
@@ -407,7 +430,11 @@ def data_integrate_CQRhal(data_path, method, loss, gamma, trial=config.trial):
             range_ave += result['range_ave'] / trial
             
         cov_db_temp[i] = result['coverage_db'][:, -1].reshape(-1) 
-        cov_temp[i] = (((result['coverage'])[1] - (result['coverage'])[0]).reshape(-1))[-1]
+        cov = result['coverage']
+        if cov.ndim == 0:
+            cov_temp[i] = (result['coverage']).reshape(-1)
+        else:
+            cov_temp[i] = (((result['coverage'])[1] - (result['coverage'])[0]).reshape(-1))[-1]
 
     cov_ave = st.tmean(cov_temp)
     cov_scale = np.sqrt(st.tvar(cov_temp) / trial)
