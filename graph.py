@@ -56,8 +56,8 @@ class _graph():
         gamma_coveragelo2(data_path=self.data_path, loss_list=loss_list, method='single_kernel', alpha=alpha)
         gamma_errorlo2(data_path=self.data_path, loss_list=loss_list, method='single_kernel', alpha=alpha)
 
-        #gamma_coveragehal2(data_path=self.data_path, loss_list=loss_list, method='single_kernel', alpha=alpha)
-        #gamma_errorhal2(data_path=self.data_path, loss_list=loss_list, method='single_kernel', alpha=alpha)
+        gamma_coveragehal2(data_path=self.data_path, loss_list=loss_list, method='single_kernel', alpha=alpha)
+        gamma_errorhal2(data_path=self.data_path, loss_list=loss_list, method='single_kernel', alpha=alpha)
         
         #gamma_coverage3(data_path=self.data_path, loss_list=loss_list, method='single_kernel', alpha=alpha)
         #gamma_error3(data_path=self.data_path, loss_list=loss_list, method='single_kernel', alpha=alpha)

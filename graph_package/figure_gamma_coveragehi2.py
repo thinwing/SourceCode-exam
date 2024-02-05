@@ -86,7 +86,7 @@ def gamma_coveragehi2(data_path, loss_list, method='single_kernel', alpha=config
 # comparative ACI 
         for index_gamma, gamma_temp in enumerate(gamma):
             # data load
-            data_path_detail = 'result/text/dim=1/linear_expansion/sparse/=0.03/Iter=3000/alpha=0.95/hi/online/pinball_moreau/ACI2.npz'
+            data_path_detail = 'result/text/dim=1/linear_expansion/sparse/=0.03/Iter=5000/alpha=0.95/hi/online/pinball_moreau/ACI2.npz'
 
             print(data_path_detail)
             method_result = np.load(data_path_detail)
@@ -98,7 +98,7 @@ def gamma_coveragehi2(data_path, loss_list, method='single_kernel', alpha=config
     # proposed OCQKR               
         for index_gamma, gamma_temp in enumerate(gamma):
             # data load
-            data_path_detail = 'result/text/dim=1/linear_expansion/sparse/outlier_rate=0.03/Iter=1000/alpha=0.95/hi/online/pinball_moreau/' + '/\u03b3=' + str(gamma_temp) + '/CQROX/single_kernel.npz'
+            data_path_detail = 'result/text/dim=1/linear_expansion/sparse/outlier_rate=0.03/Iter=1666/alpha=0.95/hi/online/pinball_moreau/' + '/\u03b3=' + str(gamma_temp) + '/CQROX/single_kernel.npz'
             #'data_path_detail, _ = get_path_CQR(data_path=data_path_alpha, method=method, loss=item, gamma=gamma_temp)'
             
             print(data_path_detail)
@@ -111,7 +111,7 @@ def gamma_coveragehi2(data_path, loss_list, method='single_kernel', alpha=config
     # proposed OCQMKR               
         for index_gamma, gamma_temp in enumerate(gamma):
             # data load
-            data_path_detail = 'result/text/dim=1/linear_expansion/sparse/outlier_rate=0.03/Iter=1000/alpha=0.95/hi/online/pinball_moreau/' + '/\u03b3=' + str(gamma_temp) + '/CQROX/multi_kernel.npz'
+            data_path_detail = 'result/text/dim=1/linear_expansion/sparse/outlier_rate=0.03/Iter=1666/alpha=0.95/hi/online/pinball_moreau/' + '/\u03b3=' + str(gamma_temp) + '/CQROX/multi_kernel.npz'
             #'data_path_detail, _ = get_path_CQR(data_path=data_path_alpha, method=method, loss=item, gamma=gamma_temp)'
             
             print(data_path_detail)
@@ -123,7 +123,7 @@ def gamma_coveragehi2(data_path, loss_list, method='single_kernel', alpha=config
         ax1.plot(gamma, result_coverage, label='OCQMKR', color='orange', linewidth=grp.linewidth, marker='x', markersize=grp.marker_size)
         for index_gamma, gamma_temp in enumerate(gamma):
             # data load
-            data_path_detail = 'result/text/dim=1/linear_expansion/sparse/outlier_rate=0.03/Iter=1000/alpha=0.95/hi/online/pinball_moreau/' + '/\u03b3=' + str(gamma_temp) + '/CQROX/single_kernel.npz'
+            data_path_detail = 'result/text/dim=1/linear_expansion/sparse/outlier_rate=0.03/Iter=1666/alpha=0.95/hi/online/pinball_moreau/' + '/\u03b3=' + str(gamma_temp) + '/CQROX/single_kernel.npz'
             #'data_path_detail, _ = get_path_CQR(data_path=data_path_alpha, method=method, loss=item, gamma=gamma_temp)'
             
             print(data_path_detail)
@@ -136,7 +136,7 @@ def gamma_coveragehi2(data_path, loss_list, method='single_kernel', alpha=config
     # proposed OCQMKR               
         for index_gamma, gamma_temp in enumerate(gamma):
             # data load
-            #data_path_detail = 'result/text/dim=1/linear_expansion/sparse/outlier_rate=0.03/Iter=1000/alpha=0.95/hi/online/pinball_moreau/' + '/\u03b3=' + str(gamma_temp) + '/CQROX/multi_kernel.npz'
+            #data_path_detail = 'result/text/dim=1/linear_expansion/sparse/outlier_rate=0.03/Iter=1666/alpha=0.95/hi/online/pinball_moreau/' + '/\u03b3=' + str(gamma_temp) + '/CQROX/multi_kernel.npz'
             #'data_path_detail, _ = get_path_CQR(data_path=data_path_alpha, method=method, loss=item, gamma=gamma_temp)'
             
             print(data_path_detail)
@@ -243,7 +243,7 @@ def gamma_errorhi2(data_path, loss_list, method='single_kernel', alpha=config.al
 # comparative ACI
             for index_gamma, gamma_temp in enumerate(gamma):
                 # data load
-                data_path_detail = 'result/text/dim=1/linear_expansion/sparse/=0.03/Iter=3000/alpha=0.95/hi//online/pinball_moreau/ACI2.npz'
+                data_path_detail = 'result/text/dim=1/linear_expansion/sparse/=0.03/Iter=5000/alpha=0.95/hi//online/pinball_moreau/ACI2.npz'
                 
                 method_result = np.load(data_path_detail)
                 coverage = method_result['coverage_db'][i] 
@@ -253,7 +253,7 @@ def gamma_errorhi2(data_path, loss_list, method='single_kernel', alpha=config.al
 # proposed OCQKR
             for index_gamma, gamma_temp in enumerate(gamma):
                 # data load
-                data_path_detail = 'result/text/dim=1/linear_expansion/sparse/outlier_rate=0.03/Iter=1000/alpha=0.95/hi/online/pinball_moreau/' + '/\u03b3=' + str(gamma_temp) + '/CQROX/single_kernel.npz'
+                data_path_detail = 'result/text/dim=1/linear_expansion/sparse/outlier_rate=0.03/Iter=1666/alpha=0.95/hi/online/pinball_moreau/' + '/\u03b3=' + str(gamma_temp) + '/CQROX/single_kernel.npz'
                 
                 method_result = np.load(data_path_detail)
                 coverage = method_result['coverage_db'][i] 
@@ -263,7 +263,7 @@ def gamma_errorhi2(data_path, loss_list, method='single_kernel', alpha=config.al
 # proposed OCQKR
             for index_gamma, gamma_temp in enumerate(gamma):
                 # data load
-                data_path_detail = 'result/text/dim=1/linear_expansion/sparse/outlier_rate=0.03/Iter=1000/alpha=0.95/hi/online/pinball_moreau/' + '/\u03b3=' + str(gamma_temp) + '/CQROX/multi_kernel.npz'
+                data_path_detail = 'result/text/dim=1/linear_expansion/sparse/outlier_rate=0.03/Iter=1666/alpha=0.95/hi/online/pinball_moreau/' + '/\u03b3=' + str(gamma_temp) + '/CQROX/multi_kernel.npz'
                 
                 method_result = np.load(data_path_detail)
                 coverage = method_result['coverage_db'][i] 
@@ -273,7 +273,7 @@ def gamma_errorhi2(data_path, loss_list, method='single_kernel', alpha=config.al
 
             for index_gamma, gamma_temp in enumerate(gamma):
                 # data load
-                data_path_detail = 'result/text/dim=1/linear_expansion/sparse/outlier_rate=0.03/Iter=1000/alpha=0.95/hi/online/pinball_moreau/' + '/\u03b3=' + str(gamma_temp) + '/CQROX/multi_kernel.npz'
+                data_path_detail = 'result/text/dim=1/linear_expansion/sparse/outlier_rate=0.03/Iter=1666/alpha=0.95/hi/online/pinball_moreau/' + '/\u03b3=' + str(gamma_temp) + '/CQROX/multi_kernel.npz'
                 
                 method_result = np.load(data_path_detail)
                 coverage = method_result['coverage_db'][i] 
@@ -281,7 +281,7 @@ def gamma_errorhi2(data_path, loss_list, method='single_kernel', alpha=config.al
 
             for index_gamma, gamma_temp in enumerate(gamma):
                 # data load
-                data_path_detail = 'result/text/dim=1/linear_expansion/sparse/outlier_rate=0.03/Iter=1000/alpha=0.95/hi/online/pinball_moreau/' + '/\u03b3=' + str(gamma_temp) + '/CQROX/single_kernel.npz'
+                data_path_detail = 'result/text/dim=1/linear_expansion/sparse/outlier_rate=0.03/Iter=1666/alpha=0.95/hi/online/pinball_moreau/' + '/\u03b3=' + str(gamma_temp) + '/CQROX/single_kernel.npz'
                 
                 method_result = np.load(data_path_detail)
                 coverage = method_result['coverage_db'][i] 
@@ -291,7 +291,7 @@ def gamma_errorhi2(data_path, loss_list, method='single_kernel', alpha=config.al
 # proposed OCQKR
             for index_gamma, gamma_temp in enumerate(gamma):
                 # data load
-                #data_path_detail = 'result/text/dim=1/linear_expansion/sparse/outlier_rate=0.03/Iter=1000/alpha=0.95/hi/online/pinball_moreau/' + '/\u03b3=' + str(gamma_temp) + '/CQROX/multi_kernel.npz'
+                #data_path_detail = 'result/text/dim=1/linear_expansion/sparse/outlier_rate=0.03/Iter=1666/alpha=0.95/hi/online/pinball_moreau/' + '/\u03b3=' + str(gamma_temp) + '/CQROX/multi_kernel.npz'
                 
                 #method_result = np.load(data_path_detail)
                 coverage = method_result['coverage_db'][i] 
