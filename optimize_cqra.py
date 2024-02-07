@@ -196,9 +196,9 @@ class online_learning_lo(base_learning_lo):
                 self.higher_t = self.func_high_t.reshape(-1, 1) + self.X_c.reshape(-1, 1)
                 if self.lower_t <= self.test_out <= self.higher_t:
                     self.errt = self.errt + 1/(self.Iter_te)
-                    self.alphat += 0.005*(config.alpha_range - 1)
+                    self.alphat += 0.001*(config.alpha_range - 1)
                 else:
-                    self.alphat += 0.005*(config.alpha_range)
+                    self.alphat += 0.001*(config.alpha_range)
                 
                 self.test_in = self.test_in.reshape(-1, 1)
                 self.test_out = self.test_out.reshape(-1, 1)
@@ -387,9 +387,9 @@ class online_learning_hi(base_learning_hi):
                 self.higher_t = self.func_high_t.reshape(-1, 1) + self.X_c.reshape(-1, 1)
                 if self.lower_t <= self.test_out <= self.higher_t:
                     self.errt = self.errt + 1/(self.Iter_te)
-                    self.alphat += 0.005*(config.alpha_range - 1)
+                    self.alphat += 0.001*(config.alpha_range - 1)
                 else:
-                    self.alphat += 0.005*(config.alpha_range)
+                    self.alphat += 0.001*(config.alpha_range)
                 
                 self.test_in = self.test_in.reshape(-1, 1)
                 self.test_out = self.test_out.reshape(-1, 1)
@@ -607,9 +607,9 @@ class online_learning_hal(base_learning_hal):
                 self.higher_t = self.func_high_t.reshape(-1, 1) + self.X_c.reshape(-1, 1)
                 if self.lower_t <= self.test_out <= self.higher_t:
                     self.errt = self.errt + 1/(self.Iter_te)
-                    self.alphat += 0.005*(config.alpha_range - 1)
+                    self.alphat += 0.001*(config.alpha_range - 1)
                 else:
-                    self.alphat += 0.005*(config.alpha_range)
+                    self.alphat += 0.001*(config.alpha_range)
                 
                 self.test_in = self.test_in.reshape(-1, 1)
                 self.test_out = self.test_out.reshape(-1, 1)
@@ -800,9 +800,9 @@ class online_learning(base_learning):
                 self.higher_t = self.func_high_t.reshape(-1, 1) + self.X_c.reshape(-1, 1)
                 if self.lower_t <= self.test_out <= self.higher_t:
                     self.errt = self.errt + 1/(self.Iter_te)
-                    self.alphat += 0.005*(config.alpha_range - 1)
+                    self.alphat += 0.001*(config.alpha_range - 1)
                 else:
-                    self.alphat += 0.005*(config.alpha_range)
+                    self.alphat += 0.001*(config.alpha_range)
 
                 self.test_in = self.test_in.reshape(-1, 1)
                 self.test_out = self.test_out.reshape(-1, 1)
