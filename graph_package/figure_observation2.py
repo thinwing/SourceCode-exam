@@ -37,7 +37,7 @@ def figACI(data_path, trial , list=np.array([['same_range'],['ground_truth']]), 
     
     # ground_truth = np.load(ground_truth_path)
     # ground_truth_func = (ground_truth['func_est'])[:, input_test_ord]
-    save_path = 'result/graph/dim=1/linear_expansion/sparse/outlier_rate=0.05/Iter=1000/alpha=0.95/trial=' + str(trial+1) +'/ACI'
+    save_path = 'result/graph/dim=1/linear_expansion/sparse/outlier_rate=0.03/Iter=5000/alpha=0.95/trial=' + str(trial+1) +'/ACI'
     mkdir(save_path, exist_ok=True)
     
     for index, item in enumerate(list_flatten):
@@ -50,7 +50,7 @@ def figACI(data_path, trial , list=np.array([['same_range'],['ground_truth']]), 
         print(item)
     
         # get the path
-        data_path_detail = 'result/text/dim=1/linear_expansion/sparse/=0.05/Iter=3000/alpha=0.95/trial=' + str(trial + 1) + '/online/pinball_moreau' + '/\u03b3=0.5/ACI.npz'
+        data_path_detail = 'result/text/dim=1/linear_expansion/sparse/=0.03/Iter=5000/alpha=0.95/trial=' + str(trial + 1) + '/online/pinball_moreau' + '/\u03b3=0.5/ACI2.npz'
         
         # load the data
         method = np.load(data_path_detail)
@@ -93,7 +93,6 @@ def fig_rangeACI(data_path, trial , list=np.array([['same_range'],['ground_truth
     # observation_test = data['observation_test']
     input_test = data['input_test'].reshape(-1)
     
-    inputa,inputb,input_test = np.split(input_test,3)
     input_test_ord = np.argsort(input_test)
     
     input_test = np.sort(input_test).reshape(-1)
@@ -148,7 +147,7 @@ def fig_rangeACI(data_path, trial , list=np.array([['same_range'],['ground_truth
         ax.legend(fontsize=16)
         ax.grid()
     
-    save_path = 'result/graph/dim=1/linear_expansion/sparse/=0.05/Iter=3000/alpha=0.95/trial=' + str(trial+1) +'/ACI'
+    save_path = 'result/graph/dim=1/linear_expansion/sparse/=0.03/Iter=5000/alpha=0.95/trial=' + str(trial+1) +'/ACI2'
     mkdir(save_path, exist_ok=True)
     save_name = save_path + '/fig_range.pdf'
     plt.savefig(save_name, bbox_inches='tight')
@@ -166,28 +165,28 @@ def figCQR(data_path, trial , list=np.array([['same_range'],['ground_truth']]), 
     # data install
     
     data_path_tem = data_path + '/base/exp_data.npz'
-    data_path_temp = data_path_tem.replace('/trial', '/lo/trial')
+    data_path_temp = data_path_tem.replace('/trial', '/hal/trial')
     data = np.load(data_path_temp)
     
-    input_path = 'result/text/dim=1/linear_expansion/sparse/outlier_rate=0.05/Iter=1000/alpha=0.95/lo/trial=1/online/pinball_moreau' + '/\u03b3=' + str(config.gamma_default) + '/CQR/single_kernel.npz'
+    input_path = 'result/text/dim=1/linear_expansion/sparse/outlier_rate=0.03/Iter=1666/alpha=0.95/hal/trial=1/online/pinball_moreau' + '/\u03b3=' + str(config.gamma_default) + '/CQROX/single_kernel.npz'
     path = np.load(input_path)
     path_test = data['input_test']
-    input_te = path_test[2000:2500]
-    input_testc = input_te.reshape(-1)
+    #input_te = path_test[4000:5000]
+    #input_testc = input_te.reshape(-1)
 
     input_test = path['input_te'].reshape(-1)
     print(len(input_test))
 
     #output_test_true = data['output_true_test']
     observation = data['observation_test']
-    observation_test = observation[2000:2500]
+    #observation_test = observation[4000:5000]
     input_test_ord = np.argsort(input_test)
-    input_test_ordc = np.argsort(input_testc)
+    #input_test_ordc = np.argsort(input_testc)
     
-    input_testc = np.sort(input_testc).reshape(-1)
+    #input_testc = np.sort(input_testc).reshape(-1)
     input_test = np.sort(input_test).reshape(-1)
     #output_test_true = output_test_true[input_test_ord].reshape(-1)
-    observation_test = observation_test[input_test_ordc].reshape(-1)
+    #observation_test = observation_test[input_test_ordc].reshape(-1)
         
     fig_size = np.array([12, 8])
     
@@ -199,7 +198,7 @@ def figCQR(data_path, trial , list=np.array([['same_range'],['ground_truth']]), 
     
     # ground_truth = np.load(ground_truth_path)
     # ground_truth_func = (ground_truth['func_est'])[:, input_test_ord]
-    save_path = 'result/graph/dim=1/linear_expansion/sparse/outlier_rate=0.05/Iter=1000/alpha=0.95/trial=' + str(trial+1) +'/CQR/lo'
+    save_path = 'result/graph/dim=1/linear_expansion/sparse/outlier_rate=0.03/Iter=1666/alpha=0.95/trial=' + str(trial+1) +'/CQROX/hal'
     mkdir(save_path, exist_ok=True)
     
     for index, item in enumerate(list_flatten):
@@ -212,13 +211,13 @@ def figCQR(data_path, trial , list=np.array([['same_range'],['ground_truth']]), 
         print(item)
     
         # get the path
-        data_path_detail = 'result/text/dim=1/linear_expansion/sparse/outlier_rate=0.05/Iter=1000/alpha=0.95/lo/trial=' + str(trial + 1) + '/online/pinball_moreau' + '/\u03b3=' + str(config.gamma_default) + '/CQR/single_kernel.npz'
+        data_path_detail = 'result/text/dim=1/linear_expansion/sparse/outlier_rate=0.03/Iter=1666/alpha=0.95/lo/trial=' + str(trial + 1) + '/online/pinball_moreau' + '/\u03b3=' + str(config.gamma_default) + '/CQROX/single_kernel.npz'
 
         # load the data
         method = np.load(data_path_detail)
         print('method')
         print(method['func_est'])
-        method_func = (method['func_est'])[:, input_test_ordc]
+        method_func = (method['func_est'])[:, input_test_ord]
         
         ax.scatter(input_testc, observation_test, s=grp.dot_size, label='observation', color='green')
         #ax.plot(input_test, output_test_true, label=r'true function $\psi$', color='black', linewidth=grp.linewidth, linestyle='dashed')
@@ -309,7 +308,7 @@ def fig_rangeCQR(data_path, trial , list=np.array([['same_range'],['ground_truth
         ax.legend(fontsize=16)
         ax.grid()
     
-    save_path = 'result/graph/dim=1/linear_expansion/sparse/outlier_rate=0.05/Iter=1000/alpha=0.95/trial=' + str(trial+1) +'/CQR'
+    save_path = 'result/graph/dim=1/linear_expansion/sparse/outlier_rate=0.05/Iter=5000/alpha=0.95/trial=' + str(trial+1) +'/CQR'
     mkdir(save_path, exist_ok=True)
     save_name = save_path + '/fig_range_CQR.pdf'
     plt.savefig(save_name, bbox_inches='tight')

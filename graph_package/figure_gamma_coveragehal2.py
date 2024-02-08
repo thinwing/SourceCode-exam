@@ -36,7 +36,8 @@ def gamma_coveragehal2(data_path, loss_list, method='single_kernel', alpha=confi
     list_flatten = loss_list.flatten()
     
     result_coverage = np.zeros(len(gamma))
-    
+    result_coverageX = np.zeros(len(gamma))
+    result_coverage_interval = np.zeros([2, len(gamma)])
     # pinball loss
     data_path_alpha = data_path + '/alpha=' + str(alpha)
     
@@ -60,10 +61,14 @@ def gamma_coveragehal2(data_path, loss_list, method='single_kernel', alpha=confi
                 print(data_path_detail)
                 method_result = np.load(data_path_detail)
                 coverage = (method_result['coverage'] - alpha).reshape(-1)
-                
+
                 result_coverage[index_gamma] = coverage[-1]
-             
-            ax1.plot(gamma, result_coverage, label='OQKR', color=eval('grp.' + str(item))['color'][0], linewidth=grp.linewidth, marker=eval('grp.' + str(item))['marker'], markersize=grp.marker_size)
+                coverageX = (method_result['coverage']).reshape(-1)
+                result_coverageX[index_gamma] = coverageX[-1]
+                result_coverage_interval[:, index_gamma] = method_result['coverage_interval']
+            #ax1.plot(gamma, result_coverage, label='OQKR', color=eval('grp.' + str(item))['color'][0], linewidth=grp.linewidth, marker=eval('grp.' + str(item))['marker'], markersize=grp.marker_size)
+            result_coverage_interval = abs(result_coverage_interval - result_coverageX)
+            ax1.errorbar(gamma, result_coverage, yerr=result_coverage_interval, capsize=24, fmt=eval('grp.' + str(item))['marker'], label='OQKR', ecolor=eval('grp.' + str(item))['color'][0], elinewidth=6, markersize=grp.marker_size, color=eval('grp.' + str(item))['color'][0])
 #ここから追加パッチ
 #マルチカーネル
         for index_gamma, gamma_temp in enumerate(gamma):
@@ -79,9 +84,14 @@ def gamma_coveragehal2(data_path, loss_list, method='single_kernel', alpha=confi
             coverage = (method_result['coverage'] - alpha).reshape(-1)
             
             result_coverage[index_gamma] = coverage[-1]
+            result_coverage_interval[:, index_gamma] = method_result['coverage_interval']
+            coverageX = (method_result['coverage']).reshape(-1)
+            result_coverageX[index_gamma] = coverageX[-1]
             method='single_kernel'
         
-        ax1.plot(gamma, result_coverage, label='OQMKR', color='yellow', linewidth=grp.linewidth, marker='D', markersize=grp.marker_size)
+        #ax1.plot(gamma, result_coverage, label='OQMKR', color='yellow', linewidth=grp.linewidth, marker='D', markersize=grp.marker_size)
+        result_coverage_interval = abs(result_coverage_interval - result_coverageX)
+        ax1.errorbar(gamma, result_coverage, yerr=result_coverage_interval, capsize=24, fmt='D', label='OQMKR', ecolor='yellow', elinewidth=6, markersize=grp.marker_size, color='yellow')
 
 # comparative ACI 
         for index_gamma, gamma_temp in enumerate(gamma):
@@ -91,10 +101,15 @@ def gamma_coveragehal2(data_path, loss_list, method='single_kernel', alpha=confi
             print(data_path_detail)
             method_result = np.load(data_path_detail)
             coverage = (method_result['coverage'] - alpha).reshape(-1)
-
+            
             result_coverage[index_gamma] = coverage[-1]
+            result_coverage_interval[:, index_gamma] = method_result['coverage_interval']
+            coverageX = (method_result['coverage']).reshape(-1)
+            result_coverageX[index_gamma] = coverageX[-1]
             print(result_coverage[index_gamma])
-        ax1.plot(gamma, result_coverage, label='ACI', color='green', linewidth=grp.linewidth, marker='s', markersize=grp.marker_size)
+        #ax1.plot(gamma, result_coverage, label='ACI', color='green', linewidth=grp.linewidth, marker='s', markersize=grp.marker_size)
+        result_coverage_interval = abs(result_coverage_interval - result_coverageX)
+        ax1.errorbar(gamma, result_coverage, yerr=result_coverage_interval, capsize=24, fmt='s', label='ACI', ecolor='green', elinewidth=6, markersize=grp.marker_size, color='green')
     # proposed OCQKR               
         for index_gamma, gamma_temp in enumerate(gamma):
             # data load
@@ -106,8 +121,14 @@ def gamma_coveragehal2(data_path, loss_list, method='single_kernel', alpha=confi
             coverage = (method_result['coverage'] - alpha).reshape(-1)
             
             result_coverage[index_gamma] = coverage[-1]
+            result_coverage_interval[:, index_gamma] = method_result['coverage_interval']
+            coverageX = (method_result['coverage']).reshape(-1)
+            result_coverageX[index_gamma] = coverageX[-1]
             print(result_coverage[index_gamma])
-        ax1.plot(gamma, result_coverage, label='OCQKR', color='blue', linewidth=grp.linewidth, marker='o', markersize=grp.marker_size)
+        #ax1.plot(gamma, result_coverage, label='OCQKR', color='blue', linewidth=grp.linewidth, marker='o', markersize=grp.marker_size)
+        result_coverage_interval = abs(result_coverage_interval - result_coverageX)
+        ax1.errorbar(gamma, result_coverage, yerr=result_coverage_interval, capsize=24, fmt='o', label='OCQKR', ecolor='blue', elinewidth=6, markersize=grp.marker_size, color='blue')
+        
     # proposed OCQMKR               
         for index_gamma, gamma_temp in enumerate(gamma):
             # data load
@@ -119,8 +140,14 @@ def gamma_coveragehal2(data_path, loss_list, method='single_kernel', alpha=confi
             coverage = (method_result['coverage'] - alpha).reshape(-1)
             
             result_coverage[index_gamma] = coverage[-1]
+            result_coverage_interval[:, index_gamma] = method_result['coverage_interval']
+            coverageX = (method_result['coverage']).reshape(-1)
+            result_coverageX[index_gamma] = coverageX[-1]
             print(result_coverage[index_gamma])
-        ax1.plot(gamma, result_coverage, label='OCQMKR', color='orange', linewidth=grp.linewidth, marker='x', markersize=grp.marker_size)
+        #ax1.plot(gamma, result_coverage, label='OCQMKR', color='orange', linewidth=grp.linewidth, marker='x', markersize=grp.marker_size)
+        result_coverage_interval = abs(result_coverage_interval - result_coverageX)
+        ax1.errorbar(gamma, result_coverage, yerr=result_coverage_interval, capsize=24, fmt='x', label='OCQMKR', ecolor='orange', elinewidth=6, markersize=grp.marker_size, color='orange')
+            
         for index_gamma, gamma_temp in enumerate(gamma):
             # data load
             data_path_detail = 'result/text/dim=1/linear_expansion/sparse/outlier_rate=0.03/Iter=1666/alpha=0.95/hal/online/pinball_moreau/' + '/\u03b3=' + str(gamma_temp) + '/CQROX/single_kernel.npz'
@@ -163,7 +190,7 @@ def gamma_coveragehal2(data_path, loss_list, method='single_kernel', alpha=confi
     ax1.grid()
     ax1.legend(fontsize=grp.font_sizel)
     #ax1.hlines(0.95, 0, 10000, linewidth=4, color='black',linestyle='dashed')
-    ax1.hlines(0, 0, 1.0, linewidth=4, color='black',linestyle='dashed')
+    ax1.hlines(0, 0, 10.0, linewidth=4, color='black',linestyle='dashed')
 
     save_path = data_path.replace('text', 'graph')
     mkdir(save_path, exist_ok=True)

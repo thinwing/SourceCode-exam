@@ -10,7 +10,7 @@ from .figure_observation2 import figACI
 from .figure_observation2 import fig_rangeACI
 from .figure_observation2 import figCQR
 from .figure_observation2 import fig_rangeCQR
-
+from .figure_observation3 import figX
 
 from .figure_range_error_online import comp_proposed_coverage_db
 from .figure_range_error_online import comp_proposed_range_ave

@@ -60,7 +60,7 @@ dot_size = 6
 
 
 ## figure_alpha_coverage
-marker_size = 16
+marker_size = 12
 title_coverage_db = ('range_error_alpha.png','error_low_alpha.png','error_high_alpha.png',)
 #title_outlier_coverage_db = ('range_error_outlier.png','error_low_outlier.png','error_high_outlier.png',)
 title_outlier_coverage_db = ('range_error_outlier.pdf','error_low_outlier.pdf','error_high_outlier.pdf',)
