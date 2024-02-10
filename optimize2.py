@@ -234,7 +234,7 @@ class online_learning_hi(base_learning_hi):
             self.Iter = prim.Iter
 
         elif loss['loss'] == 'pmc_batch':
-            prim = primal_batch(alpha=self.alpha, loss=loss , Iter=config.Iter_batch, kernel_vector=self.kernel_vector, kernel_vector_eval=self.kernel_vector_eval, output_train=self.output_train)
+            prim = primal_batch(alpha=sel2131f.alpha, loss=loss , Iter=config.Iter_batch, kernel_vector=self.kernel_vector, kernel_vector_eval=self.kernel_vector_eval, output_train=self.output_train)
             self.func_est = prim.learning(step_size=config.parameter_pdm, regular=config.regular_pdm)
             self.func_est_final = self.func_est[:, - 1, :]
             self.Iter = prim.Iter

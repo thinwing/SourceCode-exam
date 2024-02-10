@@ -13,6 +13,9 @@ def runACI(output, input, alpha, alpha_range, step, tinit, splitSize):
     rangeA = np.zeros(T - tinit)
     alphat = alpha_range
     coverage = 0.0
+    self.range_func_est_ave, self.coverage_db = error(func_est=self.func_est, gt=ground_truth, Iter=self.Iter, method=self.method)
+    func_est = np.zeros((2,3,T - tinit))
+    gt = 
     
     for t in range(tinit, T):
         print(f"Done {t} time steps")
@@ -34,7 +37,7 @@ def runACI(output, input, alpha, alpha_range, step, tinit, splitSize):
         YCal_t = np.vstack((YCal, output[t]))
         QR = QRF(alpha=alpha, input_train=Xtrain, output_train=Ytrain)
         QR.pre_learning()
-        QRcal = QR.predict(input_test=XCal_t, num_split=config.num_split, num_estimator=config.num_estimator, max_depth=config.max_depth)
+        QRcal = QR.predict(input_test=input, num_split=config.num_split, num_estimator=config.num_estimator, max_depth=config.max_depth)
         
         lowX = QRcal[0,-1]
         highX =  QRcal[1,-1]
