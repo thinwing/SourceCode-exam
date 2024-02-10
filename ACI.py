@@ -10,9 +10,9 @@ def runACI(output, input, alpha, alpha_range, step, tinit, splitSize):
     alpha = alpha.T
     alphaTrajectory = np.zeros(T - tinit)
     adaptErrSeq = np.zeros(T - tinit)
+    rangeA = np.zeros(T - tinit)
     alphat = alpha_range
     coverage = 0.0
-    coverage_all = 0.0
     
     for t in range(tinit, T):
         print(f"Done {t} time steps")
@@ -30,13 +30,22 @@ def runACI(output, input, alpha, alpha_range, step, tinit, splitSize):
         #QR.pre_learning()
         #low = QR.predict(input_test=XCal)[0]
         #high = QR.predict(input_test=XCal)[1]
+        XCal_t = np.vstack((XCal, input[t]))
+        YCal_t = np.vstack((YCal, output[t]))
         QR = QRF(alpha=alpha, input_train=Xtrain, output_train=Ytrain)
         QR.pre_learning()
-        QRcal = QR.predict(input_test=XCal, num_split=config.num_split, num_estimator=config.num_estimator, max_depth=config.max_depth)
-        low = QRcal[0]
-        high = QRcal[1]
+        QRcal = QR.predict(input_test=XCal_t, num_split=config.num_split, num_estimator=config.num_estimator, max_depth=config.max_depth)
+        
+        lowX = QRcal[0,-1]
+        highX =  QRcal[1,-1]
+        
+        lowC = QRcal[0]
+        low = np.delete(lowC, -1)
+        highC = QRcal[1]
+        high = np.delete(highC, -1)
         lower = low.reshape(-1, 1)
-        higher = high.reshape(-1, 1)        
+        higher = high.reshape(-1, 1)
+        length = higher - lower    
         scores = np.maximum(YCal - higher, lower - YCal)
         #コンフォーマル予測
         if alphat >= 1:
@@ -62,10 +71,8 @@ def runACI(output, input, alpha, alpha_range, step, tinit, splitSize):
         #predUpForCal = np.dot(np.hstack((ones, XCal)), Low_Array)
         #scores = np.maximum(YCal - higher, lower - YCal)
 
-        low = QR.predict(input_test=[input[t]], num_split=config.num_split, num_estimator=config.num_estimator, max_depth=config.max_depth)[0]
-        high = QR.predict(input_test=[input[t]], num_split=config.num_split, num_estimator=config.num_estimator, max_depth=config.max_depth)[1]        
-        lower_n = low.reshape(-1, 1) - confQuantAdapt
-        higher_n = high.reshape(-1, 1) + confQuantAdapt
+        lower_n = lowX.reshape(-1, 1) - confQuantAdapt
+        higher_n = highX.reshape(-1, 1) + confQuantAdapt
         newScore = max(output[t] - higher_n, lower_n - output[t])
     
         if alphat >= 1:
@@ -78,26 +85,24 @@ def runACI(output, input, alpha, alpha_range, step, tinit, splitSize):
 
         alphaTrajectory[t - tinit] = alphat
         
+        rangeA[t - tinit] = np.sum(length)/len(length) + 2*confQuantAdapt
         alphat += step * (adaptErrSeq[t - tinit] - 1 + alpha_range)
 
         if t >= (T - 1000):
             print(adaptErrSeq[t - tinit])
-            coverage_all = coverage_all + adaptErrSeq[t - tinit]/1000
-        if t >= (T - 600):
-            print(adaptErrSeq[t - tinit])
-            coverage = coverage + adaptErrSeq[t - tinit]/600
+            coverage = coverage + adaptErrSeq[t - tinit]/1000
         #covlen = (np.where((scores <= 0), 1, 0))
         #print(t)
         #print(covlen)
         #Covrate = (np.sum(covlen) + int(newScore <= 0))/(t - len(trainPoints))
     
-    low = QR.predict(input_test=input, num_split=config.num_split, num_estimator=config.num_estimator, max_depth=config.max_depth)[0]
-    high = QR.predict(input_test=input, num_split=config.num_split, num_estimator=config.num_estimator, max_depth=config.max_depth)[1]
+    final = QR.predict(input_test=input, num_split=config.num_split, num_estimator=config.num_estimator, max_depth=config.max_depth)
+    low = final[0]
+    high = final[1]
     XX = np.full([len(input), 1], confQuantAdapt)
     lower_n = low.reshape(-1, 1) - XX
     higher_n = high.reshape(-1, 1) + XX
     func_est_final = np.hstack((lower_n, higher_n)).T
     coverage = 1 - coverage
-    coverage_all = 1 - coverage_all
 
-    return coverage, X, func_est_final, coverage_all
+    return coverage, X, func_est_final, adaptErrSeq, rangeA

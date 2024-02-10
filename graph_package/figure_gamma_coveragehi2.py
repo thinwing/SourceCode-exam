@@ -49,7 +49,7 @@ def gamma_coveragehi2(data_path, loss_list, method='single_kernel', alpha=config
             coverage = (method_result['coverage'][1] - method_result['coverage'][0] - alpha).reshape(-1)
             result_coverage_pinball = coverage[-1] * np.ones(len(gamma))
             
-            ax1.plot(gamma, result_coverage_pinball, label=eval('grp.' + str(method))['fig_name'] + ', loss : ' + eval('grp.' + 'pinball')['loss_name'], color=eval('grp.' + 'pinball')['color'], linewidth=grp.linewidth, marker=eval('grp.' + 'pinball')['marker'], markersize=grp.marker_size)
+            ax1.plot(gamma, result_coverage_pinball , linestyle='-' , label=eval('grp.' + str(method))['fig_name'] + ', loss : ' + eval('grp.' + 'pinball')['loss_name'], color=eval('grp.' + 'pinball')['color'], linewidth=grp.linewidth, marker=eval('grp.' + 'pinball')['marker'], markersize=grp.marker_size)
         else:
             for index_gamma, gamma_temp in enumerate(gamma):
                 # data load
@@ -66,9 +66,9 @@ def gamma_coveragehi2(data_path, loss_list, method='single_kernel', alpha=config
                 coverageX = (method_result['coverage']).reshape(-1)
                 result_coverageX[index_gamma] = coverageX[-1]
                 result_coverage_interval[:, index_gamma] = method_result['coverage_interval']
-            #ax1.plot(gamma, result_coverage, label='OQKR', color=eval('grp.' + str(item))['color'][0], linewidth=grp.linewidth, marker=eval('grp.' + str(item))['marker'], markersize=grp.marker_size)
+            #ax1.plot(gamma, result_coverage , linestyle='-' , label='OQKR', color=eval('grp.' + str(item))['color'][0], linewidth=grp.linewidth, marker=eval('grp.' + str(item))['marker'], markersize=grp.marker_size)
             result_coverage_interval = abs(result_coverage_interval - result_coverageX)
-            ax1.errorbar(gamma, result_coverage, yerr=result_coverage_interval, capsize=24, fmt=eval('grp.' + str(item))['marker'], label='OQKR', ecolor=eval('grp.' + str(item))['color'][0], elinewidth=6, markersize=grp.marker_size, color=eval('grp.' + str(item))['color'][0])
+            ax1.errorbar(gamma, result_coverage, yerr=result_coverage_interval, capsize=24, fmt=eval('grp.' + str(item))['marker'] , linestyle='-' , label='OQKR', ecolor=eval('grp.' + str(item))['color'][0], elinewidth=6, markersize=grp.marker_size, color=eval('grp.' + str(item))['color'][0])
 #ここから追加パッチ
 #マルチカーネル
         for index_gamma, gamma_temp in enumerate(gamma):
@@ -89,9 +89,9 @@ def gamma_coveragehi2(data_path, loss_list, method='single_kernel', alpha=config
             result_coverageX[index_gamma] = coverageX[-1]
             method='single_kernel'
         
-        #ax1.plot(gamma, result_coverage, label='OQMKR', color='yellow', linewidth=grp.linewidth, marker='D', markersize=grp.marker_size)
+        #ax1.plot(gamma, result_coverage , linestyle='-' , label='OQMKR', color='yellow', linewidth=grp.linewidth, marker='D', markersize=grp.marker_size)
         result_coverage_interval = abs(result_coverage_interval - result_coverageX)
-        ax1.errorbar(gamma, result_coverage, yerr=result_coverage_interval, capsize=24, fmt='D', label='OQMKR', ecolor='yellow', elinewidth=6, markersize=grp.marker_size, color='yellow')
+        ax1.errorbar(gamma, result_coverage, yerr=result_coverage_interval, capsize=24, fmt='D' , linestyle='-' , label='OQMKR', ecolor='yellow', elinewidth=6, markersize=grp.marker_size, color='yellow')
 
 # comparative ACI 
         for index_gamma, gamma_temp in enumerate(gamma):
@@ -107,9 +107,9 @@ def gamma_coveragehi2(data_path, loss_list, method='single_kernel', alpha=config
             coverageX = (method_result['coverage']).reshape(-1)
             result_coverageX[index_gamma] = coverageX[-1]
             print(result_coverage[index_gamma])
-        #ax1.plot(gamma, result_coverage, label='ACI', color='green', linewidth=grp.linewidth, marker='s', markersize=grp.marker_size)
+        #ax1.plot(gamma, result_coverage , linestyle='-' , label='ACI', color='green', linewidth=grp.linewidth, marker='s', markersize=grp.marker_size)
         result_coverage_interval = abs(result_coverage_interval - result_coverageX)
-        ax1.errorbar(gamma, result_coverage, yerr=result_coverage_interval, capsize=24, fmt='s', label='ACI', ecolor='green', elinewidth=6, markersize=grp.marker_size, color='green')
+        ax1.errorbar(gamma, result_coverage, yerr=result_coverage_interval, capsize=24, fmt='s' , linestyle='-' , label='ACI', ecolor='green', elinewidth=6, markersize=grp.marker_size, color='green')
     # proposed OCQKR               
         for index_gamma, gamma_temp in enumerate(gamma):
             # data load
@@ -125,9 +125,9 @@ def gamma_coveragehi2(data_path, loss_list, method='single_kernel', alpha=config
             coverageX = (method_result['coverage']).reshape(-1)
             result_coverageX[index_gamma] = coverageX[-1]
             print(result_coverage[index_gamma])
-        #ax1.plot(gamma, result_coverage, label='OCQKR', color='blue', linewidth=grp.linewidth, marker='o', markersize=grp.marker_size)
+        #ax1.plot(gamma, result_coverage , linestyle='-' , label='OCQKR', color='blue', linewidth=grp.linewidth, marker='o', markersize=grp.marker_size)
         result_coverage_interval = abs(result_coverage_interval - result_coverageX)
-        ax1.errorbar(gamma, result_coverage, yerr=result_coverage_interval, capsize=24, fmt='o', label='OCQKR', ecolor='blue', elinewidth=6, markersize=grp.marker_size, color='blue')
+        ax1.errorbar(gamma, result_coverage, yerr=result_coverage_interval, capsize=24, fmt='o' , linestyle='-' , label='OCQKR', ecolor='blue', elinewidth=6, markersize=grp.marker_size, color='blue')
         
     # proposed OCQMKR               
         for index_gamma, gamma_temp in enumerate(gamma):
@@ -144,9 +144,9 @@ def gamma_coveragehi2(data_path, loss_list, method='single_kernel', alpha=config
             coverageX = (method_result['coverage']).reshape(-1)
             result_coverageX[index_gamma] = coverageX[-1]
             print(result_coverage[index_gamma])
-        #ax1.plot(gamma, result_coverage, label='OCQMKR', color='orange', linewidth=grp.linewidth, marker='x', markersize=grp.marker_size)
+        #ax1.plot(gamma, result_coverage , linestyle='-' , label='OCQMKR', color='orange', linewidth=grp.linewidth, marker='x', markersize=grp.marker_size)
         result_coverage_interval = abs(result_coverage_interval - result_coverageX)
-        ax1.errorbar(gamma, result_coverage, yerr=result_coverage_interval, capsize=24, fmt='x', label='OCQMKR', ecolor='orange', elinewidth=6, markersize=grp.marker_size, color='orange')
+        ax1.errorbar(gamma, result_coverage, yerr=result_coverage_interval, capsize=24, fmt='x' , linestyle='-' , label='OCQMKR', ecolor='orange', elinewidth=6, markersize=grp.marker_size, color='orange')
             
         for index_gamma, gamma_temp in enumerate(gamma):
             # data load
@@ -159,7 +159,7 @@ def gamma_coveragehi2(data_path, loss_list, method='single_kernel', alpha=config
             
             result_coverage[index_gamma] = coverage[-1]
             print(result_coverage[index_gamma])
-        #ax1.plot(gamma, result_coverage, label='OCQKR', color='magenta', linewidth=grp.linewidth, marker='o', markersize=grp.marker_size)
+        #ax1.plot(gamma, result_coverage , linestyle='-' , label='OCQKR', color='magenta', linewidth=grp.linewidth, marker='o', markersize=grp.marker_size)
     # proposed OCQMKR               
         for index_gamma, gamma_temp in enumerate(gamma):
             # data load
@@ -172,7 +172,7 @@ def gamma_coveragehi2(data_path, loss_list, method='single_kernel', alpha=config
             
             result_coverage[index_gamma] = coverage[-1]
             print(result_coverage[index_gamma])
-        #ax1.plot(gamma, result_coverage, label='OCQMKR+OSSCP', color='cyan', linewidth=grp.linewidth, marker='x', markersize=grp.marker_size)
+        #ax1.plot(gamma, result_coverage , linestyle='-' , label='OCQMKR+OSSCP', color='cyan', linewidth=grp.linewidth, marker='x', markersize=grp.marker_size)
     
     #ここまで追加パッチ
 
@@ -231,7 +231,7 @@ def gamma_errorhi2(data_path, loss_list, method='single_kernel', alpha=config.al
                 coverage = method_result['coverage_db'][i]
                 result_coverage_pinball = coverage[-1] * np.ones(len(gamma))
                 
-                ax1.plot(gamma, result_coverage_pinball, label=eval('grp.' + 'pinball')['loss_name'], color=eval('grp.' + 'pinball')['color'], linewidth=grp.linewidth, marker=eval('grp.' + 'pinball')['marker'], markersize=grp.marker_size)
+                ax1.plot(gamma, result_coverage_pinball , linestyle='-' , label=eval('grp.' + 'pinball')['loss_name'], color=eval('grp.' + 'pinball')['color'], linewidth=grp.linewidth, marker=eval('grp.' + 'pinball')['marker'], markersize=grp.marker_size)
 
             else:
                 for index_gamma, gamma_temp in enumerate(gamma):
@@ -247,7 +247,7 @@ def gamma_errorhi2(data_path, loss_list, method='single_kernel', alpha=config.al
                     
                     result_coverage[index_gamma] = coverage[-1]
                 
-                ax1.plot(gamma, result_coverage, label='OQKR', color=eval('grp.' + str(item))['color'][0], linewidth=grp.linewidth, marker=eval('grp.' + str(item))['marker'], markersize=grp.marker_size)
+                ax1.plot(gamma, result_coverage , linestyle='-' , label='OQKR', color=eval('grp.' + str(item))['color'][0], linewidth=grp.linewidth, marker=eval('grp.' + str(item))['marker'], markersize=grp.marker_size)
 #ここから追加パッチ
 # proposed OCQMKR
             for index_gamma, gamma_temp in enumerate(gamma):
@@ -265,7 +265,7 @@ def gamma_errorhi2(data_path, loss_list, method='single_kernel', alpha=config.al
                 result_coverage[index_gamma] = coverage[-1]
                 method = 'single_kernel'
             
-            ax1.plot(gamma, result_coverage, label='OQMKR', color='yellow', linewidth=grp.linewidth, marker='D', markersize=grp.marker_size)
+            ax1.plot(gamma, result_coverage , linestyle='-' , label='OQMKR', color='yellow', linewidth=grp.linewidth, marker='D', markersize=grp.marker_size)
 
 # comparative ACI
             for index_gamma, gamma_temp in enumerate(gamma):
@@ -275,7 +275,7 @@ def gamma_errorhi2(data_path, loss_list, method='single_kernel', alpha=config.al
                 method_result = np.load(data_path_detail)
                 coverage = method_result['coverage_db'][i] 
                 result_coverage[index_gamma] = coverage[-1]
-            ax1.plot(gamma, result_coverage, label='ACI', color='green', linewidth=grp.linewidth, marker='s', markersize=grp.marker_size)
+            ax1.plot(gamma, result_coverage , linestyle='-' , label='ACI', color='green', linewidth=grp.linewidth, marker='s', markersize=grp.marker_size)
         #ここまで追加パッチ
 # proposed OCQKR
             for index_gamma, gamma_temp in enumerate(gamma):
@@ -286,7 +286,7 @@ def gamma_errorhi2(data_path, loss_list, method='single_kernel', alpha=config.al
                 coverage = method_result['coverage_db'][i] 
                 result_coverage[index_gamma] = coverage[-1]
 
-            ax1.plot(gamma, result_coverage, label='OCQKR', color='blue', linewidth=grp.linewidth, marker='o', markersize=grp.marker_size)
+            ax1.plot(gamma, result_coverage , linestyle='-' , label='OCQKR', color='blue', linewidth=grp.linewidth, marker='o', markersize=grp.marker_size)
 # proposed OCQKR
             for index_gamma, gamma_temp in enumerate(gamma):
                 # data load
@@ -296,7 +296,7 @@ def gamma_errorhi2(data_path, loss_list, method='single_kernel', alpha=config.al
                 coverage = method_result['coverage_db'][i] 
                 result_coverage[index_gamma] = coverage[-1]
 
-            ax1.plot(gamma, result_coverage, label='OCQMKR', color='orange', linewidth=grp.linewidth, marker='x', markersize=grp.marker_size)
+            ax1.plot(gamma, result_coverage , linestyle='-' , label='OCQMKR', color='orange', linewidth=grp.linewidth, marker='x', markersize=grp.marker_size)
 
             for index_gamma, gamma_temp in enumerate(gamma):
                 # data load
@@ -314,7 +314,7 @@ def gamma_errorhi2(data_path, loss_list, method='single_kernel', alpha=config.al
                 coverage = method_result['coverage_db'][i] 
                 result_coverage[index_gamma] = coverage[-1]
 
-            #ax1.plot(gamma, result_coverage, label='OCQKR', color='magenta', linewidth=grp.linewidth, marker='o', markersize=grp.marker_size)
+            #ax1.plot(gamma, result_coverage , linestyle='-' , label='OCQKR', color='magenta', linewidth=grp.linewidth, marker='o', markersize=grp.marker_size)
 # proposed OCQKR
             for index_gamma, gamma_temp in enumerate(gamma):
                 # data load
@@ -324,7 +324,7 @@ def gamma_errorhi2(data_path, loss_list, method='single_kernel', alpha=config.al
                 coverage = method_result['coverage_db'][i] 
                 result_coverage[index_gamma] = coverage[-1]
 
-            #ax1.plot(gamma, result_coverage, label='OCQMKR+OSSCP', color='cyan', linewidth=grp.linewidth, marker='x', markersize=grp.marker_size)
+            #ax1.plot(gamma, result_coverage , linestyle='-' , label='OCQMKR+OSSCP', color='cyan', linewidth=grp.linewidth, marker='x', markersize=grp.marker_size)
 
         ax1.set_title('Error between ground truth and estimate result', fontsize=grp.font_size)
         ax1.set_ylabel('Error [dB]', fontsize=grp.font_size)

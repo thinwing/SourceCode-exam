@@ -24,7 +24,7 @@ def get_path(data_path, method, loss=False, gamma=False):
 
 def get_path_CQRO(data_path, method, loss=False, gamma=False):
     if eval('grp.' + str(method))['loss'] == 'None':
-        data_path_add = '/' + str(eval('grp.' + str(method))['address']) + '/CQROX'
+        data_path_add = '/' + str(eval('grp.' + str(method))['address']) + '/CQRF'
         data_path_detail = data_path + data_path_add + '/' + str(eval('grp.' + str(method))['save_name']) + '.npz'
         
     else: 
@@ -33,7 +33,7 @@ def get_path_CQRO(data_path, method, loss=False, gamma=False):
             gamma = loss_dict['gamma']
         else:
             loss_dict = eval('grp.' + str(loss))
-        data_path_add = '/' + str(eval('grp.' + str(method))['address']) + '/'  + str(loss_dict['loss']) + '/\u03b3=' + str(gamma)  + '/CQROX'  
+        data_path_add = '/' + str(eval('grp.' + str(method))['address']) + '/'  + str(loss_dict['loss']) + '/\u03b3=' + str(gamma)  + '/CQRF'  
         data_path_detail = data_path + data_path_add + '/' + str(eval('grp.' + str(method))['save_name']) + '.npz'
     return data_path_detail, data_path_add
 

@@ -18,7 +18,7 @@ def figX(data_path, trial , list=np.array([['same_range'],['ground_truth']]),  l
     # data install
     
     data_path_temp = data_path + '/base/exp_data.npz'
-    data_path_temp = data_path_temp.replace('alpha=0.95/', 'alpha=0.95/hal/')
+    data_path_temp = data_path_temp.replace('alpha=0.95/', 'alpha=0.95/lo/')
     data = np.load(data_path_temp)
     
     #output_test_true = data['output_true_test']
@@ -34,7 +34,7 @@ def figX(data_path, trial , list=np.array([['same_range'],['ground_truth']]),  l
     fig_size = np.array([12, 8])
     
     list_flatten = list.flatten()
-    ground_truth_path = 'result/text/dim=1/linear_expansion/sparse/outlier_rate=0.03/Iter=5000/alpha=0.95/hal/trial=' + str(trial+1) +'/base/same_range.npz'
+    ground_truth_path = 'result/text/dim=1/linear_expansion/sparse/outlier_rate=0.03/Iter=5000/alpha=0.95/lo/trial=' + str(trial+1) +'/base/same_range.npz'
     #ground_truth_path, _ = get_path(data_path=data_path, method='ground_truth')
     
     ground_truth = np.load(ground_truth_path)
@@ -42,116 +42,115 @@ def figX(data_path, trial , list=np.array([['same_range'],['ground_truth']]),  l
     #save_path = 'result/graph/dim=1/linear_expansion/sparse/outlier_rate=0.03/Iter=5000/alpha=0.95/trial=' + str(trial+1)
     #mkdir(save_path, exist_ok=True)
     
-    for index, item in enumerate(list_flatten):
-        fig = plt.figure(figsize=fig_size)
-    
-        plt.rcParams['font.family'] = 'Times New Roman'
-        plt.rcParams['text.usetex'] = True
-    
-        ax1 = fig.add_subplot(1, 2, 1)
-        print(item)
-    
-        # get the path
-        data_path_detail = 'result/text/dim=1/linear_expansion/sparse/=0.03/Iter=5000/alpha=0.95/hal/trial=' + str(trial + 1) + '/online/pinball_moreau' + '/\u03b3=0.5/ACI2.npz'
-        
-        # load the data
-        method = np.load(data_path_detail)
-        method_func = (method['func_est'])[:, input_test_ord]
-        
-        ax1.scatter(input_test, observation_test, s=grp.dot_size, label='observation', color='green')
-        #ax.plot(input_test, output_test_true, label=r'true function $\psi$', color='black', linewidth=grp.linewidth, linestyle='dashed')
-        ax1.fill_between(input_test, method_func[0].reshape(-1), method_func[1].reshape(-1), label=str(eval('grp.' + str(item))['fig_name']), facecolor='red', alpha=0.4)
-        # ax[index].plot(input_test, ground_truth_func[0], label='Ground truth : lower quantile', color='blue', linewidth=grp.linewidth, linestyle='dashed')
-        # ax[index].plot(input_test, ground_truth_func[1], label='Ground truth : higher quantile', color='blue', linewidth=grp.linewidth, linestyle='dashed')
-                
-        # ax[index].set_title(str(eval('grp.' + str(item))['fig_name']), fontsize=grp.font_size)
-        ax1.set_xlabel('$x$', fontsize=grp.font_size)
-        ax1.set_ylabel('$y$', fontsize=grp.font_size)
-        ax1.set_ylim(-5, 10)
-        #ax.set_xlim(0, 1)
-        
-        ax1.legend(fontsize=32)
-        plt.tick_params(labelsize=32)
-        ax1.grid()
-        save_path = 'result/graph/dim=1/linear_expansion/sparse/outlier_rate=0.03/Iter=5000/alpha=0.95/hal/trial=' + str(trial+1) +'/CQR'
-        mkdir(save_path, exist_ok=True)
-        save_name = save_path + '/figCQR.pdf'
-        plt.savefig(save_name, bbox_inches='tight')
-   #OCQKR
-    for index, item in enumerate(list_flatten):
-        fig = plt.figure(figsize=fig_size)
-    
-        plt.rcParams['font.family'] = 'Times New Roman'
-        plt.rcParams['text.usetex'] = True
-    
-        ax2 = fig.add_subplot(1, 2, 2)
-        print(item)
-    
-        # get the path
-        data_path_detail = 'result/text/dim=1/linear_expansion/sparse/outlier_rate=0.03/Iter=1666/alpha=0.95/hal/trial=' + str(trial + 1) + '/online/pinball_moreau' + '/\u03b3=' + str(config.gamma_default) + '/CQROX/single_kernel.npz'
+    #for index, item in enumerate(list_flatten):
+    fig = plt.figure(figsize=fig_size)
 
-        # load the data
-        method = np.load(data_path_detail)
-        method_func = (method['func_est'])[:, input_test_ord]
-        
-        ax2.scatter(input_test, observation_test, s=grp.dot_size, label='observation', color='green')
-        #ax.plot(input_test, output_test_true, label=r'true function $\psi$', color='black', linewidth=grp.linewidth, linestyle='dashed')
-        ax2.fill_between(input_test, method_func[0].reshape(-1), method_func[1].reshape(-1), label=str(eval('grp.' + str(item))['fig_name']), facecolor='red', alpha=0.4)
-        # ax[index].plot(input_test, ground_truth_func[0], label='Ground truth : lower quantile', color='blue', linewidth=grp.linewidth, linestyle='dashed')
-        # ax[index].plot(input_test, ground_truth_func[1], label='Ground truth : higher quantile', color='blue', linewidth=grp.linewidth, linestyle='dashed')
-                
-        # ax[index].set_title(str(eval('grp.' + str(item))['fig_name']), fontsize=grp.font_size)
-        ax2.set_xlabel('$x$', fontsize=grp.font_size)
-        ax2.set_ylabel('$y$', fontsize=grp.font_size)
-        
-        #調整しよう
-        ax2.set_ylim(-5, 10)
-        ax2.set_xlim(0, 1)
-        
-        ax2.legend(fontsize=32)
-        plt.tick_params(labelsize=32)
-        ax2.grid()
-        save_path = 'result/graph/dim=1/linear_expansion/sparse/outlier_rate=0.03/Iter=5000/alpha=0.95/hal/trial=' + str(trial+1) +'/CQR'
-        mkdir(save_path, exist_ok=True)
-        save_name = save_path + '/figCQR.pdf'
-        plt.savefig(save_name, bbox_inches='tight')
-        #save_name = save_path + '/fig_' + str(item)+ '.pdf'
-        #plt.savefig(save_name, bbox_inches='tight')
-    #OQKR
-    #ax3 = fig.add_subplot(2, 2, 3)
+    plt.rcParams['font.family'] = 'Times New Roman'
+    plt.rcParams['text.usetex'] = True
+
+    ax1 = fig.add_subplot(1, 2, 1)
+
+    # get the path
+    data_path_detail = 'result/text/dim=1/linear_expansion/sparse/outlier_rate=0.03/Iter=5000/alpha=0.95/lo/trial=2/online/pinball_moreau/γ=1.0/single_kernel.npz'
+    
+    # load the data
+    method = np.load(data_path_detail)
+    method_func = (method['func_est'])[:, input_test_ord]
+    
+    ax1.scatter(input_test, observation_test, s=grp.dot_size, label='observation', color='green')
+    #ax.plot(input_test, output_test_true, label=r'true function $\psi$', color='black', linewidth=grp.linewidth, linestyle='dashed')
+    ax1.fill_between(input_test, method_func[0].reshape(-1), method_func[1].reshape(-1), label='OQKR', facecolor='red', alpha=0.4)
+    # ax[index].plot(input_test, ground_truth_func[0], label='Ground truth : lower quantile', color='blue', linewidth=grp.linewidth, linestyle='dashed')
+    # ax[index].plot(input_test, ground_truth_func[1], label='Ground truth : higher quantile', color='blue', linewidth=grp.linewidth, linestyle='dashed')
+            
+    # ax[index].set_title(str(eval('grp.' + str(item))['fig_name']), fontsize=grp.font_size)
+    ax1.set_xlabel('$x$', fontsize=grp.font_size)
+    ax1.set_ylabel('$y$', fontsize=grp.font_size)
+    ax1.set_ylim(-5, 10)
+    #ax.set_xlim(0, 1)
+    
+    ax1.legend(fontsize=32)
+    plt.tick_params(labelsize=32)
+    ax1.grid()
+    #save_path = 'result/graph/dim=1/linear_expansion/sparse/outlier_rate=0.03/Iter=5000/alpha=0.95/lo/trial=' + str(trial+1) +'/CQR'
+    #mkdir(save_path, exist_ok=True)
+    #save_name = save_path + '/figCQR.pdf'
+    #plt.savefig(save_name, bbox_inches='tight')
+   #OCQKR
+    #for index, item in enumerate(list_flatten):
+    #fig = plt.figure(figsize=fig_size)
+
+    plt.rcParams['font.family'] = 'Times New Roman'
+    plt.rcParams['text.usetex'] = True
+
+    ax2 = fig.add_subplot(1, 2, 2)
+    
+
+    # get the path
+    data_path_detail = 'result/text/dim=1/linear_expansion/sparse/outlier_rate=0.03/Iter=1666/alpha=0.95/lo/trial=' + str(trial + 1) + '/online/pinball_moreau' + '/\u03b3=1.0/CQROX/single_kernel.npz'
+
+    # load the data
+    method = np.load(data_path_detail)
+    method_func = (method['func_est'])[:, input_test_ord]
+    
+    ax2.scatter(input_test, observation_test, s=grp.dot_size, label='observation', color='green')
+    #ax.plot(input_test, output_test_true, label=r'true function $\psi$', color='black', linewidth=grp.linewidth, linestyle='dashed')
+    ax2.fill_between(input_test, method_func[0].reshape(-1), method_func[1].reshape(-1), label='OCQKR', facecolor='red', alpha=0.4)
+    # ax[index].plot(input_test, ground_truth_func[0], label='Ground truth : lower quantile', color='blue', linewidth=grp.linewidth, linestyle='dashed')
+    # ax[index].plot(input_test, ground_truth_func[1], label='Ground truth : higher quantile', color='blue', linewidth=grp.linewidth, linestyle='dashed')
+            
+    # ax[index].set_title(str(eval('grp.' + str(item))['fig_name']), fontsize=grp.font_size)
+    ax2.set_xlabel('$x$', fontsize=grp.font_size)
+    ax2.set_ylabel('$y$', fontsize=grp.font_size)
+    
+    #調整しよう
+    ax2.set_ylim(-5, 10)
+    ax2.set_xlim(0, 1)
+    
+    ax2.legend(fontsize=32)
+    plt.tick_params(labelsize=32)
+    ax2.grid()
+    save_path = 'result/graph/dim=1/linear_expansion/sparse/outlier_rate=0.03/Iter=5000/alpha=0.95/lo/trial=' + str(trial+1) +'/CQR'
+    mkdir(save_path, exist_ok=True)
+    save_name = save_path + '/figCQR.pdf'
+    plt.savefig(save_name, bbox_inches='tight')
+    #save_name = save_path + '/fig_' + str(item)+ '.pdf'
+    #plt.savefig(save_name, bbox_inches='tight')
+#OQKR
+#ax3 = fig.add_subplot(2, 2, 3)
     
     ##ax3.plot(input_test, range_true, label='True range', color='black')
     
-    for index, item in enumerate(list_flatten):
+    #for index, item in enumerate(list_flatten):
     
-        # get the path
-        data_path_detail = 'result/text/dim=1/linear_expansion/sparse/outlier_rate=0.03/Iter=5000/alpha=0.95/hal/trial=1/online/pinball_moreau/γ=0.1/single_kernel.npz'
-        #data_path_detail, _= get_path(data_path=data_path, method=item, loss=loss, gamma=gamma)
-        
-        # load the data
-        method = np.load(data_path_detail)
-        method_func = (method['func_est'])[:, input_test_ord]
-        
-        range_est = method_func[1] - method_func[0]
-        
-        # ax[index].scatter(input_test, observation_test, s=grp.dot_size, label='Observation', color='green')
-        # ax[index].plot(input_test, output_test_true, label=r'True Function $\phi$', color='black', linewidth=grp.linewidth, linestyle='dashed')
-        #ax3.plot(input_test, range_est, label=str(eval('grp.' + str(item))['fig_name']), color=eval('grp.' + str(item))['color'], linewidth=grp.linewidth, alpha=eval('grp.' + str(item))['alpha'])
-        # ax[index].plot(input_test, ground_truth_func[0], label='Ground truth : lower quantile', color='blue', linewidth=grp.linewidth, linestyle='dashed')
-        # ax[index].plot(input_test, ground_truth_func[1], label='Ground truth : higher quantile', color='blue', linewidth=grp.linewidth, linestyle='dashed')
+    # get the path
+    data_path_detail = 'result/text/dim=1/linear_expansion/sparse/=0.03/Iter=5000/alpha=0.95/lo/trial=' + str(trial + 1) + '/online/pinball_moreau' + '/\u03b3=0.5/ACI2.npz'
+    #data_path_detail, _= get_path(data_path=data_path, method=item, loss=loss, gamma=gamma)
+    
+    # load the data
+    method = np.load(data_path_detail)
+    method_func = (method['func_est'])[:, input_test_ord]
+    
+    range_est = method_func[1] - method_func[0]
+    
+    # ax[index].scatter(input_test, observation_test, s=grp.dot_size, label='Observation', color='green')
+    # ax[index].plot(input_test, output_test_true, label=r'True Function $\phi$', color='black', linewidth=grp.linewidth, linestyle='dashed')
+    #ax3.plot(input_test, range_est, label=str(eval('grp.' + str(item))['fig_name']), color=eval('grp.' + str(item))['color'], linewidth=grp.linewidth, alpha=eval('grp.' + str(item))['alpha'])
+    # ax[index].plot(input_test, ground_truth_func[0], label='Ground truth : lower quantile', color='blue', linewidth=grp.linewidth, linestyle='dashed')
+    # ax[index].plot(input_test, ground_truth_func[1], label='Ground truth : higher quantile', color='blue', linewidth=grp.linewidth, linestyle='dashed')
 
-                
-        # ax[index].set_title(str(eval('grp.' + str(item))['fig_name']), fontsize=grp.font_size)
-        #ax3.set_xlabel('x', fontsize=grp.font_size)
-        #ax3.set_ylabel('Range', fontsize=grp.font_size)
-        #ax3.set_ylim(-5, 10)
-        
-        # plt.tick_params(labelsize=grp.ticks)
-        #ax3.legend(fontsize=16)
-        #ax3.grid()
+            
+    # ax[index].set_title(str(eval('grp.' + str(item))['fig_name']), fontsize=grp.font_size)
+    #ax3.set_xlabel('x', fontsize=grp.font_size)
+    #ax3.set_ylabel('Range', fontsize=grp.font_size)
+    #ax3.set_ylim(-5, 10)
+    
+    # plt.tick_params(labelsize=grp.ticks)
+    #ax3.legend(fontsize=16)
+    #ax3.grid()
     
     data_path_temp = data_path + '/base/exp_data.npz'
-    data_path_temp = data_path_temp.replace('alpha=0.95/', 'alpha=0.95/hal/')
+    data_path_temp = data_path_temp.replace('alpha=0.95/', 'alpha=0.95/lo/')
 
     data = np.load(data_path_temp)
     
@@ -165,14 +164,14 @@ def figX(data_path, trial , list=np.array([['same_range'],['ground_truth']]),  l
     # output_test_true = output_test_true[input_test_ord].reshape(-1)
     # observation_test = observation_test[input_test_ord].reshape(-1)
         
-    fig_size = np.array([12, 8])
-    fig = plt.figure(figsize=fig_size)
+    #fig_size = np.array([12, 8])
+    #fig = plt.figure(figsize=fig_size)
     
 #kokokara range    
     list_flatten = list.flatten()
     width = int(round(len(list_flatten) / 2, 1))
     
-    data_path_detail = 'result/text/dim=1/linear_expansion/sparse/outlier_rate=0.03/Iter=5000/alpha=0.95/hal/trial=1/online/pinball_moreau/γ=0.1/single_kernel.npz'
+    data_path_detail = 'result/text/dim=1/linear_expansion/sparse/outlier_rate=0.03/Iter=5000/alpha=0.95/lo/trial=2/online/pinball_moreau/γ=1.0/single_kernel.npz'
     #ground_truth_path, _ = get_path(data_path=data_path, method='ground_truth')
     
     ground_truth = np.load(ground_truth_path)
@@ -183,22 +182,22 @@ def figX(data_path, trial , list=np.array([['same_range'],['ground_truth']]),  l
     
     #ax4.plot(input_test, range_true, label='True range', color='black')
     
-    for index, item in enumerate(list_flatten):
+    #for index, item in enumerate(list_flatten):
     
-        # get the path
-        ground_truth_path = 'result/text/dim=1/linear_expansion/sparse/outlier_rate=0.03/Iter=5000/alpha=0.95/hal/trial=' + str(trial+1) +'/base/same_range'
-        #data_path_detail, _= get_path(data_path=data_path, method=item, loss=loss, gamma=gamma)
-        
-        # load the data
-        method = np.load(data_path_detail)
-        method_func = (method['func_est'])[:, input_test_ord]
-        
-        range_est = method_func[1] - method_func[0]
+    # get the path
+    ground_truth_path = 'result/text/dim=1/linear_expansion/sparse/outlier_rate=0.03/Iter=5000/alpha=0.95/lo/trial=' + str(trial+1) +'/base/same_range'
+    #data_path_detail, _= get_path(data_path=data_path, method=item, loss=loss, gamma=gamma)
+    
+    # load the data
+    method = np.load(data_path_detail)
+    method_func = (method['func_est'])[:, input_test_ord]
+    
+    range_est = method_func[1] - method_func[0]
         
     #ax4.plot(input_test, range_est, label='OQKR', color='red', linewidth=grp.linewidth, alpha=eval('grp.' + str(item))['alpha'])
 
 # get the path
-    data_path_detail = 'result/text/dim=1/linear_expansion/sparse/outlier_rate=0.03/Iter=1666/alpha=0.95/hal/trial=' + str(trial+1) + '/online/pinball_moreau/γ=0.1/CQROX/single_kernel.npz'
+    data_path_detail = 'result/text/dim=1/linear_expansion/sparse/outlier_rate=0.03/Iter=1666/alpha=0.95/lo/trial=' + str(trial+1) + '/online/pinball_moreau/γ=1.0/CQROX/single_kernel.npz'
     
     # load the data
     method = np.load(data_path_detail)
@@ -209,7 +208,7 @@ def figX(data_path, trial , list=np.array([['same_range'],['ground_truth']]),  l
     #ax4.plot(input_test, range_est, label='OCQKR', color='blue', linewidth=grp.linewidth, alpha=eval('grp.' + str(item))['alpha'])
 
 # get the path
-    data_path_detail = 'result/text/dim=1/linear_expansion/sparse/=0.03/Iter=5000/alpha=0.95/hal/trial=' + str(trial+1) +'/online/pinball_moreau/γ=0.5/ACI2.npz'
+    data_path_detail = 'result/text/dim=1/linear_expansion/sparse/=0.03/Iter=5000/alpha=0.95/lo/trial=' + str(trial+1) +'/online/pinball_moreau/γ=0.5/ACI2.npz'
     
     # load the data
     method = np.load(data_path_detail)

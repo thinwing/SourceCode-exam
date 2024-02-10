@@ -54,6 +54,8 @@ for noise_type in config.noise_types:
                 coverage = ACI_data[0]
                 input_ACI = ACI_data[1]
                 func_est_final = ACI_data[2]
+                adaptErrSeq = ACI_data[3]
+                range = ACI_data[4]
                 now = datetime.datetime.now()
                 #data_path_temp = data_path
                 #data_path = 'truth/' + str(noise_type) + '/' + str(outlier_type) + '/outlier_rate=' + str(outlier_rate)  +'/Iter=' + str(config.Iter) + '/trial=' + str(i+1) + '/' 

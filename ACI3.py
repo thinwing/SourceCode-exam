@@ -2,7 +2,7 @@ import numpy as np
 from numpy import percentile
 from numpy.linalg import lstsq
 
-def runACI3(Y, X, alpha, gamma, tinit=500, splitSize=0.75, updateMethod="Simple", momentumBW=0.95):
+def runACI3(Y, X, alpha, gamma, tinit, splitSize, updateMethod="Simple", momentumBW=0.95):
     T = len(Y)
     alphaTrajectory = np.zeros(T - tinit)
     adaptErrSeq = np.zeros(T - tinit)
@@ -61,4 +61,4 @@ def runACI3(Y, X, alpha, gamma, tinit=500, splitSize=0.75, updateMethod="Simple"
     coverage = 1 - coverage
     print(coverage)
     #return alphaTrajectory, adaptErrSeq, noAdaptErrorSeq
-    return coverage, X, func_est_final
+    return coverage, X, func_est_final, adaptErrSeq, rangeA
