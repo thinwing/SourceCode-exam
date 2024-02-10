@@ -49,7 +49,7 @@ for noise_type in config.noise_types:
                 func_est_final = ACI_data[2]
                 adaptErrSeq = ACI_data[3]
                 rangeA = ACI_data[4]
-                box = box[5]
+                box = ACI_data[5]
 
                 now = datetime.datetime.now()
                 #data_path_temp = data_path

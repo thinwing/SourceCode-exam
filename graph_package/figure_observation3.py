@@ -24,22 +24,26 @@ def figX(data_path, trial , list=np.array([['same_range'],['ground_truth']]),  l
     #output_test_true = data['output_true_test']
     observation_test = data['observation_test']
     input_test = data['input_test'].reshape(-1)
-    
+    print(input_test)
     input_test_ord = np.argsort(input_test)
     
-    input_test = np.sort(input_test).reshape(-1)
+    input_test = input_test[input_test_ord].reshape(-1)
+    print(input_test)
+    #input_test = np.sort(input_test).reshape(-1)
+    #print(input_test)
+    
     #output_test_true = output_test_true[input_test_ord].reshape(-1)
     observation_test = observation_test[input_test_ord].reshape(-1)
         
-    fig_size = np.array([12, 8])
+    fig_size = np.array([20, 8])
     
     list_flatten = list.flatten()
-    ground_truth_path = 'result/text/dim=1/exp_wave/sparse/=0.03/Iter=5000/alpha=0.95/hal/trial=' + str(trial+1) +'/base/same_range.npz'
+    ground_truth_path = 'result/text/dim=1/linear_expansion/sparse/=0.03/Iter=5000/alpha=0.95/hal/trial=' + str(trial+1) +'/base/same_range.npz'
     #ground_truth_path, _ = get_path(data_path=data_path, method='ground_truth')
     
     ground_truth = np.load(ground_truth_path)
     ground_truth_func = (ground_truth['func_est'])[:, input_test_ord]
-    #save_path = 'result/graph/dim=1/exp_wave/sparse/outlier_rate=0.03/Iter=5000/alpha=0.95/trial=' + str(trial+1)
+    #save_path = 'result/graph/dim=1/linear_expansion/sparse/outlier_rate=0.03/Iter=5000/alpha=0.95/trial=' + str(trial+1)
     #mkdir(save_path, exist_ok=True)
     
     #for index, item in enumerate(list_flatten):
@@ -51,7 +55,7 @@ def figX(data_path, trial , list=np.array([['same_range'],['ground_truth']]),  l
     ax1 = fig.add_subplot(1, 2, 1)
 
     # get the path
-    data_path_detail = 'result/text/dim=1/exp_wave/sparse/=0.03/Iter=5000/alpha=0.95/hal/trial=2/online/pinball_moreau/γ=0.5/ACI.npz'
+    data_path_detail = 'result/text/dim=1/linear_expansion/sparse/=0.03/Iter=5000/alpha=0.95/hal/trial=1/online/pinball_moreau/γ=0.5/ACI.npz'
     
     # load the data
     method = np.load(data_path_detail)
@@ -72,7 +76,7 @@ def figX(data_path, trial , list=np.array([['same_range'],['ground_truth']]),  l
     ax1.legend(fontsize=32)
     plt.tick_params(labelsize=32)
     ax1.grid()
-    #save_path = 'result/graph/dim=1/exp_wave/sparse/outlier_rate=0.03/Iter=5000/alpha=0.95/hal/trial=' + str(trial+1) +'/CQR'
+    #save_path = 'result/graph/dim=1/linear_expansion/sparse/outlier_rate=0.03/Iter=5000/alpha=0.95/hal/trial=' + str(trial+1) +'/CQR'
     #mkdir(save_path, exist_ok=True)
     #save_name = save_path + '/figCQR.pdf'
     #plt.savefig(save_name, bbox_inches='tight')
@@ -87,7 +91,7 @@ def figX(data_path, trial , list=np.array([['same_range'],['ground_truth']]),  l
     
 
     # get the path
-    data_path_detail = 'result/text/dim=1/exp_wave/sparse/outlier_rate=0.03/Iter=1666/alpha=0.95/hal/trial=' + str(trial + 1) + '/online/pinball_moreau' + '/\u03b3=0.1/CQRF/multi_kernel.npz'
+    data_path_detail = 'result/text/dim=1/linear_expansion/sparse/outlier_rate=0.03/Iter=1666/alpha=0.95/hal/trial=' + str(trial + 1) + '/online/pinball_moreau' + '/\u03b3=0.1/CQRF/multi_kernel.npz'
 
     # load the data
     method = np.load(data_path_detail)
@@ -110,7 +114,7 @@ def figX(data_path, trial , list=np.array([['same_range'],['ground_truth']]),  l
     ax2.legend(fontsize=32)
     plt.tick_params(labelsize=32)
     ax2.grid()
-    save_path = 'result/graph/dim=1/exp_wave/sparse/outlier_rate=0.03/Iter=5000/alpha=0.95/hal/trial=' + str(trial+1) +'/CQR'
+    save_path = 'result/graph/dim=1/linear_expansion/sparse/outlier_rate=0.03/Iter=5000/alpha=0.95/hal/trial=' + str(trial+1) +'/CQR'
     mkdir(save_path, exist_ok=True)
     save_name = save_path + '/figCQR.pdf'
     plt.savefig(save_name, bbox_inches='tight')
@@ -124,7 +128,7 @@ def figX(data_path, trial , list=np.array([['same_range'],['ground_truth']]),  l
     #for index, item in enumerate(list_flatten):
     
     # get the path
-    data_path_detail = 'result/text/dim=1/exp_wave/sparse/=0.03/Iter=5000/alpha=0.95/hal/trial=' + str(trial + 1) + '/online/pinball_moreau' + '/\u03b3=0.5/ACI2.npz'
+    data_path_detail = 'result/text/dim=1/linear_expansion/sparse/=0.03/Iter=5000/alpha=0.95/hal/trial=' + str(trial + 1) + '/online/pinball_moreau' + '/\u03b3=0.5/ACI.npz'
     #data_path_detail, _= get_path(data_path=data_path, method=item, loss=loss, gamma=gamma)
     
     # load the data
@@ -171,7 +175,7 @@ def figX(data_path, trial , list=np.array([['same_range'],['ground_truth']]),  l
     list_flatten = list.flatten()
     width = int(round(len(list_flatten) / 2, 1))
     
-    data_path_detail = 'result/text/dim=1/exp_wave/sparse/=0.03/Iter=5000/alpha=0.95/hal/trial=1/online/pinball_moreau/γ=0.5/ACI.npz'
+    data_path_detail = 'result/text/dim=1/linear_expansion/sparse/=0.03/Iter=5000/alpha=0.95/hal/trial=1/online/pinball_moreau/γ=0.5/ACI.npz'
     #ground_truth_path, _ = get_path(data_path=data_path, method='ground_truth')
     
     ground_truth = np.load(ground_truth_path)
@@ -185,7 +189,7 @@ def figX(data_path, trial , list=np.array([['same_range'],['ground_truth']]),  l
     #for index, item in enumerate(list_flatten):
     
     # get the path
-    ground_truth_path = 'result/text/dim=1/exp_wave/sparse/outlier_rate=0.03/Iter=5000/alpha=0.95/hal/trial=' + str(trial+1) +'/base/same_range'
+    ground_truth_path = 'result/text/dim=1/linear_expansion/sparse/outlier_rate=0.03/Iter=5000/alpha=0.95/hal/trial=' + str(trial+1) +'/base/same_range'
     #data_path_detail, _= get_path(data_path=data_path, method=item, loss=loss, gamma=gamma)
     
     # load the data
@@ -197,7 +201,7 @@ def figX(data_path, trial , list=np.array([['same_range'],['ground_truth']]),  l
     #ax4.plot(input_test, range_est, label='OQKR', color='red', linewidth=grp.linewidth, alpha=eval('grp.' + str(item))['alpha'])
 
 # get the path
-    data_path_detail = 'result/text/dim=1/exp_wave/sparse/outlier_rate=0.03/Iter=1666/alpha=0.95/hal/trial=' + str(trial+1) + '/online/pinball_moreau/γ=0.1/CQRF/multi_kernel.npz'
+    data_path_detail = 'result/text/dim=1/linear_expansion/sparse/outlier_rate=0.03/Iter=1666/alpha=0.95/hal/trial=' + str(trial+1) + '/online/pinball_moreau/γ=0.1/CQRF/multi_kernel.npz'
     
     # load the data
     method = np.load(data_path_detail)
@@ -208,7 +212,7 @@ def figX(data_path, trial , list=np.array([['same_range'],['ground_truth']]),  l
     #ax4.plot(input_test, range_est, label='OCQKR', color='blue', linewidth=grp.linewidth, alpha=eval('grp.' + str(item))['alpha'])
 
 # get the path
-    data_path_detail = 'result/text/dim=1/exp_wave/sparse/=0.03/Iter=5000/alpha=0.95/hal/trial=' + str(trial+1) +'/online/pinball_moreau/γ=0.5/ACI2.npz'
+    data_path_detail = 'result/text/dim=1/linear_expansion/sparse/=0.03/Iter=5000/alpha=0.95/hal/trial=' + str(trial+1) +'/online/pinball_moreau/γ=0.5/ACI.npz'
     
     # load the data
     method = np.load(data_path_detail)

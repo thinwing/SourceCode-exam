@@ -75,13 +75,14 @@ class ACIlearning_hi():
         self.data_path = self.data_path_temp + '/hi/trial=' + str(trial) + '/'
         mkdir(self.data_path, exist_ok=True)
              
-    def eval_ACI(self, ground_truth, coverage, func_est_final, input, adaptErrSeq, rangeA):
+    def eval_ACI(self, ground_truth, coverage, func_est_final, input, adaptErrSeq, rangeA, box):
         self.coverage = coverage
         self.adaptErrSeq = adaptErrSeq
         self.grd_truth = ground_truth
         self.func_est_final = func_est_final
         self.input = input
         self.rangeA = rangeA
+        self.box = box
         self.ACI = {'method':'Kernel', 'variable':config.coherence, 'dict_band':config.dict_band_multi, 'save_name':'multi_kernel', 'processing':'online'}
         self.loss = {'loss':'pinball_moreau', 'gamma':0.5}
         self.range_func_est_ave, self.coverage_db = error(func_est=self.func_est_final, gt=self.grd_truth, Iter=self.Iter, method = self.ACI)
@@ -95,7 +96,7 @@ class ACIlearning_hi():
         data_path = self.data_path + '/online/' + str(self.loss['loss']) + '/\u03b3=' + str(self.loss['gamma']) 
         mkdir(data_path, exist_ok=True) 
         data_path = data_path + '/ACI2.npz'
-        np.savez_compressed(data_path, coverage=self.coverage, adaptErrSeq=self.adaptErrSeq, range_ave=self.range_func_est_ave, coverage_db=self.coverage_db, func_est=self.func_est_final, input=self.input, rangeA=self.rangeA)
+        np.savez_compressed(data_path, coverage=self.coverage, adaptErrSeq=self.adaptErrSeq, range_ave=self.range_func_est_ave, coverage_db=self.coverage_db, func_est=self.func_est_final, input=self.input, rangeA=self.rangeA, box=self.box)
 
 
 class ACIlearning_lo():
@@ -113,13 +114,14 @@ class ACIlearning_lo():
         self.data_path = self.data_path_temp + '/lo/trial=' + str(trial) + '/'
         mkdir(self.data_path, exist_ok=True)
              
-    def eval_ACI(self, ground_truth, coverage, func_est_final, input, adaptErrSeq, rangeA):
+    def eval_ACI(self, ground_truth, coverage, func_est_final, input, adaptErrSeq, rangeA, box):
         self.coverage = coverage
         self.adaptErrSeq = adaptErrSeq
         self.grd_truth = ground_truth
         self.func_est_final = func_est_final
         self.input = input
         self.rangeA = rangeA
+        self.box = box
         self.ACI = {'method':'Kernel', 'variable':config.coherence, 'dict_band':config.dict_band_multi, 'save_name':'multi_kernel', 'processing':'online'}
         self.loss = {'loss':'pinball_moreau', 'gamma':0.5}
         self.range_func_est_ave, self.coverage_db = error(func_est=self.func_est_final, gt=self.grd_truth, Iter=self.Iter, method = self.ACI)
@@ -133,7 +135,7 @@ class ACIlearning_lo():
         data_path = self.data_path + '/online/' + str(self.loss['loss']) + '/\u03b3=' + str(self.loss['gamma']) 
         mkdir(data_path, exist_ok=True) 
         data_path = data_path + '/ACI2.npz'
-        np.savez_compressed(data_path, coverage=self.coverage, adaptErrSeq=self.adaptErrSeq, range_ave=self.range_func_est_ave, coverage_db=self.coverage_db, func_est=self.func_est_final, input=self.input, rangeA=self.rangeA)
+        np.savez_compressed(data_path, coverage=self.coverage, adaptErrSeq=self.adaptErrSeq, range_ave=self.range_func_est_ave, coverage_db=self.coverage_db, func_est=self.func_est_final, input=self.input, rangeA=self.rangeA, box=self.box)
 
 
 class ACIlearning_hal():

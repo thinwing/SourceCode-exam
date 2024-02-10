@@ -12,7 +12,7 @@ class _graph():
         print(self.data_path) 
 
 #ここ変えた
-    def bo_figure(self, list, alpha, trial=2):
+    def bo_figure(self, list, alpha, trial=1):
         # batch and online
         for trial_temp in range(trial):
             data_path = self.data_path + '/alpha=' + str(alpha) + '/trial=' + str(trial_temp + 1)

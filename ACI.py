@@ -14,7 +14,7 @@ def runACI(output, input, alpha, alpha_range, step, tinit, splitSize, data_path)
     rangeA = np.zeros(T - tinit)
     alphat = alpha_range
     coverage = 0.0
-    box = np.zeros((1,3,T - tinit))
+    box = np.zeros((3,T - tinit))
     data_path_gt = data_path
     gt = np.load(data_path_gt)['func_est']
     for t in range(tinit, T):
@@ -95,7 +95,8 @@ def runACI(output, input, alpha, alpha_range, step, tinit, splitSize, data_path)
         func_est_c = np.hstack((lower, higher)).T
         ACI = {'method':'Kernel', 'variable':config.coherence, 'dict_band':config.dict_band_multi, 'save_name':'multi_kernel', 'processing':'online'}
         range_func_est_ave, coverage_db = error(func_est=func_est_c, gt=gt_c, Iter=len(lower), method = ACI)
-        box[:,:,t - tinit] = coverage_db
+        coverage_db = np.array(coverage_db)
+        box[:,int(t - tinit)] = coverage_db.flatten()
 
         if t >= (T - 1000):
             print(adaptErrSeq[t - tinit])
