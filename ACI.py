@@ -4,8 +4,9 @@ import configuration.config as config
 import tensorflow as tf
 import algorithms.evaluation.coverage
 from algorithms.batch.QuantileRandomForest import QRF
+from algorithms import *
 
-def runACI(output, input, alpha, alpha_range, step, tinit, splitSize):
+def runACI(output, input, alpha, alpha_range, step, tinit, splitSize, data_path):
     T = len(output)    
     alpha = alpha.T
     alphaTrajectory = np.zeros(T - tinit)
@@ -13,10 +14,9 @@ def runACI(output, input, alpha, alpha_range, step, tinit, splitSize):
     rangeA = np.zeros(T - tinit)
     alphat = alpha_range
     coverage = 0.0
-    self.range_func_est_ave, self.coverage_db = error(func_est=self.func_est, gt=ground_truth, Iter=self.Iter, method=self.method)
-    func_est = np.zeros((2,3,T - tinit))
-    gt = 
-    
+    box = np.zeros((1,3,T - tinit))
+    data_path_gt = data_path
+    gt = np.load(data_path_gt)['func_est']
     for t in range(tinit, T):
         print(f"Done {t} time steps")
         trainPoints = np.random.choice(np.arange(t - 1), size=int(splitSize * (t - 1)), replace=False)
@@ -37,7 +37,7 @@ def runACI(output, input, alpha, alpha_range, step, tinit, splitSize):
         YCal_t = np.vstack((YCal, output[t]))
         QR = QRF(alpha=alpha, input_train=Xtrain, output_train=Ytrain)
         QR.pre_learning()
-        QRcal = QR.predict(input_test=input, num_split=config.num_split, num_estimator=config.num_estimator, max_depth=config.max_depth)
+        QRcal = QR.predict(input_test=XCal_t, num_split=config.num_split, num_estimator=config.num_estimator, max_depth=config.max_depth)
         
         lowX = QRcal[0,-1]
         highX =  QRcal[1,-1]
@@ -91,6 +91,12 @@ def runACI(output, input, alpha, alpha_range, step, tinit, splitSize):
         rangeA[t - tinit] = np.sum(length)/len(length) + 2*confQuantAdapt
         alphat += step * (adaptErrSeq[t - tinit] - 1 + alpha_range)
 
+        gt_c = gt[:,calpoints]
+        func_est_c = np.hstack((lower, higher)).T
+        ACI = {'method':'Kernel', 'variable':config.coherence, 'dict_band':config.dict_band_multi, 'save_name':'multi_kernel', 'processing':'online'}
+        range_func_est_ave, coverage_db = error(func_est=func_est_c, gt=gt_c, Iter=len(lower), method = ACI)
+        box[:,:,t - tinit] = coverage_db
+
         if t >= (T - 1000):
             print(adaptErrSeq[t - tinit])
             coverage = coverage + adaptErrSeq[t - tinit]/1000
@@ -108,4 +114,4 @@ def runACI(output, input, alpha, alpha_range, step, tinit, splitSize):
     func_est_final = np.hstack((lower_n, higher_n)).T
     coverage = 1 - coverage
 
-    return coverage, X, func_est_final, adaptErrSeq, rangeA
+    return coverage, X, func_est_final, adaptErrSeq, rangeA, box

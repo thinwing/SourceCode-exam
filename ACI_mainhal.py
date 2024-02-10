@@ -41,13 +41,15 @@ for noise_type in config.noise_types:
                 observation = np.load(data_path + 'outlier.npz')
                 noise = np.load(data_path + 'noise.npz')
                 data = np.load(data_path + 'data.npz')
-                ACI_data = runACI(output=observation['output_test'], input=data['input_test'], alpha=alpha_all, alpha_range=alpha_range, step=0.005, tinit=4000, splitSize=0.75)
+                data_path_gt = 'result/text/dim=1' + '/' + str(config.noise_type) + '/' + str(config.outlier_type) + '/=' + str(outlier_rate) + '/Iter=' + str(config.Iter) + '/alpha=' + str(config.alpha_range) + '/hal' + '/trial=' + str(i+1) + '/base/same_range.npz'
+                ACI_data = runACI(output=observation['output_test'], input=data['input_test'], alpha=alpha_all, alpha_range=alpha_range, step=0.005, tinit=4000, splitSize=0.75, data_path = data_path_gt)
                 #ACI_data = runACI3(Y=observation['output_test'], X=data['input_test'], alpha=alpha_rangeA, gamma=0.005, tinit=500, splitSize=0.75, updateMethod="Simple", momentumBW=0.95)
                 coverage = ACI_data[0]
                 input_ACI = ACI_data[1]
                 func_est_final = ACI_data[2]
                 adaptErrSeq = ACI_data[3]
                 rangeA = ACI_data[4]
+                box = box[5]
 
                 now = datetime.datetime.now()
                 #data_path_temp = data_path
@@ -61,7 +63,7 @@ for noise_type in config.noise_types:
                 
                 learn = optimize_ACI.ACIlearning_hal(observation=observation, noise=noise, Iter=config.Iter, alpha=alpha, trial=i+1, outlier_rate=outlier_rate)
                 grd_truth = optimize_ACI.gt(data_path=learn.data_path, observation=observation, noise=noise, data=data, alpha=alpha)
-                learn.eval_ACI(ground_truth=grd_truth, coverage=coverage, func_est_final=func_est_final, input=input_ACI, adaptErrSeq=adaptErrSeq, rangeA=rangeA)
+                learn.eval_ACI(ground_truth=grd_truth, coverage=coverage, func_est_final=func_est_final, input=input_ACI, adaptErrSeq=adaptErrSeq, rangeA=rangeA, box=box)
                 learn.save_ACI()
                 with open('log4.txt', 'a') as f:
                     f.write('\n' + '\t' + str(i + 1) + ' / ' + str(config.trial) + ' : ' + str(now))
