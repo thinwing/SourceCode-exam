@@ -2,7 +2,7 @@ import numpy as np
 from numpy import percentile
 from numpy.linalg import lstsq
 
-def runACI3(Y, X, alpha, gamma, tinit, splitSize, updateMethod="Simple", momentumBW=0.95):
+def runACI3(Y, X, alpha, gamma, tinit, splitSize):
     T = len(Y)
     alphaTrajectory = np.zeros(T - tinit)
     adaptErrSeq = np.zeros(T - tinit)
@@ -10,6 +10,7 @@ def runACI3(Y, X, alpha, gamma, tinit, splitSize, updateMethod="Simple", momentu
     coverage = 0
     alpha = 1 - alpha
     alphat = alpha
+    rangeA = np.zeros(T - tinit)
     for t in range(tinit, T):
         trainPoints = np.random.choice(np.arange(t - 1), size=int(round(splitSize * (t - 1))), replace=False)
         calpoints = np.delete(np.arange(t - 1), trainPoints)
@@ -40,13 +41,9 @@ def runACI3(Y, X, alpha, gamma, tinit, splitSize, updateMethod="Simple", momentu
             adaptErrSeq[t - tinit] = int(confQuantAdapt < newScore)
 
         alphaTrajectory[t - tinit] = alphat
+        rangeA[t - tinit] = 2*confQuantAdapt
 
-        if updateMethod == "Simple":
-            alphat = alphat + gamma * (alpha - adaptErrSeq[t - tinit])
-        elif updateMethod == "Momentum":
-            w = np.flip(momentumBW ** np.arange(1, t - tinit + 1))
-            w = w / np.sum(w)
-            alphat = alphat + gamma * (alpha - np.sum(adaptErrSeq[:t - tinit + 1] * w))
+        alphat = alphat + gamma * (alpha - adaptErrSeq[t - tinit])
         if t >= (T - 1000):
             print(adaptErrSeq[t - tinit])
             coverage = coverage + adaptErrSeq[t - tinit]/1000
