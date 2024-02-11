@@ -189,15 +189,8 @@ class online_learning_lo(base_learning_lo):
                 if i == 0:
                     print('start')
                 else:
-                    self.ranumber = int(len(self.input_tr)) + i
-                    self.input_ran = self.input_train[:self.ranumber]
-                    self.range_vector = ol_tr.kernel_vector(self.input_ran)
-                    self.range_calib = np.zeros([len(self.alpha), 1, self.ranumber])      
-                    self.Xrange = np.zeros(self.ranumber)
-                    for a in range(len(self.alpha)):
-                        self.range_calib[a,:,:] = np.dot(self.kernel_weight[a].T, self.range_vector)
-                    self.Xrange = self.range_calib[1] - self.range_calib[0]
-                    self.range[i-1] = np.sum(self.Xrange)/self.ranumber + 2*self.confQuantAdapt_c
+                    self.Xrange = self.high_c[1] - self.low_c[0]
+                    self.range[i-1] = np.sum(self.Xrange)/(len(self.high_c[1])) + 2*self.confQuantAdapt_c
 
                 #テストセットでカーネル計算
                 self.test_in = self.input_te[i]
@@ -623,16 +616,8 @@ class online_learning_hal(base_learning_hal):
                 if i == 0:
                     print('start')
                 else:
-                    self.ranumber = int(len(self.input_tr)) + i
-                    self.input_ran = self.input_train[:self.ranumber]
-                    self.range_vector = ol_tr.kernel_vector(self.input_ran)
-                    self.range_calib = np.zeros([len(self.alpha), 1, self.ranumber])      
-                    self.Xrange = np.zeros(self.ranumber)
-                    for a in range(len(self.alpha)):
-                        self.range_calib[a,:,:] = np.dot(self.kernel_weight[a].T, self.range_vector)
-                    self.Xrange = self.range_calib[1] - self.range_calib[0]
-                    print(self.Xrange.shape)
-                    self.range[i-1] = np.sum(self.Xrange)/self.ranumber + 2*self.confQuantAdapt_c
+                    self.Xrange = self.high_c[1] - self.low_c[0]
+                    self.range[i-1] = np.sum(self.Xrange)/(len(self.high_c[1])) + 2*self.confQuantAdapt_c
 
                 self.test_in = self.input_te[i]
                 self.test_out = self.output_te[i]
@@ -846,15 +831,8 @@ class online_learning(base_learning):
                 if i == 0:
                     print('start')
                 else:
-                    self.ranumber = int(len(self.input_tr)) + i
-                    self.input_ran = self.input_train[:self.ranumber]
-                    self.range_vector = ol_tr.kernel_vector(self.input_ran)
-                    self.range_calib = np.zeros([len(self.alpha), 1, self.ranumber])      
-                    self.Xrange = np.zeros(self.ranumber)
-                    for a in range(len(self.alpha)):
-                        self.range_calib[a,:,:] = np.dot(self.kernel_weight[a].T, self.range_vector)
-                    self.Xrange = self.range_calib[1] - self.range_calib[0]
-                    self.range[i-1] = np.sum(self.Xrange)/self.ranumber + 2*self.confQuantAdapt_c
+                    self.Xrange = self.high_c[1] - self.low_c[0]
+                    self.range[i-1] = np.sum(self.Xrange)/(len(self.high_c[1])) + 2*self.confQuantAdapt_c
 
                 #テストセットでカーネル計算
                 self.test_in = self.input_te[i]
