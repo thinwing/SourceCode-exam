@@ -232,7 +232,7 @@ class online_learning_hi(base_learning_hi):
                     self.Xrange = np.zeros(self.ranumber)
                     for a in range(len(self.alpha)):
                         self.range_calib[a,:,:] = np.dot(self.kernel_weight[a].T, self.range_vector)
-                    self.Xrange = self.range_hi[1] - self.range_lo[0]
+                    self.Xrange = self.range_hi - self.range_lo
                     self.range[i-1] = np.sum(self.Xrange)/self.ranumber
                     self.func_range = np.hstack((self.range_lo, self.range_hi)).T
                     #self.Xrange = self.func_high_c - self.func_low_c
@@ -301,7 +301,7 @@ class online_learning_hi(base_learning_hi):
 
 
     def save(self):
-        data_path = self.data_path + '/online/' + str(self.loss['loss']) + '/\u03b3=' + str(self.loss['gamma']) + '/CQRF' 
+        data_path = self.data_path + '/online/' + str(self.loss['loss']) + '/\u03b3=' + str(self.loss['gamma']) + '/step=' + str(config.step_size) + '/CQRF' 
         mkdir(data_path, exist_ok=True) 
         data_path = data_path + '/' + str(self.method['save_name']) + '.npz'
         print(data_path)
@@ -500,7 +500,7 @@ class online_learning_lo(base_learning_lo):
                     self.Xrange = np.zeros(self.ranumber)
                     for a in range(len(self.alpha)):
                         self.range_calib[a,:,:] = np.dot(self.kernel_weight[a].T, self.range_vector)
-                    self.Xrange = self.range_hi[1] - self.range_lo[0]
+                    self.Xrange = self.range_hi - self.range_lo
                     self.range[i-1] = np.sum(self.Xrange)/self.ranumber
                     self.func_range = np.hstack((self.range_lo, self.range_hi)).T
                     #self.Xrange = self.func_high_c - self.func_low_c
@@ -569,7 +569,7 @@ class online_learning_lo(base_learning_lo):
 
 
     def save(self):
-        data_path = self.data_path + '/online/' + str(self.loss['loss']) + '/\u03b3=' + str(self.loss['gamma']) + '/CQRF' 
+        data_path = self.data_path + '/online/' + str(self.loss['loss']) + '/\u03b3=' + str(self.loss['gamma']) + '/step=' + str(config.step_size) + '/CQRF' 
         mkdir(data_path, exist_ok=True) 
         data_path = data_path + '/' + str(self.method['save_name']) + '.npz'
         print(data_path)
@@ -768,7 +768,7 @@ class online_learning_hal(base_learning_hal):
                     self.Xrange = np.zeros(self.ranumber)
                     for a in range(len(self.alpha)):
                         self.range_calib[a,:,:] = np.dot(self.kernel_weight[a].T, self.range_vector)
-                    self.Xrange = self.range_hi[1] - self.range_lo[0]
+                    self.Xrange = self.range_hi - self.range_lo
                     self.range[i-1] = np.sum(self.Xrange)/self.ranumber
                     self.func_range = np.hstack((self.range_lo, self.range_hi)).T
                     #self.Xrange = self.func_high_c - self.func_low_c
@@ -837,11 +837,11 @@ class online_learning_hal(base_learning_hal):
 
 
     def save(self):
-        data_path = self.data_path + '/online/' + str(self.loss['loss']) + '/\u03b3=' + str(self.loss['gamma']) + '/CQRF' 
+        data_path = self.data_path + '/online/' + str(self.loss['loss']) + '/\u03b3=' + str(self.loss['gamma']) + '/step=' + str(config.step_size) + '/CQRF' 
         mkdir(data_path, exist_ok=True) 
         data_path = data_path + '/' + str(self.method['save_name']) + '.npz'
         print(data_path)
-        self.box[-1] = self.coverage_db.flatten()
+        self.box[:,-1] = self.coverage_db.flatten()
         np.savez_compressed(data_path, coverage=self.coverage, coverage_all=self.times, range_ave=self.range_func_est_ave, coverage_db=self.coverage_db, func_est=self.func_est_final, func_est_all=self.func_est_final, input_te = self.input_te, input_test = self.input_test, range=self.range, box = self.box)
 
 class base_learning():
@@ -1007,7 +1007,7 @@ class online_learning(base_learning):
                     self.Xrange = np.zeros(self.ranumber)
                     for a in range(len(self.alpha)):
                         self.range_calib[a,:,:] = np.dot(self.kernel_weight[a].T, self.range_vector)
-                    self.Xrange = self.range_hi[1] - self.range_lo[0]
+                    self.Xrange = self.range_hi - self.range_lo
                     self.range[i-1] = np.sum(self.Xrange)/self.ranumber
                     self.func_range = np.hstack((self.range_lo, self.range_hi)).T
                     #self.Xrange = self.func_high_c - self.func_low_c
@@ -1076,7 +1076,7 @@ class online_learning(base_learning):
 
 
     def save(self):
-        data_path = self.data_path + '/online/' + str(self.loss['loss']) + '/\u03b3=' + str(self.loss['gamma']) + '/CQRF' 
+        data_path = self.data_path + '/online/' + str(self.loss['loss']) + '/\u03b3=' + str(self.loss['gamma']) + '/step=' + str(config.step_size) + '/CQRF' 
         mkdir(data_path, exist_ok=True) 
         data_path = data_path + '/' + str(self.method['save_name']) + '.npz'
         print(data_path)

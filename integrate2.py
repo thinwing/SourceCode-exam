@@ -18,7 +18,7 @@ def get_path(data_path, method, loss=False, gamma=False):
             gamma = loss_dict['gamma']
         else:
             loss_dict = eval('grp.' + str(loss))
-        data_path_add = '/' + str(eval('grp.' + str(method))['address']) + '/'  + str(loss_dict['loss']) + '/\u03b3=' + str(gamma)          
+        data_path_add = '/' + str(eval('grp.' + str(method))['address']) + '/'  + str(loss_dict['loss']) + '/\u03b3=' + str(gamma) + '/step=' + str(config.step_size)          
         data_path_detail = data_path + data_path_add + '/' + str(eval('grp.' + str(method))['save_name']) + '.npz'
     return data_path_detail, data_path_add
 
@@ -33,7 +33,7 @@ def get_path_CQRO(data_path, method, loss=False, gamma=False):
             gamma = loss_dict['gamma']
         else:
             loss_dict = eval('grp.' + str(loss))
-        data_path_add = '/' + str(eval('grp.' + str(method))['address']) + '/'  + str(loss_dict['loss']) + '/\u03b3=' + str(gamma)  + '/CQRF'  
+        data_path_add = '/' + str(eval('grp.' + str(method))['address']) + '/'  + str(loss_dict['loss']) + '/\u03b3=' + str(gamma) + '/step=' + str(config.step_size)  + '/CQRF'  
         data_path_detail = data_path + data_path_add + '/' + str(eval('grp.' + str(method))['save_name']) + '.npz'
     return data_path_detail, data_path_add
 

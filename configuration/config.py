@@ -60,7 +60,7 @@ sigma_rbf = 0.1
 
 ## Gradient methods
 #↓CQR1ではこれが一番よさそう
-step_size = 0.0001
+step_size = 0.001
 coherence = 10.0
 num_rff = 50 # no meaning
 
