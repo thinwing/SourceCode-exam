@@ -238,9 +238,9 @@ class online_learning_hi(base_learning_hi):
                     #self.Xrange = self.func_high_c - self.func_low_c
                     #self.range[i-1] = np.sum(self.Xrange)/(len(self.func_high_c)) + 2*self.confQuantAdapt_c
                     self.sr = ground_truth3(output_true_test=self.output_ran_true, output_test=self.output_ran, alpha=self.alpha)
-                    self.range_func_est_ave, self.coverage_db = error(func_est=self.func_range, gt=self.sr, Iter=self.ranumber, method = self.method)
-                    self.coverage_db = np.array(self.coverage_db)
-                    self.box[:,i-1] = self.coverage_db.flatten()
+                    self.range_fu_ave, self.coverage_dbc = error(func_est=self.func_range, gt=self.sr, Iter=self.ranumber, method = self.method)
+                    self.coverage_dbc = np.array(self.coverage_dbc)
+                    self.box[:,i-1] = self.coverage_dbc.flatten()
                 
                 self.test_in = self.input_te[i]
                 self.test_out = self.output_te[i]
@@ -305,7 +305,7 @@ class online_learning_hi(base_learning_hi):
         mkdir(data_path, exist_ok=True) 
         data_path = data_path + '/' + str(self.method['save_name']) + '.npz'
         print(data_path)
-        self.box[-1] = self.coverage_db.flatten()
+        self.box[:,-1] = self.coverage_db.flatten()
         np.savez_compressed(data_path, coverage=self.coverage, coverage_all=self.times, range_ave=self.range_func_est_ave, coverage_db=self.coverage_db, func_est=self.func_est_final, func_est_all=self.func_est_final, input_te = self.input_te, input_test = self.input_test, range=self.range, box = self.box)
 
 class base_learning_lo():
@@ -506,9 +506,9 @@ class online_learning_lo(base_learning_lo):
                     #self.Xrange = self.func_high_c - self.func_low_c
                     #self.range[i-1] = np.sum(self.Xrange)/(len(self.func_high_c)) + 2*self.confQuantAdapt_c
                     self.sr = ground_truth3(output_true_test=self.output_ran_true, output_test=self.output_ran, alpha=self.alpha)
-                    self.range_func_est_ave, self.coverage_db = error(func_est=self.func_range, gt=self.sr, Iter=self.ranumber, method = self.method)
-                    self.coverage_db = np.array(self.coverage_db)
-                    self.box[:,i-1] = self.coverage_db.flatten()
+                    self.range_fu_ave, self.coverage_dbc = error(func_est=self.func_range, gt=self.sr, Iter=self.ranumber, method = self.method)
+                    self.coverage_dbc = np.array(self.coverage_dbc)
+                    self.box[:,i-1] = self.coverage_dbc.flatten()
                 
                 self.test_in = self.input_te[i]
                 self.test_out = self.output_te[i]
@@ -573,7 +573,7 @@ class online_learning_lo(base_learning_lo):
         mkdir(data_path, exist_ok=True) 
         data_path = data_path + '/' + str(self.method['save_name']) + '.npz'
         print(data_path)
-        self.box[-1] = self.coverage_db.flatten()
+        self.box[:,-1] = self.coverage_db.flatten()
         np.savez_compressed(data_path, coverage=self.coverage, coverage_all=self.times, range_ave=self.range_func_est_ave, coverage_db=self.coverage_db, func_est=self.func_est_final, func_est_all=self.func_est_final, input_te = self.input_te, input_test = self.input_test, range=self.range, box = self.box)
 
 class base_learning_hal():
@@ -774,9 +774,9 @@ class online_learning_hal(base_learning_hal):
                     #self.Xrange = self.func_high_c - self.func_low_c
                     #self.range[i-1] = np.sum(self.Xrange)/(len(self.func_high_c)) + 2*self.confQuantAdapt_c
                     self.sr = ground_truth3(output_true_test=self.output_ran_true, output_test=self.output_ran, alpha=self.alpha)
-                    self.range_func_est_ave, self.coverage_db = error(func_est=self.func_range, gt=self.sr, Iter=self.ranumber, method = self.method)
-                    self.coverage_db = np.array(self.coverage_db)
-                    self.box[:,i-1] = self.coverage_db.flatten()
+                    self.range_fu_ave, self.coverage_dbc = error(func_est=self.func_range, gt=self.sr, Iter=self.ranumber, method = self.method)
+                    self.coverage_dbc = np.array(self.coverage_dbc)
+                    self.box[:,i-1] = self.coverage_dbc.flatten()
                 
                 self.test_in = self.input_te[i]
                 self.test_out = self.output_te[i]
@@ -1013,9 +1013,9 @@ class online_learning(base_learning):
                     #self.Xrange = self.func_high_c - self.func_low_c
                     #self.range[i-1] = np.sum(self.Xrange)/(len(self.func_high_c)) + 2*self.confQuantAdapt_c
                     self.sr = ground_truth3(output_true_test=self.output_ran_true, output_test=self.output_ran, alpha=self.alpha)
-                    self.range_func_est_ave, self.coverage_db = error(func_est=self.func_range, gt=self.sr, Iter=self.ranumber, method = self.method)
-                    self.coverage_db = np.array(self.coverage_db)
-                    self.box[:,i-1] = self.coverage_db.flatten()
+                    self.range_fu_ave, self.coverage_dbc = error(func_est=self.func_range, gt=self.sr, Iter=self.ranumber, method = self.method)
+                    self.coverage_dbc = np.array(self.coverage_dbc)
+                    self.box[:,i-1] = self.coverage_dbc.flatten()
                 
                 self.test_in = self.input_te[i]
                 self.test_out = self.output_te[i]
