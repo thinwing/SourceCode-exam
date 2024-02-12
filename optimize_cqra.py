@@ -220,18 +220,18 @@ class online_learning_hi(base_learning_hi):
                 if i == 0:
                     print('start')
                 else:
-                    self.ranumber = int(len(self.input_test)*4/5) + i
+                    self.ranumber = int(self.Iter*4/5) + i
                     print(self.ranumber)
                     self.input_ran = self.input_train[:self.ranumber]
                     self.output_ran = self.output_train[:self.ranumber]
                     self.output_ran_true = self.output_true_train[:self.ranumber]
                     self.range_vector = ol_tr.kernel_vector(self.input_ran)
                     self.range_calib = np.zeros([len(self.alpha), 1, self.ranumber])
-                    self.range_hi = self.range_calib[1] + self.X_c
-                    self.range_lo = self.range_calib[0] - self.X_c
                     self.Xrange = np.zeros(self.ranumber)
                     for a in range(len(self.alpha)):
                         self.range_calib[a,:,:] = np.dot(self.kernel_weight[a].T, self.range_vector)
+                    self.range_hi = self.range_calib[1] + self.X_c
+                    self.range_lo = self.range_calib[0] - self.X_c
                     self.Xrange = self.range_hi - self.range_lo
                     self.range[i-1] = np.sum(self.Xrange)/self.ranumber
                     self.func_range = np.hstack((self.range_lo, self.range_hi)).T
@@ -495,11 +495,11 @@ class online_learning_lo(base_learning_lo):
                     self.output_ran_true = self.output_true_train[:self.ranumber]
                     self.range_vector = ol_tr.kernel_vector(self.input_ran)
                     self.range_calib = np.zeros([len(self.alpha), 1, self.ranumber])
-                    self.range_hi = self.range_calib[1] + self.X_c
-                    self.range_lo = self.range_calib[0] - self.X_c
                     self.Xrange = np.zeros(self.ranumber)
                     for a in range(len(self.alpha)):
                         self.range_calib[a,:,:] = np.dot(self.kernel_weight[a].T, self.range_vector)
+                    self.range_hi = self.range_calib[1] + self.X_c
+                    self.range_lo = self.range_calib[0] - self.X_c
                     self.Xrange = self.range_hi - self.range_lo
                     self.range[i-1] = np.sum(self.Xrange)/self.ranumber
                     self.func_range = np.hstack((self.range_lo, self.range_hi)).T
@@ -763,11 +763,11 @@ class online_learning_hal(base_learning_hal):
                     self.output_ran_true = self.output_true_train[:self.ranumber]
                     self.range_vector = ol_tr.kernel_vector(self.input_ran)
                     self.range_calib = np.zeros([len(self.alpha), 1, self.ranumber])
-                    self.range_hi = self.range_calib[1] + self.X_c
-                    self.range_lo = self.range_calib[0] - self.X_c
                     self.Xrange = np.zeros(self.ranumber)
                     for a in range(len(self.alpha)):
                         self.range_calib[a,:,:] = np.dot(self.kernel_weight[a].T, self.range_vector)
+                    self.range_hi = self.range_calib[1] + self.X_c
+                    self.range_lo = self.range_calib[0] - self.X_c
                     self.Xrange = self.range_hi - self.range_lo
                     self.range[i-1] = np.sum(self.Xrange)/self.ranumber
                     self.func_range = np.hstack((self.range_lo, self.range_hi)).T
@@ -1002,11 +1002,11 @@ class online_learning(base_learning):
                     self.output_ran_true = self.output_true_train[:self.ranumber]
                     self.range_vector = ol_tr.kernel_vector(self.input_ran)
                     self.range_calib = np.zeros([len(self.alpha), 1, self.ranumber])
-                    self.range_hi = self.range_calib[1] + self.X_c
-                    self.range_lo = self.range_calib[0] - self.X_c
                     self.Xrange = np.zeros(self.ranumber)
                     for a in range(len(self.alpha)):
                         self.range_calib[a,:,:] = np.dot(self.kernel_weight[a].T, self.range_vector)
+                    self.range_hi = self.range_calib[1] + self.X_c
+                    self.range_lo = self.range_calib[0] - self.X_c
                     self.Xrange = self.range_hi - self.range_lo
                     self.range[i-1] = np.sum(self.Xrange)/self.ranumber
                     self.func_range = np.hstack((self.range_lo, self.range_hi)).T
