@@ -155,8 +155,8 @@ class online_learning_lo(base_learning_lo):
             self.func_est_fin = np.zeros([len(self.alpha), 1, len(self.output_train)])      
             #self.func_est_fin = self.func_est[:, - 1, :]
             self.kernel_weight = self.learned[1]
-            self.times = np.zeros(len(self.Iter_te))
-            self.range = np.zeros(len(self.Iter_te))
+            self.times = np.zeros(self.Iter_te)
+            self.range = np.zeros(self.Iter_te)
             self.alphat = config.alpha_range
             for i in range(self.Iter_te):
                 self.calib_vector = ol_tr.kernel_vector(self.input_ca)
@@ -356,8 +356,8 @@ class online_learning_hi(base_learning_hi):
             self.func_est_fin = np.zeros([len(self.alpha), 1, len(self.output_train)])      
             #self.func_est_fin = self.func_est[:, - 1, :]
             self.kernel_weight = self.learned[1]
-            self.times = np.zeros(len(self.Iter_te))
-            self.range = np.zeros(len(self.Iter_te))
+            self.times = np.zeros(self.Iter_te)
+            self.range = np.zeros(self.Iter_te)
             self.alphat = config.alpha_range
             for i in range(self.Iter_te):
                 self.calib_vector = ol_tr.kernel_vector(self.input_ca)
@@ -390,15 +390,11 @@ class online_learning_hi(base_learning_hi):
                 if i == 0:
                     print('start')
                 else:
-                    self.ranumber = int(len(self.input_tr)) + i
-                    self.input_ran = self.input_train[:self.ranumber]
-                    self.range_vector = ol_tr.kernel_vector(self.input_ran)
-                    self.range_calib = np.zeros([len(self.alpha), 1, self.ranumber])      
-                    self.Xrange = np.zeros(self.ranumber)
-                    for a in range(len(self.alpha)):
-                        self.range_calib[a,:,:] = np.dot(self.kernel_weight[a].T, self.range_vector)
-                    self.Xrange = self.range_calib[1] - self.range_calib[0]
-                    self.range[i-1] = np.sum(self.Xrange)/self.ranumber + 2*self.confQuantAdapt_c
+                    self.Xrange = self.func_high_c - self.func_low_c
+                    self.range[i-1] = np.sum(self.Xrange)/(len(self.Xrange)) + 2*self.confQuantAdapt_c
+                    self.gt_c = self.gt[:,calpoints]
+                    self.func_est_c = np.hstack((self.func_low_c, self.func_high_c)).T
+                    self.range_func_est_ave, self.coverage_db = error(func_est=self.func_est_c, gt=self.gt_c, Iter=len(lower), method = self.method)
 
                 #テストセットでカーネル計算
                 self.test_in = self.input_te[i]
@@ -552,9 +548,13 @@ class online_learning_hal(base_learning_hal):
             self.last_sixth1 = self.input_test[-int(len(self.input_test)*1 / 5):]
             self.last_sixth2 = self.output_test[-int(len(self.output_test)*1 / 5):]
 
+            self.last_sixthX = self.output_true_test[-int(len(self.output_test)*1 / 5):]
+
             # 最初の5/6をランダムに4/6と1/6に振り分ける
             self.first_five_sixths_array1 = self.input_test[:-int(len(self.input_test)*1 / 5)]
             self.first_five_sixths_array2 = self.output_test[:-int(len(self.output_test)*1 / 5)]
+
+            self.first_five_sixths_arrayX = self.output_true_test[:-int(len(self.output_test)*1 / 5)]
 
             #self.permutation_indices_array1 = np.random.permutation(len(self.first_five_sixths_array1))
 
@@ -574,6 +574,9 @@ class online_learning_hal(base_learning_hal):
             self.first_part2 = self.first_five_sixths_array2[:-int(len(self.input_test)*1 / 5)]
             self.second_part2 = self.first_five_sixths_array2[-int(len(self.input_test)*1 / 5):]
 
+            #self.first_partX = self.first_five_sixths_arrayX[:-int(len(self.input_test)*1 / 5)]
+            #elf.second_partX = self.first_five_sixths_arrayX[-int(len(self.input_test)*1 / 5):]
+            
             self.input_tr = self.first_part1
             self.output_tr = self.first_part2
             self.input_ca = self.second_part1
@@ -582,6 +585,10 @@ class online_learning_hal(base_learning_hal):
             self.output_te = self.last_sixth2
             self.Iter_tr = len(self.input_tr)
             self.Iter_te = len(self.input_te)
+            #self.Iter_ca = len(self.input_ca)
+ 
+            #self.output_caX = self.second_partX
+            #self.output_teX = self.last_sixthX
 
             ol_tr = eval(self.method['method'])(input=self.first_five_sixths_array1, dict_band=self.method['dict_band'])        
             ol_tr.dict_define(self.method['variable'])
@@ -596,6 +603,7 @@ class online_learning_hal(base_learning_hal):
             self.times = np.zeros(self.Iter_te)
             self.range = np.zeros(self.Iter_te)
             self.alphat = config.alpha_range
+            self.box = np.zeros((3,self.Iter_te))
             for i in range(self.Iter_te):
                 self.calib_vector = ol_tr.kernel_vector(self.input_ca)
                 #キャリブレーションセットで区間構築
@@ -616,9 +624,26 @@ class online_learning_hal(base_learning_hal):
                 if i == 0:
                     print('start')
                 else:
-                    self.Xrange = self.high_c[1] - self.low_c[0]
-                    self.range[i-1] = np.sum(self.Xrange)/(len(self.high_c[1])) + 2*self.confQuantAdapt_c
+                    self.ranumber = int(len(self.input_test)*4/5) + i
+                    print(self.ranumber)
+                    self.input_ran = self.input_train[:self.ranumber]
+                    self.output_ran = self.output_train[:self.ranumber]
+                    self.output_ran_true = self.output_true_train[:self.ranumber]
+                    self.range_vector = ol_tr.kernel_vector(self.input_ran)
+                    self.range_calib = np.zeros([len(self.alpha), 1, self.ranumber])      
+                    self.Xrange = np.zeros(self.ranumber)
+                    for a in range(len(self.alpha)):
+                        self.range_calib[a,:,:] = np.dot(self.kernel_weight[a].T, self.range_vector)
+                    self.Xrange = self.range_calib[1] - self.range_calib[0]
+                    self.range[i-1] = np.sum(self.Xrange)/self.ranumber + 2*self.confQuantAdapt_c
 
+                    #self.Xrange = self.func_high_c - self.func_low_c
+                    #self.range[i-1] = np.sum(self.Xrange)/(len(self.func_high_c)) + 2*self.confQuantAdapt_c
+                    self.sr = ground_truth3(output_true_test=self.output_ran_true, output_test=self.output_ran, alpha=self.alpha)
+                    self.range_func_est_ave, self.coverage_db = error(func_est=self.range_calib, gt=self.sr, Iter=self.ranumber, method = self.method)
+                    self.coverage_db = np.array(self.coverage_db)
+                    self.box[:,i] = self.coverage_db.flatten()
+                
                 self.test_in = self.input_te[i]
                 self.test_out = self.output_te[i]
                 self.test_vector = ol_tr.kernel_vector(self.test_in)
@@ -647,6 +672,9 @@ class online_learning_hal(base_learning_hal):
                 self.output_ca = np.delete(self.output_ca, 0, axis=0)
                 self.input_ca = np.vstack((self.input_ca,self.test_in))
                 self.output_ca = np.vstack((self.output_ca,self.test_out))
+
+                #self.output_caX = np.delete(self.output_caX, 0, axis=0)
+                #self.output_caX = np.vstack((self.output_caX,self.output_teX[i]))
 
             self.calib_vector = ol_tr.kernel_vector(self.input_ca)
             #キャリブレーションセットで区間構築
@@ -678,7 +706,7 @@ class online_learning_hal(base_learning_hal):
         mkdir(data_path, exist_ok=True) 
         data_path = data_path + '/' + str(self.method['save_name']) + '.npz'
         print(data_path)
-        np.savez_compressed(data_path, coverage=self.times, coverage_all=self.coverage, range_ave=self.range_func_est_ave, coverage_db=self.coverage_db, func_est=self.func_est_final, func_est_all=self.func_est_final, input_te = self.input_te, input_test = self.input_test, range=self.range)
+        np.savez_compressed(data_path, coverage=self.times, coverage_all=self.coverage, range_ave=self.range_func_est_ave, coverage_db=self.coverage_db, func_est=self.func_est_final, func_est_all=self.func_est_final, input_te = self.input_te, input_test = self.input_test, range=self.range, box = self.box)
 
 class base_learning():
     def __init__(self, observation, noise, data, alpha, method, trial, outlier_rate):
@@ -797,8 +825,8 @@ class online_learning(base_learning):
             #self.func_est_fin = self.func_est[:, - 1, :]
             self.kernel_weight = self.learned[1]
             self.alphat = config.alpha_range
-            self.times = np.zeros(len(self.Iter_te))
-            self.range = np.zeros(len(self.Iter_te))
+            self.times = np.zeros(self.Iter_te)
+            self.range = np.zeros(self.Iter_te)
             for i in range(self.Iter_te):
                 self.calib_vector = ol_tr.kernel_vector(self.input_ca)
                 #キャリブレーションセットで区間構築

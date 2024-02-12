@@ -13,6 +13,7 @@ from .online.kernel_vector import RFF
 from .evaluation.coverage import cov as coverage
 from .evaluation.error import range_error as error
 from .evaluation.ground_truth import groundandsame as ground_truth
+from .evaluation.ground_truth3 import groundsame as ground_truth3
 
-__all__ = ['QRNN', 'QRF', 'KQR', 'grad', 'Kernel', 'RFF', 'coverage', 'error', 'ground_truth', 'primal', 'primal_batch']
+__all__ = ['QRNN', 'QRF', 'KQR', 'grad', 'Kernel', 'RFF', 'coverage', 'error', 'ground_truth', 'ground_truth3', 'primal', 'primal_batch']
 #__all__ = ['QRNN', 'QRF', 'QRF2', 'KQR', 'grad', 'Kernel', 'RFF', 'coverage', 'error', 'ground_truth', 'primal', 'primal_batch']
