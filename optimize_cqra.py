@@ -297,7 +297,7 @@ class online_learning_hi(base_learning_hi):
             self.higher_f = self.func_high_f.reshape(-1, 1) + self.XX.reshape(-1, 1)
             self.func_est_final = np.hstack((self.lower_f, self.higher_f)).T
             self.XXrange = self.func_est_final[1] - self.func_est_final[0]
-            self.range[:,-1] = np.sum(self.XXrange)/len(self.input_train)
+            self.range[-1] = np.sum(self.XXrange)/len(self.input_train)
 
 
     def save(self):
@@ -565,7 +565,7 @@ class online_learning_lo(base_learning_lo):
             self.higher_f = self.func_high_f.reshape(-1, 1) + self.XX.reshape(-1, 1)
             self.func_est_final = np.hstack((self.lower_f, self.higher_f)).T
             self.XXrange = self.func_est_final[1] - self.func_est_final[0]
-            self.range[:,-1] = np.sum(self.XXrange)/len(self.input_train)
+            self.range[-1] = np.sum(self.XXrange)/len(self.input_train)
 
 
     def save(self):
@@ -833,7 +833,7 @@ class online_learning_hal(base_learning_hal):
             self.higher_f = self.func_high_f.reshape(-1, 1) + self.XX.reshape(-1, 1)
             self.func_est_final = np.hstack((self.lower_f, self.higher_f)).T
             self.XXrange = self.func_est_final[1] - self.func_est_final[0]
-            self.range[:,-1] = np.sum(self.XXrange)/len(self.input_train)
+            self.range[-1] = np.sum(self.XXrange)/len(self.input_train)
 
 
     def save(self):
@@ -1072,7 +1072,7 @@ class online_learning(base_learning):
             self.higher_f = self.func_high_f.reshape(-1, 1) + self.XX.reshape(-1, 1)
             self.func_est_final = np.hstack((self.lower_f, self.higher_f)).T
             self.XXrange = self.func_est_final[1] - self.func_est_final[0]
-            self.range[:,-1] = np.sum(self.XXrange)/len(self.input_train)
+            self.range[-1] = np.sum(self.XXrange)/len(self.input_train)
 
 
     def save(self):
@@ -1080,5 +1080,5 @@ class online_learning(base_learning):
         mkdir(data_path, exist_ok=True) 
         data_path = data_path + '/' + str(self.method['save_name']) + '.npz'
         print(data_path)
-        self.box[-1] = self.coverage_db.flatten()
+        self.box[:,-1] = self.coverage_db.flatten()
         np.savez_compressed(data_path, coverage=self.coverage, coverage_all=self.times, range_ave=self.range_func_est_ave, coverage_db=self.coverage_db, func_est=self.func_est_final, func_est_all=self.func_est_final, input_te = self.input_te, input_test = self.input_test, range=self.range, box = self.box)
