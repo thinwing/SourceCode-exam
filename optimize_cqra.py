@@ -232,7 +232,7 @@ class online_learning_hi(base_learning_hi):
                     self.Xrange = np.zeros(self.ranumber)
                     for a in range(len(self.alpha)):
                         self.range_calib[a,:,:] = np.dot(self.kernel_weight[a].T, self.range_vector)
-                    self.Xrange = self.range_hi[1] - self.range_lo[0]
+                    self.Xrange = self.range_hi - self.range_lo
                     self.range[i-1] = np.sum(self.Xrange)/self.ranumber
                     self.func_range = np.hstack((self.range_lo, self.range_hi)).T
                     #self.Xrange = self.func_high_c - self.func_low_c
@@ -500,7 +500,7 @@ class online_learning_lo(base_learning_lo):
                     self.Xrange = np.zeros(self.ranumber)
                     for a in range(len(self.alpha)):
                         self.range_calib[a,:,:] = np.dot(self.kernel_weight[a].T, self.range_vector)
-                    self.Xrange = self.range_hi[1] - self.range_lo[0]
+                    self.Xrange = self.range_hi - self.range_lo
                     self.range[i-1] = np.sum(self.Xrange)/self.ranumber
                     self.func_range = np.hstack((self.range_lo, self.range_hi)).T
                     #self.Xrange = self.func_high_c - self.func_low_c
@@ -768,7 +768,7 @@ class online_learning_hal(base_learning_hal):
                     self.Xrange = np.zeros(self.ranumber)
                     for a in range(len(self.alpha)):
                         self.range_calib[a,:,:] = np.dot(self.kernel_weight[a].T, self.range_vector)
-                    self.Xrange = self.range_hi[1] - self.range_lo[0]
+                    self.Xrange = self.range_hi - self.range_lo
                     self.range[i-1] = np.sum(self.Xrange)/self.ranumber
                     self.func_range = np.hstack((self.range_lo, self.range_hi)).T
                     #self.Xrange = self.func_high_c - self.func_low_c
@@ -1007,7 +1007,7 @@ class online_learning(base_learning):
                     self.Xrange = np.zeros(self.ranumber)
                     for a in range(len(self.alpha)):
                         self.range_calib[a,:,:] = np.dot(self.kernel_weight[a].T, self.range_vector)
-                    self.Xrange = self.range_hi[1] - self.range_lo[0]
+                    self.Xrange = self.range_hi - self.range_lo
                     self.range[i-1] = np.sum(self.Xrange)/self.ranumber
                     self.func_range = np.hstack((self.range_lo, self.range_hi)).T
                     #self.Xrange = self.func_high_c - self.func_low_c
