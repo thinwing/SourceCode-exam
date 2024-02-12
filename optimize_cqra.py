@@ -306,7 +306,7 @@ class online_learning_hi(base_learning_hi):
         data_path = data_path + '/' + str(self.method['save_name']) + '.npz'
         print(data_path)
         self.box[-1] = self.coverage_db.flatten()
-        np.savez_compressed(data_path, coverage=self.times, coverage_all=self.coverage, range_ave=self.range_func_est_ave, coverage_db=self.coverage_db, func_est=self.func_est_final, func_est_all=self.func_est_final, input_te = self.input_te, input_test = self.input_test, range=self.range, box = self.box)
+        np.savez_compressed(data_path, coverage=self.coverage, coverage_all=self.times, range_ave=self.range_func_est_ave, coverage_db=self.coverage_db, func_est=self.func_est_final, func_est_all=self.func_est_final, input_te = self.input_te, input_test = self.input_test, range=self.range, box = self.box)
 
 class base_learning_lo():
     def __init__(self, observation, noise, data, alpha, method, trial, outlier_rate):
@@ -574,7 +574,7 @@ class online_learning_lo(base_learning_lo):
         data_path = data_path + '/' + str(self.method['save_name']) + '.npz'
         print(data_path)
         self.box[-1] = self.coverage_db.flatten()
-        np.savez_compressed(data_path, coverage=self.times, coverage_all=self.coverage, range_ave=self.range_func_est_ave, coverage_db=self.coverage_db, func_est=self.func_est_final, func_est_all=self.func_est_final, input_te = self.input_te, input_test = self.input_test, range=self.range, box = self.box)
+        np.savez_compressed(data_path, coverage=self.coverage, coverage_all=self.times, range_ave=self.range_func_est_ave, coverage_db=self.coverage_db, func_est=self.func_est_final, func_est_all=self.func_est_final, input_te = self.input_te, input_test = self.input_test, range=self.range, box = self.box)
 
 class base_learning_hal():
     def __init__(self, observation, noise, data, alpha, method, trial, outlier_rate):
@@ -842,7 +842,7 @@ class online_learning_hal(base_learning_hal):
         data_path = data_path + '/' + str(self.method['save_name']) + '.npz'
         print(data_path)
         self.box[-1] = self.coverage_db.flatten()
-        np.savez_compressed(data_path, coverage=self.times, coverage_all=self.coverage, range_ave=self.range_func_est_ave, coverage_db=self.coverage_db, func_est=self.func_est_final, func_est_all=self.func_est_final, input_te = self.input_te, input_test = self.input_test, range=self.range, box = self.box)
+        np.savez_compressed(data_path, coverage=self.coverage, coverage_all=self.times, range_ave=self.range_func_est_ave, coverage_db=self.coverage_db, func_est=self.func_est_final, func_est_all=self.func_est_final, input_te = self.input_te, input_test = self.input_test, range=self.range, box = self.box)
 
 class base_learning():
     def __init__(self, observation, noise, data, alpha, method, trial, outlier_rate):
@@ -1081,4 +1081,4 @@ class online_learning(base_learning):
         data_path = data_path + '/' + str(self.method['save_name']) + '.npz'
         print(data_path)
         self.box[-1] = self.coverage_db.flatten()
-        np.savez_compressed(data_path, coverage=self.times, coverage_all=self.coverage, range_ave=self.range_func_est_ave, coverage_db=self.coverage_db, func_est=self.func_est_final, func_est_all=self.func_est_final, input_te = self.input_te, input_test = self.input_test, range=self.range, box = self.box)
+        np.savez_compressed(data_path, coverage=self.coverage, coverage_all=self.times, range_ave=self.range_func_est_ave, coverage_db=self.coverage_db, func_est=self.func_est_final, func_est_all=self.func_est_final, input_te = self.input_te, input_test = self.input_test, range=self.range, box = self.box)
