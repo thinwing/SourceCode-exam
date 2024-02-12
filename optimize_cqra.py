@@ -40,7 +40,7 @@ def gtCQR(data_path, observation, noise, data, alpha):
     np.savez_compressed(data_path, input_train=data['input_train'], input_test=data['input_test'], output_true_train=data['output_true_train'], output_true_test=data['output_true_test'], observation_train=observation['output_train'], observation_test=observation['output_test']) 
     return sr, sr2
 
-class base_learning_lo():
+class base_learning_hi():
     def __init__(self, observation, noise, data, alpha, method, trial, outlier_rate):
         # Data LOADING
         self.output_train = observation['output_train']
@@ -61,7 +61,7 @@ class base_learning_lo():
         self.method = method
         
         self.data_path_temp = 'result/text/dim=' + str(len(self.input_train[0])) + '/' + str(noise['noise_type']) + '/' + str(observation['outlier_type']) + '/outlier_rate=' + str(outlier_rate) + '/Iter=' + str(self.Iter) + '/alpha=' + str(alpha_range) 
-        self.data_path = self.data_path_temp + '/lo/trial=' + str(trial) + '/'
+        self.data_path = self.data_path_temp + '/hi/trial=' + str(trial) + '/'
         mkdir(self.data_path, exist_ok=True)
              
     def eval(self, ground_truth):
@@ -87,8 +87,8 @@ class base_learning_lo():
         print(10 * np.log10(self.coverage_db[2]).reshape(1, -1))
         print(np.argmin(self.coverage_db[2]).reshape(1, -1))
         print(np.min(10 * np.log10(self.coverage_db[2])).reshape(1, -1))
-       
-class online_learning_lo(base_learning_lo):
+
+class online_learning_hi(base_learning_hi):
     def pre_learning(self):
         ol = eval(self.method['method'])(input=self.input_train, dict_band=self.method['dict_band'])
         ol.dict_define(self.method['variable'])
@@ -112,11 +112,45 @@ class online_learning_lo(base_learning_lo):
 
         else:
             print(self.Iter)
+            #self.input_a, self.input_b, self.input_c = np.array_split(self.input_test, 3, 0)
+            #self.input_d = np.vstack((self.input_a, self.input_b))
+            #self.input_e, self.input_f = np.array_split(self.input_c, 2, 0)
+            #self.input_g = np.vstack((self.input_d, self.input_e))
+            #self.output_a, self.output_b, self.output_c = np.array_split(self.output_test, 3, 0)
+            #self.output_d = np.vstack((self.output_a, self.output_b))
+            #self.output_e, self.output_f = np.array_split(self.output_c, 2, 0)
+            #self.output_g = np.vstack((self.output_d, self.output_e))
+            
+            #self.input_tr = self.input_g
+            #self.output_tr = self.output_g
+            #self.input_ca = self.input_g
+            #self.output_ca = self.output_g
+            #self.input_te = self.input_f
+            #self.output_te = self.output_f
+            
+            #self.input_a, self.input_b, self.input_c = np.array_split(self.input_test, 3, 0)
+            #self.input_d = np.vstack((self.input_a, self.input_b))
+            #self.input_e, self.input_f = np.array_split(self.input_c, 2, 0)
+            #self.output_a, self.output_b, self.output_c = np.array_split(self.output_test, 3, 0)
+            #self.output_d = np.vstack((self.output_a, self.output_b))
+            #self.output_e, self.output_f = np.array_split(self.output_c, 2, 0)
+            
+            #self.input_tr = self.input_d
+            #self.output_tr = self.output_d
+            #self.input_ca = self.input_e
+            #self.output_ca = self.output_e
+            #self.input_te = self.input_f
+            #self.output_te = self.output_f
             self.last_sixth1 = self.input_test[-int(len(self.input_test)*1 / 5):]
             self.last_sixth2 = self.output_test[-int(len(self.output_test)*1 / 5):]
 
+            self.last_sixthX = self.output_true_test[-int(len(self.output_test)*1 / 5):]
+
+            # 最初の5/6をランダムに4/6と1/6に振り分ける
             self.first_five_sixths_array1 = self.input_test[:-int(len(self.input_test)*1 / 5)]
             self.first_five_sixths_array2 = self.output_test[:-int(len(self.output_test)*1 / 5)]
+
+            self.first_five_sixths_arrayX = self.output_true_test[:-int(len(self.output_test)*1 / 5)]
 
             #self.permutation_indices_array1 = np.random.permutation(len(self.first_five_sixths_array1))
 
@@ -136,6 +170,9 @@ class online_learning_lo(base_learning_lo):
             self.first_part2 = self.first_five_sixths_array2[:-int(len(self.input_test)*1 / 5)]
             self.second_part2 = self.first_five_sixths_array2[-int(len(self.input_test)*1 / 5):]
 
+            #self.first_partX = self.first_five_sixths_arrayX[:-int(len(self.input_test)*1 / 5)]
+            #elf.second_partX = self.first_five_sixths_arrayX[-int(len(self.input_test)*1 / 5):]
+            
             self.input_tr = self.first_part1
             self.output_tr = self.first_part2
             self.input_ca = self.second_part1
@@ -144,6 +181,10 @@ class online_learning_lo(base_learning_lo):
             self.output_te = self.last_sixth2
             self.Iter_tr = len(self.input_tr)
             self.Iter_te = len(self.input_te)
+            #self.Iter_ca = len(self.input_ca)
+ 
+            #self.output_caX = self.second_partX
+            #self.output_teX = self.last_sixthX
 
             ol_tr = eval(self.method['method'])(input=self.first_five_sixths_array1, dict_band=self.method['dict_band'])        
             ol_tr.dict_define(self.method['variable'])
@@ -158,23 +199,13 @@ class online_learning_lo(base_learning_lo):
             self.times = np.zeros(self.Iter_te)
             self.range = np.zeros(self.Iter_te)
             self.alphat = config.alpha_range
+            self.box = np.zeros((3,self.Iter_te))
             for i in range(self.Iter_te):
                 self.calib_vector = ol_tr.kernel_vector(self.input_ca)
                 #キャリブレーションセットで区間構築
                 self.func_calib = np.zeros([len(self.alpha), 1, len(self.output_ca)])      
                 for a in range(len(self.alpha)):
                     self.func_calib[a,:,:] = np.dot(self.kernel_weight[a].T, self.calib_vector)
-                
-                #おまけ
-                #self.input_ca = self.input_ca.reshape(-1)
-                #self.func_calib[0] = self.func_calib[0].reshape(-1)
-                #self.func_calib[1] = self.func_calib[1].reshape(-1)
-                #savepath = 'beta'
-                #range_get(input_test=self.input_ca, func_est=self.func_calib, savepath=savepath)
-
-                #for i in range(self.Iter):        
-                    # Pinball Moreau
-                #キャリブレーションセットで適合性スコア計算
                 self.func_low_c = self.func_calib[0].T
                 self.func_high_c = self.func_calib[1].T
                 self.func_hi=self.func_high_c.reshape(-1, 1)
@@ -277,7 +308,7 @@ class online_learning_lo(base_learning_lo):
         self.box[-1] = self.coverage_db.flatten()
         np.savez_compressed(data_path, coverage=self.times, coverage_all=self.coverage, range_ave=self.range_func_est_ave, coverage_db=self.coverage_db, func_est=self.func_est_final, func_est_all=self.func_est_final, input_te = self.input_te, input_test = self.input_test, range=self.range, box = self.box)
 
-class base_learning_hi():
+class base_learning_lo():
     def __init__(self, observation, noise, data, alpha, method, trial, outlier_rate):
         # Data LOADING
         self.output_train = observation['output_train']
@@ -298,7 +329,7 @@ class base_learning_hi():
         self.method = method
         
         self.data_path_temp = 'result/text/dim=' + str(len(self.input_train[0])) + '/' + str(noise['noise_type']) + '/' + str(observation['outlier_type']) + '/outlier_rate=' + str(outlier_rate) + '/Iter=' + str(self.Iter) + '/alpha=' + str(alpha_range) 
-        self.data_path = self.data_path_temp + '/hi/trial=' + str(trial) + '/'
+        self.data_path = self.data_path_temp + '/lo/trial=' + str(trial) + '/'
         mkdir(self.data_path, exist_ok=True)
              
     def eval(self, ground_truth):
@@ -324,8 +355,8 @@ class base_learning_hi():
         print(10 * np.log10(self.coverage_db[2]).reshape(1, -1))
         print(np.argmin(self.coverage_db[2]).reshape(1, -1))
         print(np.min(10 * np.log10(self.coverage_db[2])).reshape(1, -1))
-       
-class online_learning_hi(base_learning_hi):
+
+class online_learning_lo(base_learning_lo):
     def pre_learning(self):
         ol = eval(self.method['method'])(input=self.input_train, dict_band=self.method['dict_band'])
         ol.dict_define(self.method['variable'])
@@ -349,11 +380,45 @@ class online_learning_hi(base_learning_hi):
 
         else:
             print(self.Iter)
+            #self.input_a, self.input_b, self.input_c = np.array_split(self.input_test, 3, 0)
+            #self.input_d = np.vstack((self.input_a, self.input_b))
+            #self.input_e, self.input_f = np.array_split(self.input_c, 2, 0)
+            #self.input_g = np.vstack((self.input_d, self.input_e))
+            #self.output_a, self.output_b, self.output_c = np.array_split(self.output_test, 3, 0)
+            #self.output_d = np.vstack((self.output_a, self.output_b))
+            #self.output_e, self.output_f = np.array_split(self.output_c, 2, 0)
+            #self.output_g = np.vstack((self.output_d, self.output_e))
+            
+            #self.input_tr = self.input_g
+            #self.output_tr = self.output_g
+            #self.input_ca = self.input_g
+            #self.output_ca = self.output_g
+            #self.input_te = self.input_f
+            #self.output_te = self.output_f
+            
+            #self.input_a, self.input_b, self.input_c = np.array_split(self.input_test, 3, 0)
+            #self.input_d = np.vstack((self.input_a, self.input_b))
+            #self.input_e, self.input_f = np.array_split(self.input_c, 2, 0)
+            #self.output_a, self.output_b, self.output_c = np.array_split(self.output_test, 3, 0)
+            #self.output_d = np.vstack((self.output_a, self.output_b))
+            #self.output_e, self.output_f = np.array_split(self.output_c, 2, 0)
+            
+            #self.input_tr = self.input_d
+            #self.output_tr = self.output_d
+            #self.input_ca = self.input_e
+            #self.output_ca = self.output_e
+            #self.input_te = self.input_f
+            #self.output_te = self.output_f
             self.last_sixth1 = self.input_test[-int(len(self.input_test)*1 / 5):]
             self.last_sixth2 = self.output_test[-int(len(self.output_test)*1 / 5):]
 
+            self.last_sixthX = self.output_true_test[-int(len(self.output_test)*1 / 5):]
+
+            # 最初の5/6をランダムに4/6と1/6に振り分ける
             self.first_five_sixths_array1 = self.input_test[:-int(len(self.input_test)*1 / 5)]
             self.first_five_sixths_array2 = self.output_test[:-int(len(self.output_test)*1 / 5)]
+
+            self.first_five_sixths_arrayX = self.output_true_test[:-int(len(self.output_test)*1 / 5)]
 
             #self.permutation_indices_array1 = np.random.permutation(len(self.first_five_sixths_array1))
 
@@ -372,6 +437,9 @@ class online_learning_hi(base_learning_hi):
             self.second_part1 = self.first_five_sixths_array1[-int(len(self.input_test)*1 / 5):]
             self.first_part2 = self.first_five_sixths_array2[:-int(len(self.input_test)*1 / 5)]
             self.second_part2 = self.first_five_sixths_array2[-int(len(self.input_test)*1 / 5):]
+
+            #self.first_partX = self.first_five_sixths_arrayX[:-int(len(self.input_test)*1 / 5)]
+            #elf.second_partX = self.first_five_sixths_arrayX[-int(len(self.input_test)*1 / 5):]
             
             self.input_tr = self.first_part1
             self.output_tr = self.first_part2
@@ -381,6 +449,10 @@ class online_learning_hi(base_learning_hi):
             self.output_te = self.last_sixth2
             self.Iter_tr = len(self.input_tr)
             self.Iter_te = len(self.input_te)
+            #self.Iter_ca = len(self.input_ca)
+ 
+            #self.output_caX = self.second_partX
+            #self.output_teX = self.last_sixthX
 
             ol_tr = eval(self.method['method'])(input=self.first_five_sixths_array1, dict_band=self.method['dict_band'])        
             ol_tr.dict_define(self.method['variable'])
@@ -395,23 +467,13 @@ class online_learning_hi(base_learning_hi):
             self.times = np.zeros(self.Iter_te)
             self.range = np.zeros(self.Iter_te)
             self.alphat = config.alpha_range
+            self.box = np.zeros((3,self.Iter_te))
             for i in range(self.Iter_te):
                 self.calib_vector = ol_tr.kernel_vector(self.input_ca)
                 #キャリブレーションセットで区間構築
-                self.func_calib = np.zeros([len(self.alpha), 1, len(self.output_ca)])
+                self.func_calib = np.zeros([len(self.alpha), 1, len(self.output_ca)])      
                 for a in range(len(self.alpha)):
                     self.func_calib[a,:,:] = np.dot(self.kernel_weight[a].T, self.calib_vector)
-                
-                #おまけ
-                #self.input_ca = self.input_ca.reshape(-1)
-                #self.func_calib[0] = self.func_calib[0].reshape(-1)
-                #self.func_calib[1] = self.func_calib[1].reshape(-1)
-                #savepath = 'beta'
-                #range_get(input_test=self.input_ca, func_est=self.func_calib, savepath=savepath)
-
-                #for i in range(self.Iter):        
-                    # Pinball Moreau
-                #キャリブレーションセットで適合性スコア計算
                 self.func_low_c = self.func_calib[0].T
                 self.func_high_c = self.func_calib[1].T
                 self.func_hi=self.func_high_c.reshape(-1, 1)
@@ -471,7 +533,7 @@ class online_learning_hi(base_learning_hi):
                 self.new_vector = ol_tr.kernel_vector(self.input_ca[0])
                 for a in range(len(self.alpha)):
                     self.kernel_weight[a] = updating(output=self.output_ca[0], kernel_vector=self.new_vector, step_size=config.step_size, alpha=self.alpha[a], kernel_weight=self.kernel_weight[a], loss=self.loss)
-                
+
                 self.input_ca = np.delete(self.input_ca, 0, axis=0)
                 self.output_ca = np.delete(self.output_ca, 0, axis=0)
                 self.input_ca = np.vstack((self.input_ca,self.test_in))
