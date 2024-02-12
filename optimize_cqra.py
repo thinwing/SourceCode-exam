@@ -227,8 +227,8 @@ class online_learning_hi(base_learning_hi):
                     self.output_ran_true = self.output_true_train[:self.ranumber]
                     self.range_vector = ol_tr.kernel_vector(self.input_ran)
                     self.range_calib = np.zeros([len(self.alpha), 1, self.ranumber])
-                    self.range_hi = self.range_calib[1] + self.X_C
-                    self.range_lo = self.range_calib[0] - self.X_C
+                    self.range_hi = self.range_calib[1] + self.X_c
+                    self.range_lo = self.range_calib[0] - self.X_c
                     self.Xrange = np.zeros(self.ranumber)
                     for a in range(len(self.alpha)):
                         self.range_calib[a,:,:] = np.dot(self.kernel_weight[a].T, self.range_vector)
@@ -495,8 +495,8 @@ class online_learning_lo(base_learning_lo):
                     self.output_ran_true = self.output_true_train[:self.ranumber]
                     self.range_vector = ol_tr.kernel_vector(self.input_ran)
                     self.range_calib = np.zeros([len(self.alpha), 1, self.ranumber])
-                    self.range_hi = self.range_calib[1] + self.X_C
-                    self.range_lo = self.range_calib[0] - self.X_C
+                    self.range_hi = self.range_calib[1] + self.X_c
+                    self.range_lo = self.range_calib[0] - self.X_c
                     self.Xrange = np.zeros(self.ranumber)
                     for a in range(len(self.alpha)):
                         self.range_calib[a,:,:] = np.dot(self.kernel_weight[a].T, self.range_vector)
@@ -763,8 +763,8 @@ class online_learning_hal(base_learning_hal):
                     self.output_ran_true = self.output_true_train[:self.ranumber]
                     self.range_vector = ol_tr.kernel_vector(self.input_ran)
                     self.range_calib = np.zeros([len(self.alpha), 1, self.ranumber])
-                    self.range_hi = self.range_calib[1] + self.X_C
-                    self.range_lo = self.range_calib[0] - self.X_C
+                    self.range_hi = self.range_calib[1] + self.X_c
+                    self.range_lo = self.range_calib[0] - self.X_c
                     self.Xrange = np.zeros(self.ranumber)
                     for a in range(len(self.alpha)):
                         self.range_calib[a,:,:] = np.dot(self.kernel_weight[a].T, self.range_vector)
@@ -1002,8 +1002,8 @@ class online_learning(base_learning):
                     self.output_ran_true = self.output_true_train[:self.ranumber]
                     self.range_vector = ol_tr.kernel_vector(self.input_ran)
                     self.range_calib = np.zeros([len(self.alpha), 1, self.ranumber])
-                    self.range_hi = self.range_calib[1] + self.X_C
-                    self.range_lo = self.range_calib[0] - self.X_C
+                    self.range_hi = self.range_calib[1] + self.X_c
+                    self.range_lo = self.range_calib[0] - self.X_c
                     self.Xrange = np.zeros(self.ranumber)
                     for a in range(len(self.alpha)):
                         self.range_calib[a,:,:] = np.dot(self.kernel_weight[a].T, self.range_vector)
