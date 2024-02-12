@@ -220,23 +220,29 @@ class online_learning_hi(base_learning_hi):
                 if i == 0:
                     print('start')
                 else:
-                    self.ranumber = int(self.Iter*4/5) + i
+                    self.ranumber = int(len(self.input_test)*4/5) + i
                     print(self.ranumber)
                     self.input_ran = self.input_train[:self.ranumber]
-                    self.output_ran = self.output_train[:self.ranumber]
-                    self.output_ran_true = self.output_true_train[:self.ranumber]
+                    self.output_ran = self.output_test[:self.ranumber]
+                    self.output_ran_true = self.output_true_test[:self.ranumber]
                     self.range_vector = ol_tr.kernel_vector(self.input_ran)
                     self.range_calib = np.zeros([len(self.alpha), 1, self.ranumber])
                     self.Xrange = np.zeros(self.ranumber)
                     for a in range(len(self.alpha)):
                         self.range_calib[a,:,:] = np.dot(self.kernel_weight[a].T, self.range_vector)
-                    self.range_hi = self.range_calib[1] + self.X_c
-                    self.range_lo = self.range_calib[0] - self.X_c
+                        
+                    self.XX_c = np.full([self.ranumber, 1], self.confQuantAdapt_c)
+                    self.func_low_XX = self.range_calib[0].T
+                    self.func_high_XX = self.range_calib[1].T
+                    
+                    self.range_hi = self.func_high_XX.reshape(-1, 1) + self.XX_c.reshape(-1, 1)
+                    self.range_lo = self.func_low_XX.reshape(-1, 1) - self.XX_c.reshape(-1, 1)
                     self.Xrange = self.range_hi - self.range_lo
                     self.range[i-1] = np.sum(self.Xrange)/self.ranumber
                     self.func_range = np.hstack((self.range_lo, self.range_hi)).T
                     #self.Xrange = self.func_high_c - self.func_low_c
                     #self.range[i-1] = np.sum(self.Xrange)/(len(self.func_high_c)) + 2*self.confQuantAdapt_c
+                    self.sr = np.zeros((2,self.ranumber))
                     self.sr = ground_truth3(output_true_test=self.output_ran_true, output_test=self.output_ran, alpha=self.alpha)
                     self.range_fu_ave, self.coverage_dbc = error(func_est=self.func_range, gt=self.sr, Iter=self.ranumber, method = self.method)
                     self.coverage_dbc = np.array(self.coverage_dbc)
@@ -301,7 +307,7 @@ class online_learning_hi(base_learning_hi):
 
 
     def save(self):
-        data_path = self.data_path + '/online/' + str(self.loss['loss']) + '/\u03b3=' + str(self.loss['gamma']) + '/step=' + str(config.step_size) + '/CQRF' 
+        data_path = self.data_path + '/online/' + str(self.loss['loss']) + '/\u03b3=' + str(self.loss['gamma']) + '/CQRF' 
         mkdir(data_path, exist_ok=True) 
         data_path = data_path + '/' + str(self.method['save_name']) + '.npz'
         print(data_path)
@@ -491,20 +497,26 @@ class online_learning_lo(base_learning_lo):
                     self.ranumber = int(len(self.input_test)*4/5) + i
                     print(self.ranumber)
                     self.input_ran = self.input_train[:self.ranumber]
-                    self.output_ran = self.output_train[:self.ranumber]
-                    self.output_ran_true = self.output_true_train[:self.ranumber]
+                    self.output_ran = self.output_test[:self.ranumber]
+                    self.output_ran_true = self.output_true_test[:self.ranumber]
                     self.range_vector = ol_tr.kernel_vector(self.input_ran)
                     self.range_calib = np.zeros([len(self.alpha), 1, self.ranumber])
                     self.Xrange = np.zeros(self.ranumber)
                     for a in range(len(self.alpha)):
                         self.range_calib[a,:,:] = np.dot(self.kernel_weight[a].T, self.range_vector)
-                    self.range_hi = self.range_calib[1] + self.X_c
-                    self.range_lo = self.range_calib[0] - self.X_c
+                        
+                    self.XX_c = np.full([self.ranumber, 1], self.confQuantAdapt_c)
+                    self.func_low_XX = self.range_calib[0].T
+                    self.func_high_XX = self.range_calib[1].T
+                    
+                    self.range_hi = self.func_high_XX.reshape(-1, 1) + self.XX_c.reshape(-1, 1)
+                    self.range_lo = self.func_low_XX.reshape(-1, 1) - self.XX_c.reshape(-1, 1)
                     self.Xrange = self.range_hi - self.range_lo
                     self.range[i-1] = np.sum(self.Xrange)/self.ranumber
                     self.func_range = np.hstack((self.range_lo, self.range_hi)).T
                     #self.Xrange = self.func_high_c - self.func_low_c
                     #self.range[i-1] = np.sum(self.Xrange)/(len(self.func_high_c)) + 2*self.confQuantAdapt_c
+                    self.sr = np.zeros((2,self.ranumber))
                     self.sr = ground_truth3(output_true_test=self.output_ran_true, output_test=self.output_ran, alpha=self.alpha)
                     self.range_fu_ave, self.coverage_dbc = error(func_est=self.func_range, gt=self.sr, Iter=self.ranumber, method = self.method)
                     self.coverage_dbc = np.array(self.coverage_dbc)
@@ -569,7 +581,7 @@ class online_learning_lo(base_learning_lo):
 
 
     def save(self):
-        data_path = self.data_path + '/online/' + str(self.loss['loss']) + '/\u03b3=' + str(self.loss['gamma']) + '/step=' + str(config.step_size) + '/CQRF' 
+        data_path = self.data_path + '/online/' + str(self.loss['loss']) + '/\u03b3=' + str(self.loss['gamma']) + '/CQRF' 
         mkdir(data_path, exist_ok=True) 
         data_path = data_path + '/' + str(self.method['save_name']) + '.npz'
         print(data_path)
@@ -759,20 +771,26 @@ class online_learning_hal(base_learning_hal):
                     self.ranumber = int(len(self.input_test)*4/5) + i
                     print(self.ranumber)
                     self.input_ran = self.input_train[:self.ranumber]
-                    self.output_ran = self.output_train[:self.ranumber]
-                    self.output_ran_true = self.output_true_train[:self.ranumber]
+                    self.output_ran = self.output_test[:self.ranumber]
+                    self.output_ran_true = self.output_true_test[:self.ranumber]
                     self.range_vector = ol_tr.kernel_vector(self.input_ran)
                     self.range_calib = np.zeros([len(self.alpha), 1, self.ranumber])
                     self.Xrange = np.zeros(self.ranumber)
                     for a in range(len(self.alpha)):
                         self.range_calib[a,:,:] = np.dot(self.kernel_weight[a].T, self.range_vector)
-                    self.range_hi = self.range_calib[1] + self.X_c
-                    self.range_lo = self.range_calib[0] - self.X_c
+                        
+                    self.XX_c = np.full([self.ranumber, 1], self.confQuantAdapt_c)
+                    self.func_low_XX = self.range_calib[0].T
+                    self.func_high_XX = self.range_calib[1].T
+                    
+                    self.range_hi = self.func_high_XX.reshape(-1, 1) + self.XX_c.reshape(-1, 1)
+                    self.range_lo = self.func_low_XX.reshape(-1, 1) - self.XX_c.reshape(-1, 1)
                     self.Xrange = self.range_hi - self.range_lo
                     self.range[i-1] = np.sum(self.Xrange)/self.ranumber
                     self.func_range = np.hstack((self.range_lo, self.range_hi)).T
                     #self.Xrange = self.func_high_c - self.func_low_c
                     #self.range[i-1] = np.sum(self.Xrange)/(len(self.func_high_c)) + 2*self.confQuantAdapt_c
+                    self.sr = np.zeros((2,self.ranumber))
                     self.sr = ground_truth3(output_true_test=self.output_ran_true, output_test=self.output_ran, alpha=self.alpha)
                     self.range_fu_ave, self.coverage_dbc = error(func_est=self.func_range, gt=self.sr, Iter=self.ranumber, method = self.method)
                     self.coverage_dbc = np.array(self.coverage_dbc)
@@ -837,7 +855,7 @@ class online_learning_hal(base_learning_hal):
 
 
     def save(self):
-        data_path = self.data_path + '/online/' + str(self.loss['loss']) + '/\u03b3=' + str(self.loss['gamma']) + '/step=' + str(config.step_size) + '/CQRF' 
+        data_path = self.data_path + '/online/' + str(self.loss['loss']) + '/\u03b3=' + str(self.loss['gamma']) + '/CQRF' 
         mkdir(data_path, exist_ok=True) 
         data_path = data_path + '/' + str(self.method['save_name']) + '.npz'
         print(data_path)
@@ -998,20 +1016,26 @@ class online_learning(base_learning):
                     self.ranumber = int(len(self.input_test)*4/5) + i
                     print(self.ranumber)
                     self.input_ran = self.input_train[:self.ranumber]
-                    self.output_ran = self.output_train[:self.ranumber]
-                    self.output_ran_true = self.output_true_train[:self.ranumber]
+                    self.output_ran = self.output_test[:self.ranumber]
+                    self.output_ran_true = self.output_true_test[:self.ranumber]
                     self.range_vector = ol_tr.kernel_vector(self.input_ran)
                     self.range_calib = np.zeros([len(self.alpha), 1, self.ranumber])
                     self.Xrange = np.zeros(self.ranumber)
                     for a in range(len(self.alpha)):
                         self.range_calib[a,:,:] = np.dot(self.kernel_weight[a].T, self.range_vector)
-                    self.range_hi = self.range_calib[1] + self.X_c
-                    self.range_lo = self.range_calib[0] - self.X_c
+                        
+                    self.XX_c = np.full([self.ranumber, 1], self.confQuantAdapt_c)
+                    self.func_low_XX = self.range_calib[0].T
+                    self.func_high_XX = self.range_calib[1].T
+                    
+                    self.range_hi = self.func_high_XX.reshape(-1, 1) + self.XX_c.reshape(-1, 1)
+                    self.range_lo = self.func_low_XX.reshape(-1, 1) - self.XX_c.reshape(-1, 1)
                     self.Xrange = self.range_hi - self.range_lo
                     self.range[i-1] = np.sum(self.Xrange)/self.ranumber
                     self.func_range = np.hstack((self.range_lo, self.range_hi)).T
                     #self.Xrange = self.func_high_c - self.func_low_c
                     #self.range[i-1] = np.sum(self.Xrange)/(len(self.func_high_c)) + 2*self.confQuantAdapt_c
+                    self.sr = np.zeros((2,self.ranumber))
                     self.sr = ground_truth3(output_true_test=self.output_ran_true, output_test=self.output_ran, alpha=self.alpha)
                     self.range_fu_ave, self.coverage_dbc = error(func_est=self.func_range, gt=self.sr, Iter=self.ranumber, method = self.method)
                     self.coverage_dbc = np.array(self.coverage_dbc)
@@ -1076,7 +1100,7 @@ class online_learning(base_learning):
 
 
     def save(self):
-        data_path = self.data_path + '/online/' + str(self.loss['loss']) + '/\u03b3=' + str(self.loss['gamma']) + '/step=' + str(config.step_size) + '/CQRF' 
+        data_path = self.data_path + '/online/' + str(self.loss['loss']) + '/\u03b3=' + str(self.loss['gamma']) + '/CQRF' 
         mkdir(data_path, exist_ok=True) 
         data_path = data_path + '/' + str(self.method['save_name']) + '.npz'
         print(data_path)
