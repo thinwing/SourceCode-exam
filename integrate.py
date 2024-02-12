@@ -69,12 +69,14 @@ def data_integrate(data_path, method, loss, gamma, trial=config.trial):
         
         if i == 0:
             coverage = result['coverage'] / trial
+            #coverage_all = result['coverage_all'] / trial
             coverage_all = result['coverage_all'] / trial
             coverage_db = result['coverage_db'] / trial
             range_ave = result['range_ave'] / trial
 
         else:
-            coverage += result['coverage'] / trial        
+            coverage += result['coverage'] / trial
+            #coverage_all += result['coverage_all'] / trial
             coverage_all += result['coverage_all'] / trial
             coverage_db += result['coverage_db'] / trial
             range_ave += result['range_ave'] / trial
