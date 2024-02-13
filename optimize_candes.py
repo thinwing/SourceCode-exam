@@ -58,7 +58,7 @@ class ACIlearning():
         data_path = self.data_path + '/online/' + str(self.loss['loss']) + '/\u03b3=' + str(self.loss['gamma']) 
         mkdir(data_path, exist_ok=True) 
         data_path = data_path + '/ACI.npz'
-        np.savez_compressed(data_path, coverage=self.coverage, coverage_all=self.coverage_all, range_ave=self.range_func_est_ave, coverage_db=self.coverage_db, func_est=self.func_est_final, input=self.input, box = self.box)
+        np.savez_compressed(data_path, coverage=self.coverage, coverage_all=self.coverage_all, range_ave=self.range_func_est_ave, coverage_db=self.coverage_db, func_est=self.func_est_final, input=self.input, rangeA=self.rangeA, box = self.box)
 
 class ACIlearning_hi():
     def __init__(self, observation, noise, Iter, alpha, trial, outlier_rate):
@@ -77,7 +77,7 @@ class ACIlearning_hi():
              
     def eval_ACI(self, ground_truth, coverage, func_est_final, input, adaptErrSeq, rangeA, box):
         self.coverage = coverage
-        self.adaptErrSeq = adaptErrSeq
+        self.coverage_all = adaptErrSeq
         self.grd_truth = ground_truth
         self.func_est_final = func_est_final
         self.input = input
@@ -96,7 +96,7 @@ class ACIlearning_hi():
         data_path = self.data_path + '/online/' + str(self.loss['loss']) + '/\u03b3=' + str(self.loss['gamma']) 
         mkdir(data_path, exist_ok=True) 
         data_path = data_path + '/ACI.npz'
-        np.savez_compressed(data_path, coverage=self.coverage, coverage_all=self.coverage_all, range_ave=self.range_func_est_ave, coverage_db=self.coverage_db, func_est=self.func_est_final, input=self.input, box = self.box)
+        np.savez_compressed(data_path, coverage=self.coverage, coverage_all=self.coverage_all, range_ave=self.range_func_est_ave, coverage_db=self.coverage_db, func_est=self.func_est_final, input=self.input, rangeA=self.rangeA, box = self.box)
 
 
 
@@ -117,7 +117,7 @@ class ACIlearning_lo():
              
     def eval_ACI(self, ground_truth, coverage, func_est_final, input, adaptErrSeq, rangeA, box):
         self.coverage = coverage
-        self.adaptErrSeq = adaptErrSeq
+        self.coverage_all = adaptErrSeq
         self.grd_truth = ground_truth
         self.func_est_final = func_est_final
         self.input = input
@@ -136,7 +136,7 @@ class ACIlearning_lo():
         data_path = self.data_path + '/online/' + str(self.loss['loss']) + '/\u03b3=' + str(self.loss['gamma']) 
         mkdir(data_path, exist_ok=True) 
         data_path = data_path + '/ACI.npz'
-        np.savez_compressed(data_path, coverage=self.coverage, coverage_all=self.coverage_all, range_ave=self.range_func_est_ave, coverage_db=self.coverage_db, func_est=self.func_est_final, input=self.input, box = self.box)
+        np.savez_compressed(data_path, coverage=self.coverage, coverage_all=self.coverage_all, range_ave=self.range_func_est_ave, coverage_db=self.coverage_db, func_est=self.func_est_final, input=self.input, rangeA=self.rangeA, box = self.box)
 
 
 
@@ -157,7 +157,7 @@ class ACIlearning_hal():
              
     def eval_ACI(self, ground_truth, coverage, func_est_final, input, adaptErrSeq, rangeA, box):
         self.coverage = coverage
-        self.adaptErrSeq = adaptErrSeq
+        self.coverage_all = adaptErrSeq
         self.grd_truth = ground_truth
         self.func_est_final = func_est_final
         self.input = input
@@ -176,4 +176,4 @@ class ACIlearning_hal():
         data_path = self.data_path + '/online/' + str(self.loss['loss']) + '/\u03b3=' + str(self.loss['gamma']) 
         mkdir(data_path, exist_ok=True) 
         data_path = data_path + '/ACI.npz'
-        np.savez_compressed(data_path, coverage=self.coverage, coverage_all=self.coverage_all, range_ave=self.range_func_est_ave, coverage_db=self.coverage_db, func_est=self.func_est_final, input=self.input, box = self.box)
+        np.savez_compressed(data_path, coverage=self.coverage, coverage_all=self.coverage_all, range_ave=self.range_func_est_ave, coverage_db=self.coverage_db, func_est=self.func_est_final, input=self.input, rangeA=self.rangeA, box = self.box)
