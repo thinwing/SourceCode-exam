@@ -43,9 +43,10 @@ def runACI(output, input, alpha, alpha_range, step, tinit, splitSize, data_path)
         
         low = QRcal[0,calpoints]
         high = QRcal[1,calpoints]
+        low_all = QRcal[0]
+        high_all = QRcal[1]
         lower = low.reshape(-1, 1)
-        higher = high.reshape(-1, 1)
-        length = higher - lower    
+        higher = high.reshape(-1, 1) 
         scores = np.maximum(YCal - higher, lower - YCal)
         #コンフォーマル予測
         #2/12
@@ -77,11 +78,16 @@ def runACI(output, input, alpha, alpha_range, step, tinit, splitSize, data_path)
 
         alphaTrajectory[t - tinit] = alphat
         
-        rangeA[t - tinit] = np.sum(length)/len(length) + 2*confQuantAdapt
         alphat += step * (adaptErrSeq[t - tinit] - 1 + alpha_range)
 
         gt_c = gt[:,:t]
-        func_est_c = np.hstack((lower, higher)).T
+        XX = np.full([len(low_all), 1], confQuantAdapt)
+        lower_all = low_all.reshape(-1, 1) - XX
+        higher_all = high_all.reshape(-1, 1) + XX
+        length = higher_all - lower_all
+        rangeA[t - tinit] = np.sum(length)/len(length)
+
+        func_est_c = np.hstack((lower_all, higher_all)).T
         ACI = {'method':'Kernel', 'variable':config.coherence, 'dict_band':config.dict_band_multi, 'save_name':'multi_kernel', 'processing':'online'}
         range_func_est_ave, coverage_db = error(func_est=func_est_c, gt=gt_c, Iter=len(lower), method = ACI)
         coverage_db = np.array(coverage_db)
@@ -104,4 +110,4 @@ def runACI(output, input, alpha, alpha_range, step, tinit, splitSize, data_path)
     func_est_final = np.hstack((lower_n, higher_n)).T
     coverage = 1 - coverage
 
-    return coverage, X, func_est_final, adaptErrSeq, rangeA, box
+    return coverage, input, func_est_final, adaptErrSeq, rangeA, box
