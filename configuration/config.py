@@ -14,12 +14,12 @@ limit = 1
 input_dim = 1
 output_dim = 1
 # Iter = 20000
-Iter = 3000
+Iter = 5000
 Iter_CQR = int(Iter/3)# figure
 #Iter_a = 2000
 #Iter_b = 1000
 Iter_batch = 500
-trial = 25
+trial = 100
 outlier_rate_temp = np.arange(6) * 0.02
 #outlier_rate = outlier_rate_temp[:]
 outlier_rate = 0.03
@@ -60,7 +60,7 @@ sigma_rbf = 0.1
 
 ## Gradient methods
 #↓CQR1ではこれが一番よさそう
-step_size = 0.0001
+step_size = 0.001
 coherence = 10.0
 num_rff = 50 # no meaning
 
