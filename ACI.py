@@ -33,8 +33,7 @@ def runACI(output, input, alpha, alpha_range, step, tinit, splitSize, data_path)
         #QR.pre_learning()
         #low = QR.predict(input_test=XCal)[0]
         #high = QR.predict(input_test=XCal)[1]
-        XCal_t = np.vstack((XCal, input[t]))
-        YCal_t = np.vstack((YCal, output[t]))
+        XCal_t = input[:t, :]
         QR = QRF(alpha=alpha, input_train=Xtrain, output_train=Ytrain)
         QR.pre_learning()
         QRcal = QR.predict(input_test=XCal_t, num_split=config.num_split, num_estimator=config.num_estimator, max_depth=config.max_depth)
@@ -42,40 +41,30 @@ def runACI(output, input, alpha, alpha_range, step, tinit, splitSize, data_path)
         lowX = QRcal[0,-1]
         highX =  QRcal[1,-1]
         
-        lowC = QRcal[0]
-        low = np.delete(lowC, -1)
-        highC = QRcal[1]
-        high = np.delete(highC, -1)
+        low = QRcal[0,calpoints]
+        high = QRcal[1,calpoints]
         lower = low.reshape(-1, 1)
         higher = high.reshape(-1, 1)
         length = higher - lower    
         scores = np.maximum(YCal - higher, lower - YCal)
         #コンフォーマル予測
-        if alphat >= 1:
-            confQuantAdapt = max(scores)
-        elif alphat <= 0:
-            confQuantAdapt = min(scores)
-        else:
-            confQuantAdapt = np.percentile(scores, alphat * 100)
-        X = np.full([len(scores), 1], confQuantAdapt)
-        higher = higher + X.reshape(-1, 1)
-        lower = lower - X.reshape(-1, 1)
-        scores = np.maximum(YCal - higher, lower - YCal)
-
-        #lqrfitUpper = model.fit(q=1 - alpa / 2)
-        #lqrfitLower = model.fit(q=alpa / 2)
-        #Up_Array=np.vstack((lqrfitUpper.params, lqrfitUpper.params))
-        #Low_Array=np.vstack((lqrfitLower.params, lqrfitLower.params))
-        #onesA = np.array(np.ones(XCal.shape[0]))
-        #ones = onesA.reshape(-1, 1)
-
-        # Compute conformity score on the calibration set
-        #predLowForCal = np.dot(np.hstack((ones, XCal)), Up_Array)
-        #predUpForCal = np.dot(np.hstack((ones, XCal)), Low_Array)
+        #2/12
+        #if alphat >= 1:
+            #confQuantAdapt = max(scores)
+        #elif alphat <= 0:
+            #confQuantAdapt = min(scores)
+        #else:
+            #confQuantAdapt = np.percentile(scores, alphat * 100)
+        #X = np.full([len(scores), 1], confQuantAdapt)
+        #higher = higher + X.reshape(-1, 1)
+        #lower = lower - X.reshape(-1, 1)
         #scores = np.maximum(YCal - higher, lower - YCal)
 
-        lower_n = lowX.reshape(-1, 1) - confQuantAdapt
-        higher_n = highX.reshape(-1, 1) + confQuantAdapt
+        #2/12修正
+        #lower_n = lowX.reshape(-1, 1) - confQuantAdapt
+        #higher_n = highX.reshape(-1, 1) + confQuantAdapt
+        lower_n = lowX.reshape(-1, 1)
+        higher_n = highX.reshape(-1, 1)
         newScore = max(output[t] - higher_n, lower_n - output[t])
     
         if alphat >= 1:
@@ -91,7 +80,7 @@ def runACI(output, input, alpha, alpha_range, step, tinit, splitSize, data_path)
         rangeA[t - tinit] = np.sum(length)/len(length) + 2*confQuantAdapt
         alphat += step * (adaptErrSeq[t - tinit] - 1 + alpha_range)
 
-        gt_c = gt[:,calpoints]
+        gt_c = gt[:,:t]
         func_est_c = np.hstack((lower, higher)).T
         ACI = {'method':'Kernel', 'variable':config.coherence, 'dict_band':config.dict_band_multi, 'save_name':'multi_kernel', 'processing':'online'}
         range_func_est_ave, coverage_db = error(func_est=func_est_c, gt=gt_c, Iter=len(lower), method = ACI)
