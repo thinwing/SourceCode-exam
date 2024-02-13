@@ -48,11 +48,11 @@ class base_learning():
         mkdir(self.data_path, exist_ok=True)
              
     def eval(self, ground_truth):
-        self.coverage_all = coverage(func_est=self.func_est, output_test=self.output_test, alpha=self.alpha, Iter=self.Iter, method=self.method)
+        self.coverage = coverage(func_est=self.func_est, output_test=self.output_test, alpha=self.alpha, Iter=self.Iter, method=self.method)
         # print(self.coverage_all)
         print(self.func_est_final.shape)
         #self.coverage = coverage(func_est=self.func_est_te, output_test=self.output_te, alpha=self.alpha, Iter=int(self.Iter/10), method=self.method)
-        self.coverage = self.errt
+        self.coverage_all = self.errt
         self.range_func_est_ave, self.coverage_db = error(func_est=self.func_est, gt=ground_truth, Iter=self.Iter, method=self.method)
 
 class online_learning(base_learning):
@@ -131,11 +131,11 @@ class base_learning_lo():
         mkdir(self.data_path, exist_ok=True)
              
     def eval(self, ground_truth):
-        self.coverage_all = coverage(func_est=self.func_est, output_test=self.output_test, alpha=self.alpha, Iter=self.Iter, method=self.method)
+        self.coverage = coverage(func_est=self.func_est, output_test=self.output_test, alpha=self.alpha, Iter=self.Iter, method=self.method)
         # print(self.coverage_all)
         print(self.func_est_final.shape)
         #self.coverage = coverage(func_est=self.func_est_te, output_test=self.output_te, alpha=self.alpha, Iter=int(self.Iter/10), method=self.method)
-        self.coverage = self.errt
+        self.coverage_all = self.errt
         self.range_func_est_ave, self.coverage_db = error(func_est=self.func_est, gt=ground_truth, Iter=self.Iter, method=self.method)
 
 class online_learning_lo(base_learning_lo):
@@ -214,11 +214,11 @@ class base_learning_hi():
         mkdir(self.data_path, exist_ok=True)
              
     def eval(self, ground_truth):
-        self.coverage_all = coverage(func_est=self.func_est, output_test=self.output_test, alpha=self.alpha, Iter=self.Iter, method=self.method)
+        self.coverage = coverage(func_est=self.func_est, output_test=self.output_test, alpha=self.alpha, Iter=self.Iter, method=self.method)
         # print(self.coverage_all)
         print(self.func_est_final.shape)
         #self.coverage = coverage(func_est=self.func_est_te, output_test=self.output_te, alpha=self.alpha, Iter=int(self.Iter/10), method=self.method)
-        self.coverage = self.errt
+        self.coverage_all = self.errt
         self.range_func_est_ave, self.coverage_db = error(func_est=self.func_est, gt=ground_truth, Iter=self.Iter, method=self.method)
 
 class online_learning_hi(base_learning_hi):
@@ -242,7 +242,7 @@ class online_learning_hi(base_learning_hi):
             self.Iter = prim.Iter
 
         elif loss['loss'] == 'pmc_batch':
-            prim = primal_batch(alpha=sel2131f.alpha, loss=loss , Iter=config.Iter_batch, kernel_vector=self.kernel_vector, kernel_vector_eval=self.kernel_vector_eval, output_train=self.output_train)
+            prim = primal_batch(alpha=self.alpha, loss=loss , Iter=config.Iter_batch, kernel_vector=self.kernel_vector, kernel_vector_eval=self.kernel_vector_eval, output_train=self.output_train)
             self.func_est = prim.learning(step_size=config.parameter_pdm, regular=config.regular_pdm)
             self.func_est_final = self.func_est[:, - 1, :]
             self.Iter = prim.Iter
@@ -298,11 +298,11 @@ class base_learning_hal():
         mkdir(self.data_path, exist_ok=True)
              
     def eval(self, ground_truth):
-        self.coverage_all = coverage(func_est=self.func_est, output_test=self.output_test, alpha=self.alpha, Iter=self.Iter, method=self.method)
+        self.coverage = coverage(func_est=self.func_est, output_test=self.output_test, alpha=self.alpha, Iter=self.Iter, method=self.method)
         # print(self.coverage_all)
         print(self.func_est_final.shape)
         #self.coverage = coverage(func_est=self.func_est_te, output_test=self.output_te, alpha=self.alpha, Iter=int(self.Iter/10), method=self.method)
-        self.coverage = self.errt
+        self.coverage_all = self.errt
         self.range_func_est_ave, self.coverage_db = error(func_est=self.func_est, gt=ground_truth, Iter=self.Iter, method=self.method)
 
 class online_learning_hal(base_learning_hal):
