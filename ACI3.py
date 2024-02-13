@@ -1,9 +1,21 @@
 import numpy as np
 from numpy import percentile
 from numpy.linalg import lstsq
+import rpy2.robjects as r2
+import rpy2.robjects.numpy2ri as npr
+#from rpy2.robjects.packages import importr
+import rpy2.robjects.packages as rpackages
+from rpy2.robjects import pandas2ri
+pandas2ri.activate()
+import pandas as pd
 
 def runACI3(Y, X, alpha, gamma, tinit, splitSize):
     T = len(Y)
+
+    #utils = rpackages.importr('utils')
+    #if not r2.packages.isinstalled('quantreg'):
+        # quantregパッケージをインストールする
+        #utils.install_packages('quantreg')
     alphaTrajectory = np.zeros(T - tinit)
     adaptErrSeq = np.zeros(T - tinit)
     #noAdaptErrorSeq = np.zeros(T - tinit)
@@ -18,20 +30,36 @@ def runACI3(Y, X, alpha, gamma, tinit, splitSize):
         Ytrain = Y[trainPoints]
         XCal = X[calpoints]
         YCal = Y[calpoints]
+        Ytrain_flat = np.array(Ytrain).flatten()
+        Xtrain_flat = np.array(Xtrain).flatten()
 
-        lqrfitUpper = lstsq(np.concatenate([np.ones((Xtrain.shape[0], 1)), Xtrain], axis=1), Ytrain, rcond=None)[0]
-        lqrfitLower = lstsq(np.concatenate([np.ones((Xtrain.shape[0], 1)), Xtrain], axis=1), Ytrain, rcond=None)[0]
+        # 1次元に変換したYtrainとXtrainを使用してDataFrameを作成する
+        df = pd.DataFrame({'Ytrain': Ytrain_flat, 'Xtrain': Xtrain_flat})
+        r_dataframe = pandas2ri.py2rpy(df)
 
-        predLowForCal = np.dot(np.concatenate([np.ones((XCal.shape[0], 1)), XCal], axis=1), lqrfitLower)
-        predUpForCal = np.dot(np.concatenate([np.ones((XCal.shape[0], 1)), XCal], axis=1), lqrfitUpper)
-        scores = np.array([max(YCal[i] - predUpForCal[i], predLowForCal[i] - YCal[i]) for i in range(len(YCal))])
-        qUp = np.dot(np.array([1] + list(X[t])), lqrfitUpper)
-        qLow = np.dot(np.array([1] + list(X[t])), lqrfitLower)
+        quantreg = rpackages.importr('quantreg')
+        stats = rpackages.importr('stats')
+        lqrfitUpper = quantreg.rq('Ytrain ~ Xtrain', data=r_dataframe, tau=1-alpha/2)
+        lqrfitLower = quantreg.rq('Ytrain ~ Xtrain', data=r_dataframe, tau=alpha/2)
+
+        coef_low = stats.coef(lqrfitLower)
+        coef_up = stats.coef(lqrfitUpper)
+
+        #predLowForCal = np.dot(np.concatenate([np.ones((XCal.shape[0], 1)), XCal], axis=1), coef_low)
+        #predUpForCal = np.dot(np.concatenate([np.ones((XCal.shape[0], 1)), XCal], axis=1), coef_up)
+        predLowForCal = np.dot(np.concatenate([np.ones((X[:t].shape[0], 1)), X[:t]], axis=1), coef_low)
+        predUpForCal = np.dot(np.concatenate([np.ones((X[:t].shape[0], 1)), X[:t]], axis=1), coef_up)
+        #scores = np.array([max(YCal[i] - predUpForCal[i], predLowForCal[i] - YCal[i]) for i in range(len(YCal))])
+        higher = predUpForCal[calpoints]
+        lower = predLowForCal[calpoints]
+        scores = np.maximum(YCal - higher, lower - YCal)
+        #qUp = np.dot(np.array([1] + list(X[t])), coef_up)
+        qUp = predUpForCal[-1]
+        #qLow = np.dot(np.array([1] + list(X[t])), coef_low)
+        qLow = predLowForCal[-1]
         newScore = max(Y[t] - qUp, qLow - Y[t])
 
-        confQuantNaive = percentile(scores, 100 * (1 - alpha))
-        #noAdaptErrorSeq[t - tinit] = int(confQuantNaive < newScore)
-
+        
         if alphat >= 1:
             adaptErrSeq[t - tinit] = 1
         elif alphat <= 0:
@@ -41,7 +69,8 @@ def runACI3(Y, X, alpha, gamma, tinit, splitSize):
             adaptErrSeq[t - tinit] = int(confQuantAdapt < newScore)
 
         alphaTrajectory[t - tinit] = alphat
-        rangeA[t - tinit] = 2*confQuantAdapt
+        range_X = predUpForCal - predLowForCal
+        rangeA[t - tinit] = np.sum(range_X)/int(len(range_X)) + 2*confQuantAdapt
 
         alphat = alphat + gamma * (alpha - adaptErrSeq[t - tinit])
         if t >= (T - 1000):
@@ -49,8 +78,8 @@ def runACI3(Y, X, alpha, gamma, tinit, splitSize):
             coverage = coverage + adaptErrSeq[t - tinit]/1000
         
         print(f"Done {t} time steps")
-    low = np.dot(np.concatenate([np.ones((X.shape[0], 1)), X], axis=1), lqrfitLower)
-    high = np.dot(np.concatenate([np.ones((X.shape[0], 1)), X], axis=1), lqrfitUpper)
+    low = np.dot(np.concatenate([np.ones((X.shape[0], 1)), X], axis=1), coef_low)
+    high = np.dot(np.concatenate([np.ones((X.shape[0], 1)), X], axis=1), coef_up)
     XX = np.full([len(X), 1], confQuantAdapt)
     lower_n = low.reshape(-1, 1) - XX
     higher_n = high.reshape(-1, 1) + XX
