@@ -36,12 +36,16 @@ for noise_type in config.noise_types:
                 f.write('\n' +  str(index_alpha + 1) + ' / ' + str(len(alpha_all)) + ' : ' + str(alpha))
                 f.write('\n---------------------------------------------')
 
-            for i in range(config.trial):
+            for i in range(43, config.trial):
                 data_path = 'exp_data/' + 'dim=' + str(config.input_dim) + '/' + str(noise_type) + '/' + str(outlier_type) + '/outlier_rate=' + str(outlier_rate) + '/Iter=' + str(config.Iter) + '/trial=' + str(i+1) + '/hal/' 
                 observation = np.load(data_path + 'outlier.npz')
                 noise = np.load(data_path + 'noise.npz')
                 data = np.load(data_path + 'data.npz')
+
+                learn = optimize_candes.ACIlearning_hal(observation=observation, noise=noise, Iter=config.Iter, alpha=alpha, trial=i+1, outlier_rate=outlier_rate)
+                grd_truth = optimize_candes.gt(data_path=learn.data_path, observation=observation, noise=noise, data=data, alpha=alpha)
                 data_path_gt = 'result/text/dim=1' + '/' + str(config.noise_type) + '/' + str(config.outlier_type) + '/=' + str(outlier_rate) + '/Iter=' + str(config.Iter) + '/alpha=' + str(config.alpha_range) + '/hal' + '/trial=' + str(i+1) + '/base/same_range.npz'
+                
                 ACI_data = runACI3(Y=observation['output_test'], X=data['input_test'], alpha=alpha_range, gamma=0.005, tinit=4000, splitSize=0.75, data_path=data_path_gt)
                 coverage = ACI_data[0]
                 input_ACI = ACI_data[1]
@@ -59,9 +63,6 @@ for noise_type in config.noise_types:
                 #sr_path = 'result/text/dim=1/linear_expansion/sparse/outlier_rate=' + str(outlier_rate) + '/Iter=' + str(config.Iter) + '/alpha=0.95/trial=' + str(i+1) + '/base/same_rangeA.npz'
                 #ground_result = np.load(sr_path)
                 #grd_truth = ground_result['func_est']
-                
-                learn = optimize_candes.ACIlearning_hal(observation=observation, noise=noise, Iter=config.Iter, alpha=alpha, trial=i+1, outlier_rate=outlier_rate)
-                grd_truth = optimize_candes.gt(data_path=learn.data_path, observation=observation, noise=noise, data=data, alpha=alpha)
                 
                 learn.eval_ACI(ground_truth=grd_truth, coverage=coverage, func_est_final=func_est_final, input=input_ACI, adaptErrSeq=adaptErrSeq, rangeA=rangeA, box=box)
                 learn.save_ACI()
