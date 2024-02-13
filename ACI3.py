@@ -74,8 +74,6 @@ def runACI3(Y, X, alpha, gamma, tinit, splitSize, data_path):
             adaptErrSeq[t - tinit] = int(confQuantAdapt < newScore)
 
         alphaTrajectory[t - tinit] = alphat
-        range_X = predUpForCal - predLowForCal
-        rangeA[t - tinit] = np.sum(range_X)/int(len(range_X)) + 2*confQuantAdapt
 
         alphat = alphat + gamma * (alpha - adaptErrSeq[t - tinit])
         if t >= (T - 1000):
@@ -83,7 +81,13 @@ def runACI3(Y, X, alpha, gamma, tinit, splitSize, data_path):
             coverage = coverage + adaptErrSeq[t - tinit]/1000
         
         gt_c = gt[:,:t]
-        func_est_c = np.hstack((lower, higher)).T
+        XX = np.full([len(predLowForCal), 1], confQuantAdapt)
+        lower_all = predLowForCal.reshape(-1, 1) - XX
+        higher_all = predUpForCal.reshape(-1, 1) + XX
+        range_X = higher_all -lower_all
+        rangeA[t - tinit] = np.sum(range_X)/int(len(range_X))
+
+        func_est_c = np.hstack((lower_all, higher_all)).T
         ACI = {'method':'Kernel', 'variable':config.coherence, 'dict_band':config.dict_band_multi, 'save_name':'multi_kernel', 'processing':'online'}
         range_func_est_ave, coverage_db = error(func_est=func_est_c, gt=gt_c, Iter=len(lower), method = ACI)
         coverage_db = np.array(coverage_db)
