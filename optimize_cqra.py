@@ -807,6 +807,8 @@ class online_learning_hal(base_learning_hal):
                 self.func_high_t = self.func_test[1].T            
                 self.lower_t = self.func_low_t.reshape(-1, 1) - self.X_c.reshape(-1, 1)
                 self.higher_t = self.func_high_t.reshape(-1, 1) + self.X_c.reshape(-1, 1)
+                #self.lower_t = self.func_low_t.reshape(-1, 1)
+                #self.higher_t = self.func_high_t.reshape(-1, 1)
                 if self.lower_t <= self.test_out <= self.higher_t:
                     self.times[i] = 1.0
                     self.alphat += 0.005*(config.alpha_range - 1)

@@ -16,7 +16,7 @@ def runACI3(Y, X, alpha, gamma, tinit, splitSize, data_path):
 
     #utils = rpackages.importr('utils')
     #if not r2.packages.isinstalled('quantreg'):
-        # quantregパッケージをインストールする
+         #quantregパッケージをインストールする
         #utils.install_packages('quantreg')
     alphaTrajectory = np.zeros(T - tinit)
     adaptErrSeq = np.zeros(T - tinit)
