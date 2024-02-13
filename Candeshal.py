@@ -60,6 +60,7 @@ for noise_type in config.noise_types:
                 
                 learn = optimize_candes.ACIlearning_hal(observation=observation, noise=noise, Iter=config.Iter, alpha=alpha, trial=i+1, outlier_rate=outlier_rate)
                 grd_truth = optimize_candes.gt(data_path=learn.data_path, observation=observation, noise=noise, data=data, alpha=alpha)
+                
                 learn.eval_ACI(ground_truth=grd_truth, coverage=coverage, func_est_final=func_est_final, input=input_ACI, adaptErrSeq=adaptErrSeq, rangeA=rangeA)
                 learn.save_ACI()
                 with open('log4.txt', 'a') as f:

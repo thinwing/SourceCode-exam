@@ -110,4 +110,4 @@ def runACI(output, input, alpha, alpha_range, step, tinit, splitSize, data_path)
     func_est_final = np.hstack((lower_n, higher_n)).T
     coverage = 1 - coverage
 
-    return coverage, X, func_est_final, adaptErrSeq, rangeA, box
+    return coverage, input, func_est_final, adaptErrSeq, rangeA, box
