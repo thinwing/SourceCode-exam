@@ -14,11 +14,11 @@ class _graph():
 #ここ変えた
     def bo_figure(self, list, alpha, trial=1):
         # batch and online
-        for trial_temp in range(trial):
-        #trial_temp = 47
-            data_path = self.data_path + '/alpha=' + str(alpha) + '/trial=' + str(trial_temp + 1)
+        #for trial_temp in range(trial):
+        trial_temp = 10
+        data_path = self.data_path + '/alpha=' + str(alpha) + '/trial=' + str(trial_temp + 1)
             #fig(data_path=data_path, list=list)
-            figX(data_path=data_path, trial = trial_temp, list=list)
+        figX(data_path=data_path, trial = trial_temp, list=list)
 
         #fig_range(data_path=data_path, list=list)
 
