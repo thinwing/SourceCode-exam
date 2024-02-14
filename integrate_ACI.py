@@ -24,19 +24,21 @@ def data_integratehi(data_path, method, loss, gamma, trial=config.trial):
         
         if i == 0:
             coverage = result['coverage'] / trial
-            #coverage_all = result['coverage_all'] / trial
-            coverage_db = result['coverage_db'] / trial
-            range_ave = result['range_ave'] / trial
+            coverage_all = result['coverage_all'] / trial
+            coverage_db = result['box'] / trial
+            range_ave = result['rangeA'] / trial
 
         else:
             coverage += result['coverage'] / trial        
-            #coverage_all += result['coverage_all'] / trial
-            coverage_db += result['coverage_db'] / trial
-            range_ave += result['range_ave'] / trial
+            coverage_all += result['coverage_all'] / trial
+            coverage_db += result['box'] / trial
+            range_ave += result['rangeA'] / trial
         
-        cov_db_temp[i] = result['coverage_db'][:, -1].reshape(-1) 
+        cov_db_temp[i] = result['box'][:, -1].reshape(-1) 
         cov_temp[i] = ((result['coverage']).reshape(-1))[-1]
 
+    ones = np.ones((int(len(coverage_all))))
+    coverage_all = ones - coverage_all
     cov_ave = st.tmean(cov_temp)
     cov_scale = np.sqrt(st.tvar(cov_temp) / trial)
 
@@ -52,7 +54,7 @@ def data_integratehi(data_path, method, loss, gamma, trial=config.trial):
     print(save_path)
     mkdir(data_path+save_path_add, exist_ok=True)
     #np.savez_compressed(save_path, coverage=coverage, coverage_all=coverage_all, coverage_interval=cov_interval, coverage_db=10 * np.log10(coverage_db), coverage_db_interval=(10 * np.log10(cov_db_interval)), range_ave=range_ave)
-    np.savez_compressed(save_path, coverage=coverage, coverage_interval=cov_interval, coverage_db=10 * np.log10(coverage_db), coverage_db_interval=(10 * np.log10(cov_db_interval)), range_ave=range_ave)
+    np.savez_compressed(save_path, coverage=coverage, coverage_all=coverage_all, coverage_interval=cov_interval, coverage_db=10 * np.log10(coverage_db), coverage_db_interval=(10 * np.log10(cov_db_interval)), range_ave=range_ave)
 
 def data_integratelo(data_path, method, loss, gamma, trial=config.trial):
     cov_temp = np.zeros(trial)
@@ -71,19 +73,21 @@ def data_integratelo(data_path, method, loss, gamma, trial=config.trial):
         
         if i == 0:
             coverage = result['coverage'] / trial
-            #coverage_all = result['coverage_all'] / trial
-            coverage_db = result['coverage_db'] / trial
-            range_ave = result['range_ave'] / trial
+            coverage_all = result['coverage_all'] / trial
+            coverage_db = result['box'] / trial
+            range_ave = result['rangeA'] / trial
 
         else:
             coverage += result['coverage'] / trial        
-            #coverage_all += result['coverage_all'] / trial
-            coverage_db += result['coverage_db'] / trial
-            range_ave += result['range_ave'] / trial
+            coverage_all += result['coverage_all'] / trial
+            coverage_db += result['box'] / trial
+            range_ave += result['rangeA'] / trial
         
         cov_db_temp[i] = result['coverage_db'][:, -1].reshape(-1) 
         cov_temp[i] = ((result['coverage']).reshape(-1))[-1]
 
+    ones = np.ones((int(len(coverage_all))))
+    coverage_all = ones - coverage_all
     cov_ave = st.tmean(cov_temp)
     cov_scale = np.sqrt(st.tvar(cov_temp) / trial)
 
@@ -99,7 +103,7 @@ def data_integratelo(data_path, method, loss, gamma, trial=config.trial):
     print(save_path)
     mkdir(data_path+save_path_add, exist_ok=True)
     #np.savez_compressed(save_path, coverage=coverage, coverage_all=coverage_all, coverage_interval=cov_interval, coverage_db=10 * np.log10(coverage_db), coverage_db_interval=(10 * np.log10(cov_db_interval)), range_ave=range_ave)
-    np.savez_compressed(save_path, coverage=coverage, coverage_interval=cov_interval, coverage_db=10 * np.log10(coverage_db), coverage_db_interval=(10 * np.log10(cov_db_interval)), range_ave=range_ave)
+    np.savez_compressed(save_path, coverage=coverage, coverage_all=coverage_all, coverage_interval=cov_interval, coverage_db=10 * np.log10(coverage_db), coverage_db_interval=(10 * np.log10(cov_db_interval)), range_ave=range_ave)
 
 
 def data_integratehal(data_path, method, loss, gamma, trial=config.trial):
@@ -119,19 +123,21 @@ def data_integratehal(data_path, method, loss, gamma, trial=config.trial):
         
         if i == 0:
             coverage = result['coverage'] / trial
-            #coverage_all = result['coverage_all'] / trial
-            coverage_db = result['coverage_db'] / trial
-            range_ave = result['range_ave'] / trial
+            coverage_all = result['coverage_all'] / trial
+            coverage_db = result['box'] / trial
+            range_ave = result['rangeA'] / trial
 
         else:
             coverage += result['coverage'] / trial        
-            #coverage_all += result['coverage_all'] / trial
-            coverage_db += result['coverage_db'] / trial
-            range_ave += result['range_ave'] / trial
+            coverage_all += result['coverage_all'] / trial
+            coverage_db += result['box'] / trial
+            range_ave += result['rangeA'] / trial
         
         cov_db_temp[i] = result['coverage_db'][:, -1].reshape(-1) 
         cov_temp[i] = ((result['coverage']).reshape(-1))[-1]
 
+    ones = np.ones((int(len(coverage_all))))
+    coverage_all = ones - coverage_all
     cov_ave = st.tmean(cov_temp)
     cov_scale = np.sqrt(st.tvar(cov_temp) / trial)
 
@@ -147,7 +153,7 @@ def data_integratehal(data_path, method, loss, gamma, trial=config.trial):
     print(save_path)
     mkdir(data_path+save_path_add, exist_ok=True)
     #np.savez_compressed(save_path, coverage=coverage, coverage_all=coverage_all, coverage_interval=cov_interval, coverage_db=10 * np.log10(coverage_db), coverage_db_interval=(10 * np.log10(cov_db_interval)), range_ave=range_ave)
-    np.savez_compressed(save_path, coverage=coverage, coverage_interval=cov_interval, coverage_db=10 * np.log10(coverage_db), coverage_db_interval=(10 * np.log10(cov_db_interval)), range_ave=range_ave)
+    np.savez_compressed(save_path, coverage=coverage, coverage_all=coverage_all, coverage_interval=cov_interval, coverage_db=10 * np.log10(coverage_db), coverage_db_interval=(10 * np.log10(cov_db_interval)), range_ave=range_ave)
 
 if __name__ == '__main__':
     for alpha_range_temp in range(config.limit):
