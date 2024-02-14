@@ -47,13 +47,13 @@ def runACI3(Y, X, alpha, gamma, tinit, splitSize, data_path):
         lqrfitUpper = quantreg.rq('Ytrain ~ Xtrain', data=r_dataframe, tau=1-alpha/2)
         lqrfitLower = quantreg.rq('Ytrain ~ Xtrain', data=r_dataframe, tau=alpha/2)
 
-        coef_low = stats.coef(lqrfitLower)
-        coef_up = stats.coef(lqrfitUpper)
+        #coef_low = stats.coef(lqrfitLower)
+        #coef_up = stats.coef(lqrfitUpper)
 
         #predLowForCal = np.dot(np.concatenate([np.ones((XCal.shape[0], 1)), XCal], axis=1), coef_low)
         #predUpForCal = np.dot(np.concatenate([np.ones((XCal.shape[0], 1)), XCal], axis=1), coef_up)
-        predLowForCal = np.dot(np.concatenate([np.ones((X[:t].shape[0], 1)), X[:t]], axis=1), coef_low)
-        predUpForCal = np.dot(np.concatenate([np.ones((X[:t].shape[0], 1)), X[:t]], axis=1), coef_up)
+        predLowForCal = np.dot(np.concatenate([np.ones((X[:t].shape[0], 1)), X[:t]], axis=1), stats.coef(lqrfitLower))
+        predUpForCal = np.dot(np.concatenate([np.ones((X[:t].shape[0], 1)), X[:t]], axis=1), stats.coef(lqrfitUpper))
         #scores = np.array([max(YCal[i] - predUpForCal[i], predLowForCal[i] - YCal[i]) for i in range(len(YCal))])
         higher = predUpForCal[calpoints]
         lower = predLowForCal[calpoints]
@@ -95,8 +95,8 @@ def runACI3(Y, X, alpha, gamma, tinit, splitSize, data_path):
         
         print(f"Done {t} time steps")
     
-    low = np.dot(np.concatenate([np.ones((X.shape[0], 1)), X], axis=1), coef_low)
-    high = np.dot(np.concatenate([np.ones((X.shape[0], 1)), X], axis=1), coef_up)
+    low = np.dot(np.concatenate([np.ones((X.shape[0], 1)), X], axis=1), stats.coef(lqrfitLower))
+    high = np.dot(np.concatenate([np.ones((X.shape[0], 1)), X], axis=1), stats.coef(lqrfitUpper))
     XX = np.full([len(X), 1], confQuantAdapt)
     lower_n = low.reshape(-1, 1) - XX
     higher_n = high.reshape(-1, 1) + XX

@@ -65,7 +65,11 @@ def data_integrate(data_path, method, loss, gamma, trial=config.trial):
             range_ave += result['range_ave'] / trial
         
         cov_db_temp[i] = result['coverage_db'][:, -1].reshape(-1) 
-        cov_temp[i] = (result['coverage']).reshape(-1)
+        cov = result['coverage']
+        if cov.ndim == 0:
+            cov_temp[i] = (result['coverage']).reshape(-1)
+        else:
+            cov_temp[i] = (((result['coverage'])[1] - (result['coverage'])[0]).reshape(-1))[-1]
 
     cov_ave = st.tmean(cov_temp)
     cov_scale = np.sqrt(st.tvar(cov_temp) / trial)
@@ -76,11 +80,12 @@ def data_integrate(data_path, method, loss, gamma, trial=config.trial):
         cov_db_interval[j] = st.t.interval(alpha_rel, deg_free, loc=cov_ave_db, scale=cov_scale_db)
     
     cov_interval = st.t.interval(alpha_rel, deg_free, loc=cov_ave, scale=cov_scale)
+    covX = np.sum(coverage_all)/int(len(coverage_all))
     # save
     save_path, save_path_add = get_path(data_path=data_path, method=method, loss=loss, gamma=gamma)
     print(save_path)
     mkdir(data_path+save_path_add, exist_ok=True)
-    np.savez_compressed(save_path, coverage=coverage, coverage_all=coverage_all, coverage_interval=cov_interval, coverage_db=10 * np.log10(coverage_db), coverage_db_interval=(10 * np.log10(cov_db_interval)), range_ave=range_ave)
+    np.savez_compressed(save_path, coverage=covX, coverage_all=coverage_all, coverage_q=coverage, coverage_interval=cov_interval, coverage_db=10 * np.log10(coverage_db), coverage_db_interval=(10 * np.log10(cov_db_interval)), range_ave=range_ave)
 
 def data_integrate_hi(data_path, method, loss, gamma, trial=config.trial):
     cov_temp = np.zeros(trial)
@@ -109,7 +114,11 @@ def data_integrate_hi(data_path, method, loss, gamma, trial=config.trial):
             range_ave += result['range_ave'] / trial
         
         cov_db_temp[i] = result['coverage_db'][:, -1].reshape(-1) 
-        cov_temp[i] = (result['coverage']).reshape(-1)
+        cov = result['coverage']
+        if cov.ndim == 0:
+            cov_temp[i] = (result['coverage']).reshape(-1)
+        else:
+            cov_temp[i] = (((result['coverage'])[1] - (result['coverage'])[0]).reshape(-1))[-1]
 
     cov_ave = st.tmean(cov_temp)
     cov_scale = np.sqrt(st.tvar(cov_temp) / trial)
@@ -120,12 +129,13 @@ def data_integrate_hi(data_path, method, loss, gamma, trial=config.trial):
         cov_db_interval[j] = st.t.interval(alpha_rel, deg_free, loc=cov_ave_db, scale=cov_scale_db)
     
     cov_interval = st.t.interval(alpha_rel, deg_free, loc=cov_ave, scale=cov_scale)
+    covX = np.sum(coverage_all)/int(len(coverage_all))
     # save
     save_path, save_path_add = get_path(data_path=data_path, method=method, loss=loss, gamma=gamma)
     data_path = data_path.replace('alpha=0.95', 'alpha=0.95/hi')
     save_path = save_path.replace('alpha=0.95/', 'alpha=0.95/hi/')
     mkdir(data_path+save_path_add, exist_ok=True)
-    np.savez_compressed(save_path, coverage=coverage, coverage_all=coverage_all, coverage_interval=cov_interval, coverage_db=10 * np.log10(coverage_db), coverage_db_interval=(10 * np.log10(cov_db_interval)), range_ave=range_ave)
+    np.savez_compressed(save_path, coverage=covX, coverage_all=coverage_all, coverage_q=coverage, coverage_interval=cov_interval, coverage_db=10 * np.log10(coverage_db), coverage_db_interval=(10 * np.log10(cov_db_interval)), range_ave=range_ave)
 
 def data_integrate_lo(data_path, method, loss, gamma, trial=config.trial):
     cov_temp = np.zeros(trial)
@@ -155,7 +165,11 @@ def data_integrate_lo(data_path, method, loss, gamma, trial=config.trial):
             range_ave += result['range_ave'] / trial
         
         cov_db_temp[i] = result['coverage_db'][:, -1].reshape(-1) 
-        cov_temp[i] = (result['coverage']).reshape(-1)
+        cov = result['coverage']
+        if cov.ndim == 0:
+            cov_temp[i] = (result['coverage']).reshape(-1)
+        else:
+            cov_temp[i] = (((result['coverage'])[1] - (result['coverage'])[0]).reshape(-1))[-1]
 
     cov_ave = st.tmean(cov_temp)
     cov_scale = np.sqrt(st.tvar(cov_temp) / trial)
@@ -166,13 +180,14 @@ def data_integrate_lo(data_path, method, loss, gamma, trial=config.trial):
         cov_db_interval[j] = st.t.interval(alpha_rel, deg_free, loc=cov_ave_db, scale=cov_scale_db)
     
     cov_interval = st.t.interval(alpha_rel, deg_free, loc=cov_ave, scale=cov_scale)
+    covX = np.sum(coverage_all)/int(len(coverage_all))
     # save
     save_path, save_path_add = get_path(data_path=data_path, method=method, loss=loss, gamma=gamma)
     data_path = data_path.replace('alpha=0.95', 'alpha=0.95/lo')
     save_path = save_path.replace('alpha=0.95/', 'alpha=0.95/lo/')
     print(save_path)
     mkdir(data_path+save_path_add, exist_ok=True)
-    np.savez_compressed(save_path, coverage=coverage, coverage_all=coverage_all, coverage_interval=cov_interval, coverage_db=10 * np.log10(coverage_db), coverage_db_interval=(10 * np.log10(cov_db_interval)), range_ave=range_ave)
+    np.savez_compressed(save_path, coverage=covX, coverage_all=coverage_all, coverage_q=coverage, coverage_interval=cov_interval, coverage_db=10 * np.log10(coverage_db), coverage_db_interval=(10 * np.log10(cov_db_interval)), range_ave=range_ave)
 
 def data_integrate_hal(data_path, method, loss, gamma, trial=config.trial):
     cov_temp = np.zeros(trial)
@@ -202,7 +217,11 @@ def data_integrate_hal(data_path, method, loss, gamma, trial=config.trial):
             range_ave += result['range_ave'] / trial
         
         cov_db_temp[i] = result['coverage_db'][:, -1].reshape(-1) 
-        cov_temp[i] = (result['coverage']).reshape(-1)
+        cov = result['coverage']
+        if cov.ndim == 0:
+            cov_temp[i] = (result['coverage']).reshape(-1)
+        else:
+            cov_temp[i] = (((result['coverage'])[1] - (result['coverage'])[0]).reshape(-1))[-1]
 
     cov_ave = st.tmean(cov_temp)
     cov_scale = np.sqrt(st.tvar(cov_temp) / trial)
@@ -213,13 +232,14 @@ def data_integrate_hal(data_path, method, loss, gamma, trial=config.trial):
         cov_db_interval[j] = st.t.interval(alpha_rel, deg_free, loc=cov_ave_db, scale=cov_scale_db)
     
     cov_interval = st.t.interval(alpha_rel, deg_free, loc=cov_ave, scale=cov_scale)
+    covX = np.sum(coverage_all)/int(len(coverage_all))
     # save
     save_path, save_path_add = get_path(data_path=data_path, method=method, loss=loss, gamma=gamma)
     data_path = data_path.replace('alpha=0.95', 'alpha=0.95/hal')
     save_path = save_path.replace('alpha=0.95/', 'alpha=0.95/hal/')
     print(save_path)
     mkdir(data_path+save_path_add, exist_ok=True)
-    np.savez_compressed(save_path, coverage=coverage, coverage_all=coverage_all, coverage_interval=cov_interval, coverage_db=10 * np.log10(coverage_db), coverage_db_interval=(10 * np.log10(cov_db_interval)), range_ave=range_ave)
+    np.savez_compressed(save_path, coverage=covX, coverage_all=coverage_all, coverage_q=coverage, coverage_interval=cov_interval, coverage_db=10 * np.log10(coverage_db), coverage_db_interval=(10 * np.log10(cov_db_interval)), range_ave=range_ave)
 
 def data_integrate_CQR(data_path, method, loss, gamma, trial=config.trial):
     cov_temp = np.zeros(trial)
@@ -239,17 +259,21 @@ def data_integrate_CQR(data_path, method, loss, gamma, trial=config.trial):
         if i == 0:
             coverage = result['coverage'] / trial
             coverage_all = result['coverage_all'] / trial
-            coverage_db = result['coverage_db'] / trial
-            range_ave = result['range_ave'] / trial
+            coverage_db = result['box'] / trial
+            range_ave = result['range'] / trial
             
         else:
             coverage += result['coverage'] / trial        
             coverage_all += result['coverage_all'] / trial
-            coverage_db += result['coverage_db'] / trial
-            range_ave += result['range_ave'] / trial
+            coverage_db += result['box'] / trial
+            range_ave += result['range'] / trial
             
-        cov_db_temp[i] = result['coverage_db'][:, -1].reshape(-1) 
-        cov_temp[i] = (result['coverage']).reshape(-1)
+        cov_db_temp[i] = result['box'][:, -1].reshape(-1) 
+        cov = result['coverage']
+        if cov.ndim == 0:
+            cov_temp[i] = (result['coverage']).reshape(-1)
+        else:
+            cov_temp[i] = (((result['coverage'])[1] - (result['coverage'])[0]).reshape(-1))[-1]
 
     cov_ave = st.tmean(cov_temp)
     cov_scale = np.sqrt(st.tvar(cov_temp) / trial)
@@ -260,11 +284,12 @@ def data_integrate_CQR(data_path, method, loss, gamma, trial=config.trial):
         cov_db_interval[j] = st.t.interval(alpha_rel, deg_free, loc=cov_ave_db, scale=cov_scale_db)
     
     cov_interval = st.t.interval(alpha_rel, deg_free, loc=cov_ave, scale=cov_scale)
+    covX = np.sum(coverage_all)/int(len(coverage_all))
     # save
     save_path, save_path_add = get_path_CQRO(data_path=data_path, method=method, loss=loss, gamma=gamma)
     print(save_path)
     mkdir(data_path+save_path_add, exist_ok=True)
-    np.savez_compressed(save_path, coverage=coverage, coverage_all=coverage_all, coverage_interval=cov_interval, coverage_db=10 * np.log10(coverage_db), coverage_db_interval=(10 * np.log10(cov_db_interval)), range_ave=range_ave)
+    np.savez_compressed(save_path, coverage=covX, coverage_all=coverage_all, coverage_q=coverage, coverage_interval=cov_interval, coverage_db=10 * np.log10(coverage_db), coverage_db_interval=(10 * np.log10(cov_db_interval)), range_ave=range_ave)
 
 def data_integrate_CQRhi(data_path, method, loss, gamma, trial=config.trial):
     cov_temp = np.zeros(trial)
@@ -283,17 +308,21 @@ def data_integrate_CQRhi(data_path, method, loss, gamma, trial=config.trial):
         if i == 0:
             coverage = result['coverage'] / trial
             coverage_all = result['coverage_all'] / trial
-            coverage_db = result['coverage_db'] / trial
-            range_ave = result['range_ave'] / trial
+            coverage_db = result['box'] / trial
+            range_ave = result['range'] / trial
             
         else:
             coverage += result['coverage'] / trial        
             coverage_all += result['coverage_all'] / trial
-            coverage_db += result['coverage_db'] / trial
-            range_ave += result['range_ave'] / trial
+            coverage_db += result['box'] / trial
+            range_ave += result['range'] / trial
             
-        cov_db_temp[i] = result['coverage_db'][:, -1].reshape(-1) 
-        cov_temp[i] = (result['coverage']).reshape(-1)
+        cov_db_temp[i] = result['box'][:, -1].reshape(-1) 
+        cov = result['coverage']
+        if cov.ndim == 0:
+            cov_temp[i] = (result['coverage']).reshape(-1)
+        else:
+            cov_temp[i] = (((result['coverage'])[1] - (result['coverage'])[0]).reshape(-1))[-1]
 
     cov_ave = st.tmean(cov_temp)
     cov_scale = np.sqrt(st.tvar(cov_temp) / trial)
@@ -304,6 +333,7 @@ def data_integrate_CQRhi(data_path, method, loss, gamma, trial=config.trial):
         cov_db_interval[j] = st.t.interval(alpha_rel, deg_free, loc=cov_ave_db, scale=cov_scale_db)
     
     cov_interval = st.t.interval(alpha_rel, deg_free, loc=cov_ave, scale=cov_scale)
+    covX = np.sum(coverage_all)/int(len(coverage_all))
     # save
 
     save_path, save_path_add = get_path_CQRO(data_path=data_path, method=method, loss=loss, gamma=gamma)
@@ -311,7 +341,7 @@ def data_integrate_CQRhi(data_path, method, loss, gamma, trial=config.trial):
     save_path = save_path.replace('alpha=0.95/', 'alpha=0.95/hi/')
     print(save_path)
     mkdir(data_path+save_path_add, exist_ok=True)
-    np.savez_compressed(save_path, coverage=coverage, coverage_all=coverage_all, coverage_interval=cov_interval, coverage_db=10 * np.log10(coverage_db), coverage_db_interval=(10 * np.log10(cov_db_interval)), range_ave=range_ave)
+    np.savez_compressed(save_path, coverage=covX, coverage_all=coverage_all, coverage_q=coverage, coverage_interval=cov_interval, coverage_db=10 * np.log10(coverage_db), coverage_db_interval=(10 * np.log10(cov_db_interval)), range_ave=range_ave)
 
 def data_integrate_CQRlo(data_path, method, loss, gamma, trial=config.trial):
     cov_temp = np.zeros(trial)
@@ -330,17 +360,21 @@ def data_integrate_CQRlo(data_path, method, loss, gamma, trial=config.trial):
         if i == 0:
             coverage = result['coverage'] / trial
             coverage_all = result['coverage_all'] / trial
-            coverage_db = result['coverage_db'] / trial
-            range_ave = result['range_ave'] / trial
+            coverage_db = result['box'] / trial
+            range_ave = result['range'] / trial
             
         else:
             coverage += result['coverage'] / trial        
             coverage_all += result['coverage_all'] / trial
-            coverage_db += result['coverage_db'] / trial
-            range_ave += result['range_ave'] / trial
+            coverage_db += result['box'] / trial
+            range_ave += result['range'] / trial
             
-        cov_db_temp[i] = result['coverage_db'][:, -1].reshape(-1) 
-        cov_temp[i] = (result['coverage']).reshape(-1)
+        cov_db_temp[i] = result['box'][:, -1].reshape(-1) 
+        cov = result['coverage']
+        if cov.ndim == 0:
+            cov_temp[i] = (result['coverage']).reshape(-1)
+        else:
+            cov_temp[i] = (((result['coverage'])[1] - (result['coverage'])[0]).reshape(-1))[-1]
 
     cov_ave = st.tmean(cov_temp)
     cov_scale = np.sqrt(st.tvar(cov_temp) / trial)
@@ -351,13 +385,14 @@ def data_integrate_CQRlo(data_path, method, loss, gamma, trial=config.trial):
         cov_db_interval[j] = st.t.interval(alpha_rel, deg_free, loc=cov_ave_db, scale=cov_scale_db)
     
     cov_interval = st.t.interval(alpha_rel, deg_free, loc=cov_ave, scale=cov_scale)
+    covX = np.sum(coverage_all)/int(len(coverage_all))
     # save
     save_path, save_path_add = get_path_CQRO(data_path=data_path, method=method, loss=loss, gamma=gamma)
     data_path = data_path.replace('alpha=0.95', 'alpha=0.95/lo')
     save_path = save_path.replace('alpha=0.95/', 'alpha=0.95/lo/')
     print(save_path)
     mkdir(data_path+save_path_add, exist_ok=True)
-    np.savez_compressed(save_path, coverage=coverage, coverage_all=coverage_all, coverage_interval=cov_interval, coverage_db=10 * np.log10(coverage_db), coverage_db_interval=(10 * np.log10(cov_db_interval)), range_ave=range_ave)
+    np.savez_compressed(save_path, coverage=covX, coverage_all=coverage_all, coverage_q=coverage, coverage_interval=cov_interval, coverage_db=10 * np.log10(coverage_db), coverage_db_interval=(10 * np.log10(cov_db_interval)), range_ave=range_ave)
 
 def data_integrate_CQRhal(data_path, method, loss, gamma, trial=config.trial):
     cov_temp = np.zeros(trial)
@@ -376,17 +411,21 @@ def data_integrate_CQRhal(data_path, method, loss, gamma, trial=config.trial):
         if i == 0:
             coverage = result['coverage'] / trial
             coverage_all = result['coverage_all'] / trial
-            coverage_db = result['coverage_db'] / trial
-            range_ave = result['range_ave'] / trial
+            coverage_db = result['box'] / trial
+            range_ave = result['range'] / trial
             
         else:
             coverage += result['coverage'] / trial        
             coverage_all += result['coverage_all'] / trial
-            coverage_db += result['coverage_db'] / trial
-            range_ave += result['range_ave'] / trial
+            coverage_db += result['box'] / trial
+            range_ave += result['range'] / trial
             
-        cov_db_temp[i] = result['coverage_db'][:, -1].reshape(-1) 
-        cov_temp[i] = (result['coverage']).reshape(-1)
+        cov_db_temp[i] = result['box'][:, -1].reshape(-1) 
+        cov = result['coverage']
+        if cov.ndim == 0:
+            cov_temp[i] = (result['coverage']).reshape(-1)
+        else:
+            cov_temp[i] = (((result['coverage'])[1] - (result['coverage'])[0]).reshape(-1))[-1]
 
     cov_ave = st.tmean(cov_temp)
     cov_scale = np.sqrt(st.tvar(cov_temp) / trial)
@@ -397,13 +436,14 @@ def data_integrate_CQRhal(data_path, method, loss, gamma, trial=config.trial):
         cov_db_interval[j] = st.t.interval(alpha_rel, deg_free, loc=cov_ave_db, scale=cov_scale_db)
     
     cov_interval = st.t.interval(alpha_rel, deg_free, loc=cov_ave, scale=cov_scale)
+    covX = np.sum(coverage_all)/int(len(coverage_all))
     # save
     save_path, save_path_add = get_path_CQRO(data_path=data_path, method=method, loss=loss, gamma=gamma)
     data_path = data_path.replace('alpha=0.95', 'alpha=0.95/hal')
     save_path = save_path.replace('alpha=0.95/', 'alpha=0.95/hal/')
     print(save_path)
     mkdir(data_path+save_path_add, exist_ok=True)
-    np.savez_compressed(save_path, coverage=coverage, coverage_all=coverage_all, coverage_interval=cov_interval, coverage_db=10 * np.log10(coverage_db), coverage_db_interval=(10 * np.log10(cov_db_interval)), range_ave=range_ave)
+    np.savez_compressed(save_path, coverage=covX, coverage_all=coverage_all, coverage_q=coverage, coverage_interval=cov_interval, coverage_db=10 * np.log10(coverage_db), coverage_db_interval=(10 * np.log10(cov_db_interval)), range_ave=range_ave)
 
 if __name__ == '__main__':
     for alpha_range_temp in range(config.limit):

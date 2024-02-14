@@ -13,7 +13,8 @@ import configuration.address as address
 from os import makedirs as mkdir
 import numpy as np
 
-noise_type = 'linear_expansion'
+#noise_type = 'linear_expansion'
+noise_type = 'exp_wave'
 outlier_type = 'sparse'
 outlier_rate = config.outlier_rate
 for i in range(25, config.trial):

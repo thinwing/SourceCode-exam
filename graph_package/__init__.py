@@ -39,6 +39,15 @@ from .figure_gamma_coveragelo import gamma_errorlo
 from .figure_gamma_coveragelo2 import gamma_coveragelo2
 from .figure_gamma_coveragelo2 import gamma_errorlo2
 
+from .figure_times_coveragehal import time_coveragehal
+from .figure_times_coveragehal import time_errorhal
+
+#from .figure_times_coveragehi import time_coveragehi
+#from .figure_times_coveragehi import time_errorhi
+
+#from .figure_times_coveragelo import time_coveragelo
+#from .figure_times_coveragelo import time_errorlo
+
 from .figure_gamma_coverage_online import comp_proposed_coverage as comp_proposed_coverage_gamma
 from .figure_gamma_coverage_online import comp_proposed_coverage_db as comp_proposed_coverage_gamma_db
 
