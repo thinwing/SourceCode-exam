@@ -15,17 +15,18 @@ class _graph():
     def bo_figure(self, list, alpha, trial=1):
         # batch and online
         for trial_temp in range(trial):
+        #trial_temp = 47
             data_path = self.data_path + '/alpha=' + str(alpha) + '/trial=' + str(trial_temp + 1)
             #fig(data_path=data_path, list=list)
             figX(data_path=data_path, trial = trial_temp, list=list)
 
-            #fig_range(data_path=data_path, list=list)
+        #fig_range(data_path=data_path, list=list)
 
-            #figACI(data_path=data_path, trial = trial_temp, list=list)
-            #fig_rangeACI(data_path=data_path, trial = trial_temp, list=list)
+        #figACI(data_path=data_path, trial = trial_temp, list=list)
+        #fig_rangeACI(data_path=data_path, trial = trial_temp, list=list)
 
-            #figCQR(data_path=data_path, trial = trial_temp, list=list)
-            #fig_rangeCQR(data_path=data_path, trial = trial_temp, list=list)    
+        #figCQR(data_path=data_path, trial = trial_temp, list=list)
+        #fig_rangeCQR(data_path=data_path, trial = trial_temp, list=list)    
         
     def bo_coverage(self, list):
         alpha_coverage(data_path=self.data_path, list=list)
@@ -67,6 +68,16 @@ class _graph():
         # comp_proposed_coverage_gamma_db(data_path=self.data_path, loss_list=loss_list, method_list=method)
         # comp_proposed_coverage_db_gamma(data_path=self.data_path, loss_list=loss_list, method_list=method)
     
+    def o_time_coverage(self, loss_list, alpha, method='single_kernel'):
+        #time_coveragehi(data_path=self.data_path, loss_list=loss_list, method='single_kernel', alpha=alpha)
+        #time_errorhi(data_path=self.data_path, loss_list=loss_list, method='single_kernel', alpha=alpha)
+        
+        #time_coveragelo(data_path=self.data_path, loss_list=loss_list, method='single_kernel', alpha=alpha)
+        #time_errorlo(data_path=self.data_path, loss_list=loss_list, method='single_kernel', alpha=alpha)
+
+        time_coveragehal(data_path=self.data_path, loss_list=loss_list, method='single_kernel', alpha=alpha)
+        #time_errorhal(data_path=self.data_path, loss_list=loss_list, method='single_kernel', alpha=alpha)
+    
     def outlier_coverage(self, list):
         data_path = self.data_path.replace('outlier_rate=' + str(config.outlier_rate_single), 'outlier_rate=' + str(config.outlier_rate[0]))
         out_cov(data_path=data_path, list=list)
@@ -75,6 +86,7 @@ class _graph():
     
 if __name__ == '__main__':
     gr = _graph()
+    
     gr.bo_figure(list=grp.list_graph, alpha=0.95)
 
     #gr.bo_coverage(list=grp.list_graph_coverage)    
@@ -84,5 +96,6 @@ if __name__ == '__main__':
 
     #ここフォントの問題あり    
     #gr.o_gamma_coverage(loss_list=grp.loss_list, alpha=config.alpha_range, method=grp.list_graph_online)
+    #gr.o_time_coverage(loss_list=grp.loss_list, alpha=config.alpha_range, method=grp.list_graph_online)
     
     #gr.outlier_coverage(list=grp.list_graph_coverage)
