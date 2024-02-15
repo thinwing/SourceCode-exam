@@ -75,8 +75,10 @@ class _graph():
         #time_coveragelo(data_path=self.data_path, loss_list=loss_list, method='single_kernel', alpha=alpha)
         #time_errorlo(data_path=self.data_path, loss_list=loss_list, method='single_kernel', alpha=alpha)
 
-        time_coveragehal(data_path=self.data_path, loss_list=loss_list, method='single_kernel', alpha=alpha)
+        #time_coveragehal(data_path=self.data_path, loss_list=loss_list, method='single_kernel', alpha=alpha)
+        #time_coveragehal2(data_path=self.data_path, loss_list=loss_list, method='single_kernel', alpha=alpha)
         #time_errorhal(data_path=self.data_path, loss_list=loss_list, method='single_kernel', alpha=alpha)
+        time_rangehal(data_path=self.data_path, loss_list=loss_list, method='single_kernel', alpha=alpha)
     
     def outlier_coverage(self, list):
         data_path = self.data_path.replace('outlier_rate=' + str(config.outlier_rate_single), 'outlier_rate=' + str(config.outlier_rate[0]))
@@ -87,7 +89,7 @@ class _graph():
 if __name__ == '__main__':
     gr = _graph()
     
-    gr.bo_figure(list=grp.list_graph, alpha=0.95)
+    #gr.bo_figure(list=grp.list_graph, alpha=0.95)
 
     #gr.bo_coverage(list=grp.list_graph_coverage)    
     #for index, item in enumerate(grp.loss_list):
@@ -96,6 +98,6 @@ if __name__ == '__main__':
 
     #ここフォントの問題あり    
     #gr.o_gamma_coverage(loss_list=grp.loss_list, alpha=config.alpha_range, method=grp.list_graph_online)
-    #gr.o_time_coverage(loss_list=grp.loss_list, alpha=config.alpha_range, method=grp.list_graph_online)
+    gr.o_time_coverage(loss_list=grp.loss_list, alpha=config.alpha_range, method=grp.list_graph_online)
     
     #gr.outlier_coverage(list=grp.list_graph_coverage)

@@ -40,7 +40,9 @@ from .figure_gamma_coveragelo2 import gamma_coveragelo2
 from .figure_gamma_coveragelo2 import gamma_errorlo2
 
 from .figure_times_coveragehal import time_coveragehal
+from .figure_times_coveragehal import time_coveragehal2
 from .figure_times_coveragehal import time_errorhal
+from .figure_times_coveragehal import time_rangehal
 
 #from .figure_times_coveragehi import time_coveragehi
 #from .figure_times_coveragehi import time_errorhi
