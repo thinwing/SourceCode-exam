@@ -44,11 +44,15 @@ from .figure_times_coveragehal import time_coveragehal2
 from .figure_times_coveragehal import time_errorhal
 from .figure_times_coveragehal import time_rangehal
 
-#from .figure_times_coveragehi import time_coveragehi
-#from .figure_times_coveragehi import time_errorhi
+from .figure_times_coveragehi import time_coveragehi
+from .figure_times_coveragehi import time_coveragehi2
+from .figure_times_coveragehi import time_errorhi
+from .figure_times_coveragehi import time_rangehi
 
-#from .figure_times_coveragelo import time_coveragelo
-#from .figure_times_coveragelo import time_errorlo
+from .figure_times_coveragelo import time_coveragelo
+from .figure_times_coveragelo import time_coveragelo2
+from .figure_times_coveragelo import time_errorlo
+from .figure_times_coveragelo import time_rangelo
 
 from .figure_gamma_coverage_online import comp_proposed_coverage as comp_proposed_coverage_gamma
 from .figure_gamma_coverage_online import comp_proposed_coverage_db as comp_proposed_coverage_gamma_db
