@@ -21,7 +21,7 @@ def figX(data_path, trial , list=np.array([['same_range'],['ground_truth']]),  l
     data_path_temp = data_path_temp.replace('alpha=0.95/', 'alpha=0.95/hal/')
     data = np.load(data_path_temp)
     
-    #output_test_true = data['output_true_test']
+    output_test_true = data['output_true_test']
     observation_test = data['observation_test']
     input_test = data['input_test'].reshape(-1)
     print(input_test)
@@ -55,7 +55,7 @@ def figX(data_path, trial , list=np.array([['same_range'],['ground_truth']]),  l
     ax1 = fig.add_subplot(1, 2, 1)
 
     # get the path
-    data_path_detail = 'result/text/dim=1/exp_wave/sparse/=0.03/Iter=5000/alpha=0.95/hal/trial=1/online/pinball_moreau/γ=0.5/ACI.npz'
+    data_path_detail = 'result/text/dim=1/exp_wave/sparse/=0.03/Iter=5000/alpha=0.95/hal/trial=11/online/pinball_moreau/γ=0.5/ACI.npz'
     
     # load the data
     method = np.load(data_path_detail)
@@ -175,7 +175,7 @@ def figX(data_path, trial , list=np.array([['same_range'],['ground_truth']]),  l
     list_flatten = list.flatten()
     width = int(round(len(list_flatten) / 2, 1))
     
-    data_path_detail = 'result/text/dim=1/exp_wave/sparse/=0.03/Iter=5000/alpha=0.95/hal/trial=1/online/pinball_moreau/γ=0.5/ACI.npz'
+    data_path_detail = 'result/text/dim=1/exp_wave/sparse/=0.03/Iter=5000/alpha=0.95/hal/trial=11/online/pinball_moreau/γ=0.5/ACI.npz'
     #ground_truth_path, _ = get_path(data_path=data_path, method='ground_truth')
     
     ground_truth = np.load(ground_truth_path)
