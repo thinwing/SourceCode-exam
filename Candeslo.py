@@ -64,7 +64,7 @@ for noise_type in config.noise_types:
                 #ground_result = np.load(sr_path)
                 #grd_truth = ground_result['func_est']
                 
-                learn.eval_ACI(ground_truth=grd_truth, coverage=coverage, func_est_final=func_est_final, input=input_ACI, adaptErrSeq=adaptErrSeq, rangeA=rangeA, box=box)
+                learn.eval_ACI(ground_truth=grd_truth, coverage=coverage, func_est_final=func_est_final, input=input_ACI, adaptErrSeq=adaptErrSeq, rangeA=rangeA, box=box, gamma=0.0025)
                 learn.save_ACI()
                 with open('log4.txt', 'a') as f:
                     f.write('\n' + '\t' + str(i + 1) + ' / ' + str(config.trial) + ' : ' + str(now))
