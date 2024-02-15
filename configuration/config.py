@@ -34,9 +34,8 @@ outlier_types = ('sparse',)
 #---------- type ------------#
 ## if you want to a training data, they are used.
 
-#noise_type = 'linear_expansion'
-noise_type = 'exp_wave'
-
+noise_type = 'linear_expansion'
+#noise_type = 'exp_wave'
 outlier_type = 'sparse'
 outlier_rate_single = 0.03
 
