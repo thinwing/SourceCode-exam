@@ -8,8 +8,8 @@ import optimize
 #from integrate import data_integrate_lo as integrate
 #from integrate import data_integrate_CQRlo as integrateCQR
 
-from integrate import data_integrate_lo as integrate
-from integrate2 import data_integrate_CQRlo as integrateCQR2
+from integrate import data_integrate_hal as integrate
+from integrate2 import data_integrate_CQRhal as integrateCQR2
 
 #from integrate import data_integrate_CQRhi as integrateCQR
 
@@ -25,13 +25,13 @@ import numpy as np
 for method in config.methods:
     for loss_temp in config.losses:
         for gamma in config.gamma:
-            data_path_temp = 'result/text/dim=1/linear_expansion/sparse/outlier_rate=0.03/Iter=5000/alpha=0.95'
-            integrate(data_path=data_path_temp, method=str(method), loss=loss_temp, gamma=gamma, trial=config.trial)
+            data_path_temp = 'result/text/dim=1/exp_wave/sparse/outlier_rate=0.03/Iter=5000/alpha=0.95'
+            #integrate(data_path=data_path_temp, method=str(method), loss=loss_temp, gamma=gamma, trial=config.trial)
 
 for method in config.methods:
     for loss_temp in config.losses:
         for gamma in config.gamma:
-            data_path_temp = 'result/text/dim=1/linear_expansion/sparse/outlier_rate=0.03/Iter=1666/alpha=0.95'
+            data_path_temp = 'result/text/dim=1/exp_wave/sparse/outlier_rate=0.03/Iter=1666/alpha=0.95'
             integrateCQR2(data_path=data_path_temp, method=str(method), loss=loss_temp, gamma=gamma, trial=config.trial)
 
             #これいる？

@@ -111,7 +111,7 @@ def time_coveragehal(data_path, loss_list, method='single_kernel', alpha=config.
     #ax1.set_ylabel('Actual coverage rate', fontsize=grp.font_size)
     ax1.set_ylabel('Coverage rate error', fontsize=grp.font_size)
     ax1.set_xlabel('$time$', fontsize=grp.font_size)
-    #ax1.set_xscale('log')
+    ##ax1.set_xscale('log')
     
     #ax1.set_xlim(0.1, 1000)
     ax1.set_xlim(4001, 5000)
@@ -257,8 +257,8 @@ def time_coveragehal2(data_path, loss_list, method='single_kernel', alpha=config
     #ax1.set_title('Range of r = ' + str(alpha) + ' and coverage by \u03b3', fontsize=grp.font_size)
     #ax1.set_ylabel('Actual coverage rate', fontsize=grp.font_size)
     ax1.set_ylabel('Coverage rate error', fontsize=grp.font_size)
-    ax1.set_xlabel(r'$\gamma$', fontsize=grp.font_size)
-    #ax1.set_xscale('log')
+    ax1.set_xlabel('t', fontsize=grp.font_size)
+    ##ax1.set_xscale('log')
     
     #ax1.set_xlim(0.1, 1000)
     ax1.set_xlim(1, 900)
@@ -370,8 +370,8 @@ def time_errorhal(data_path, loss_list, method='single_kernel', alpha=config.alp
 
         ax1.set_title('Error between ground truth and estimate result', fontsize=grp.font_size)
         ax1.set_ylabel('Error [dB]', fontsize=grp.font_size)
-        ax1.set_xlabel(r'$\gamma$', fontsize=grp.font_size)
-        ax1.set_xscale('log')
+        ax1.set_xlabel('t', fontsize=grp.font_size)
+        #ax1.set_xscale('log')
         #ax1.set_xticks(gamma_base)
         ax1.grid()
         ax1.legend(fontsize=grp.font_sizel)
@@ -423,11 +423,10 @@ def time_rangehal(data_path, loss_list, method='single_kernel', alpha=config.alp
 
         else:
             # data load
+            
             data_path_detail, _ = get_path(data_path=data_path_alpha, method=method, loss=item, gamma=gamma)
             data_path_detail = data_path_detail.replace('0.95/', '0.95/hal/')
-            #if gamma == 1.0:
-                #print('over')
-            #else:
+            
             method_result = np.load(data_path_detail)
             
             coverage = method_result['range_ave'][-1000:]
@@ -440,9 +439,6 @@ def time_rangehal(data_path, loss_list, method='single_kernel', alpha=config.alp
         data_path_detail, _ = get_path(data_path=data_path_alpha, method=method, loss=item, gamma=gamma)
         data_path_detail = data_path_detail.replace('0.95/', '0.95/hal/')
         print(data_path_detail)
-        #if gamma == 1.0:
-            #print('over')
-        #else:
         method_result = np.load(data_path_detail)
         coverage = method_result['range_ave'][-1000:]
         
@@ -478,8 +474,8 @@ def time_rangehal(data_path, loss_list, method='single_kernel', alpha=config.alp
 
         ax1.set_title('Range', fontsize=grp.font_size)
         ax1.set_ylabel('Range', fontsize=grp.font_size)
-        ax1.set_xlabel(r'$\gamma$', fontsize=grp.font_size)
-        ax1.set_xscale('log')
+        ax1.set_xlabel('t', fontsize=grp.font_size)
+        ##ax1.set_xscale('log')
         #ax1.set_xticks(gamma_base)
         ax1.grid()
         ax1.legend(fontsize=grp.font_sizel)
