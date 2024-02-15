@@ -25,8 +25,8 @@ outlier_rate_temp = np.arange(6) * 0.02
 outlier_rate = 0.03
 
 noise_type_all = ('normal', 'linear_expansion', 'exp_wave',)
-noise_types = ('linear_expansion',)
-#noise_types = ('exp_wave',)
+#noise_types = ('linear_expansion',)
+noise_types = ('exp_wave',)
 
 outlier_type_all = ('nothing', 'sparse', 'impulse',)
 outlier_types = ('sparse',)
@@ -34,8 +34,8 @@ outlier_types = ('sparse',)
 #---------- type ------------#
 ## if you want to a training data, they are used.
 
-noise_type = 'linear_expansion'
-#noise_type = 'exp_wave'
+#noise_type = 'linear_expansion'
+noise_type = 'exp_wave'
 outlier_type = 'sparse'
 outlier_rate_single = 0.03
 
