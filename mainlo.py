@@ -87,7 +87,7 @@ elif config.optimize_flag == 'custom':
 
                             
                         #ここ変えました
-                        for i in range(51, config.trial):
+                        for i in range(50, config.trial):
                             data_path = 'exp_data/' + 'dim=' + str(config.input_dim) + '/' + str(noise_type) + '/' + str(outlier_type) + '/outlier_rate=' + str(outlier_rate) + '/Iter=' + str(config.Iter) + '/trial=' + str(i+1) + '/lo/' 
                             observation = np.load(data_path + 'outlier.npz')
                             noise = np.load(data_path + 'noise.npz')
