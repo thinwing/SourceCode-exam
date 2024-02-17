@@ -68,6 +68,7 @@ class base_learning_hi():
         self.coverage_all = coverage(func_est=self.func_est_final, output_test=self.output_test, alpha=self.alpha, Iter=self.Iter, method=self.method)
         # print(self.coverage_all)
         self.coverage = coverage(func_est=self.func_est_final, output_test=self.output_test, alpha=self.alpha, Iter=self.Iter, method=self.method)
+        self.cov_all = np.sum(self.times)/(int(len(self.times)))
         print("-----------------------------------")
         num_div = int(len(self.coverage[0]) / 10)
         print("coverage_")
@@ -312,7 +313,7 @@ class online_learning_hi(base_learning_hi):
         data_path = data_path + '/' + str(self.method['save_name']) + '.npz'
         print(data_path)
         self.box[:,-1] = self.coverage_db.flatten()
-        np.savez_compressed(data_path, coverage=self.coverage, coverage_all=self.times, range_ave=self.range_func_est_ave, coverage_db=self.coverage_db, func_est=self.func_est_final, func_est_all=self.func_est_final, input_te = self.input_te, input_test = self.input_test, range=self.range, box = self.box)
+        np.savez_compressed(data_path, coverage=self.coverage, coverage_all=self.times, covX = self.cov_all, range_ave=self.range_func_est_ave, coverage_db=self.coverage_db, func_est=self.func_est_final, func_est_all=self.func_est_final, input_te = self.input_te, input_test = self.input_test, range=self.range, box = self.box)
 
 class base_learning_lo():
     def __init__(self, observation, noise, data, alpha, method, trial, outlier_rate):
@@ -342,6 +343,7 @@ class base_learning_lo():
         self.coverage_all = coverage(func_est=self.func_est_final, output_test=self.output_test, alpha=self.alpha, Iter=self.Iter, method=self.method)
         # print(self.coverage_all)
         self.coverage = coverage(func_est=self.func_est_final, output_test=self.output_test, alpha=self.alpha, Iter=self.Iter, method=self.method)
+        self.cov_all = np.sum(self.times)/(int(len(self.times)))
         print("-----------------------------------")
         num_div = int(len(self.coverage[0]) / 10)
         print("coverage_")
@@ -586,7 +588,7 @@ class online_learning_lo(base_learning_lo):
         data_path = data_path + '/' + str(self.method['save_name']) + '.npz'
         print(data_path)
         self.box[:,-1] = self.coverage_db.flatten()
-    np.savez_compressed(data_path, coverage=, coverage_all=self.times, covX = self.coverage, range_ave=self.range_func_est_ave, coverage_db=self.coverage_db, func_est=self.func_est_final, func_est_all=self.func_est_final, input_te = self.input_te, input_test = self.input_test, range=self.range, box = self.box)
+        np.savez_compressed(data_path, coverage=self.coverage, coverage_all=self.times, covX = self.cov_all, range_ave=self.range_func_est_ave, coverage_db=self.coverage_db, func_est=self.func_est_final, func_est_all=self.func_est_final, input_te = self.input_te, input_test = self.input_test, range=self.range, box = self.box)
 
 class base_learning_hal():
     def __init__(self, observation, noise, data, alpha, method, trial, outlier_rate):
@@ -616,6 +618,7 @@ class base_learning_hal():
         self.coverage_all = coverage(func_est=self.func_est_final, output_test=self.output_test, alpha=self.alpha, Iter=self.Iter, method=self.method)
         # print(self.coverage_all)
         self.coverage = coverage(func_est=self.func_est_final, output_test=self.output_test, alpha=self.alpha, Iter=self.Iter, method=self.method)
+        self.cov_all = np.sum(self.times)/(int(len(self.times)))
         print("-----------------------------------")
         num_div = int(len(self.coverage[0]) / 10)
         print("coverage_")
@@ -660,35 +663,6 @@ class online_learning_hal(base_learning_hal):
 
         else:
             print(self.Iter)
-            #self.input_a, self.input_b, self.input_c = np.array_split(self.input_test, 3, 0)
-            #self.input_d = np.vstack((self.input_a, self.input_b))
-            #self.input_e, self.input_f = np.array_split(self.input_c, 2, 0)
-            #self.input_g = np.vstack((self.input_d, self.input_e))
-            #self.output_a, self.output_b, self.output_c = np.array_split(self.output_test, 3, 0)
-            #self.output_d = np.vstack((self.output_a, self.output_b))
-            #self.output_e, self.output_f = np.array_split(self.output_c, 2, 0)
-            #self.output_g = np.vstack((self.output_d, self.output_e))
-            
-            #self.input_tr = self.input_g
-            #self.output_tr = self.output_g
-            #self.input_ca = self.input_g
-            #self.output_ca = self.output_g
-            #self.input_te = self.input_f
-            #self.output_te = self.output_f
-            
-            #self.input_a, self.input_b, self.input_c = np.array_split(self.input_test, 3, 0)
-            #self.input_d = np.vstack((self.input_a, self.input_b))
-            #self.input_e, self.input_f = np.array_split(self.input_c, 2, 0)
-            #self.output_a, self.output_b, self.output_c = np.array_split(self.output_test, 3, 0)
-            #self.output_d = np.vstack((self.output_a, self.output_b))
-            #self.output_e, self.output_f = np.array_split(self.output_c, 2, 0)
-            
-            #self.input_tr = self.input_d
-            #self.output_tr = self.output_d
-            #self.input_ca = self.input_e
-            #self.output_ca = self.output_e
-            #self.input_te = self.input_f
-            #self.output_te = self.output_f
             self.last_sixth1 = self.input_test[-int(len(self.input_test)*1 / 5):]
             self.last_sixth2 = self.output_test[-int(len(self.output_test)*1 / 5):]
 
@@ -700,26 +674,10 @@ class online_learning_hal(base_learning_hal):
 
             self.first_five_sixths_arrayX = self.output_true_test[:-int(len(self.output_test)*1 / 5)]
 
-            #self.permutation_indices_array1 = np.random.permutation(len(self.first_five_sixths_array1))
-
-            #self.five_sixths_array1 = self.input_test[self.permutation_indices_array1]
-            #self.five_sixths_array2 = self.output_test[self.permutation_indices_array1]
-
-            #self.split_index = int(len(self.first_five_sixths_array1) * 4/5)
-
-            #self.first_part1 = self.five_sixths_array1[:self.split_index]
-            #self.second_part1 = self.five_sixths_array1[self.split_index:]
-
-            #self.first_part2 = self.five_sixths_array2[:self.split_index]
-            #self.second_part2 = self.five_sixths_array2[self.split_index:]
-            
             self.first_part1 = self.first_five_sixths_array1[:-int(len(self.input_test)*1 / 5)]
             self.second_part1 = self.first_five_sixths_array1[-int(len(self.input_test)*1 / 5):]
             self.first_part2 = self.first_five_sixths_array2[:-int(len(self.input_test)*1 / 5)]
             self.second_part2 = self.first_five_sixths_array2[-int(len(self.input_test)*1 / 5):]
-
-            #self.first_partX = self.first_five_sixths_arrayX[:-int(len(self.input_test)*1 / 5)]
-            #elf.second_partX = self.first_five_sixths_arrayX[-int(len(self.input_test)*1 / 5):]
             
             self.input_tr = self.first_part1
             self.output_tr = self.first_part2
@@ -729,10 +687,6 @@ class online_learning_hal(base_learning_hal):
             self.output_te = self.last_sixth2
             self.Iter_tr = len(self.input_tr)
             self.Iter_te = len(self.input_te)
-            #self.Iter_ca = len(self.input_ca)
- 
-            #self.output_caX = self.second_partX
-            #self.output_teX = self.last_sixthX
 
             ol_tr = eval(self.method['method'])(input=self.first_five_sixths_array1, dict_band=self.method['dict_band'])        
             ol_tr.dict_define(self.method['variable'])
@@ -862,7 +816,7 @@ class online_learning_hal(base_learning_hal):
         data_path = data_path + '/' + str(self.method['save_name']) + '.npz'
         print(data_path)
         self.box[:,-1] = self.coverage_db.flatten()
-        np.savez_compressed(data_path, coverage=, coverage_all=self.times, covX = self.coverage, range_ave=self.range_func_est_ave, coverage_db=self.coverage_db, func_est=self.func_est_final, func_est_all=self.func_est_final, input_te = self.input_te, input_test = self.input_test, range=self.range, box = self.box)
+        np.savez_compressed(data_path, coverage=self.coverage, coverage_all=self.times, covX = self.cov_all, range_ave=self.range_func_est_ave, coverage_db=self.coverage_db, func_est=self.func_est_final, func_est_all=self.func_est_final, input_te = self.input_te, input_test = self.input_test, range=self.range, box = self.box)
 
 class base_learning():
     def __init__(self, observation, noise, data, alpha, method, trial, outlier_rate):
@@ -892,7 +846,7 @@ class base_learning():
         self.coverage_all = coverage(func_est=self.func_est_final, output_test=self.output_test, alpha=self.alpha, Iter=self.Iter, method=self.method)
         # print(self.coverage_all)
         self.coverage = coverage(func_est=self.func_est_final, output_test=self.output_test, alpha=self.alpha, Iter=self.Iter, method=self.method)
-        self.cov = np.sum(self.times)/(int(len(self.times)))
+        self.cov_all = np.sum(self.times)/(int(len(self.times)))
         print("-----------------------------------")
         num_div = int(len(self.coverage[0]) / 10)
         print("coverage_")
@@ -943,19 +897,6 @@ class online_learning(base_learning):
             # 最初の5/6をランダムに4/6と1/6に振り分ける
             self.first_five_sixths_array1 = self.input_test[:-int(len(self.input_test)*1 / 5)]
             self.first_five_sixths_array2 = self.output_test[:-int(len(self.output_test)*1 / 5)]
-
-            #self.permutation_indices_array1 = np.random.permutation(len(self.first_five_sixths_array1))
-
-            #self.five_sixths_array1 = self.input_test[self.permutation_indices_array1]
-            #self.five_sixths_array2 = self.output_test[self.permutation_indices_array1]
-
-            #self.split_index = int(len(self.first_five_sixths_array1) * 4/5)
-
-            #self.first_part1 = self.five_sixths_array1[:self.split_index]
-            #self.second_part1 = self.five_sixths_array1[self.split_index:]
-
-            #self.first_part2 = self.five_sixths_array2[:self.split_index]
-            #self.second_part2 = self.five_sixths_array2[self.split_index:]
             
             self.first_part1 = self.first_five_sixths_array1[:-int(len(self.input_test)*1 / 5)]
             self.second_part1 = self.first_five_sixths_array1[-int(len(self.input_test)*1 / 5):]
@@ -990,17 +931,6 @@ class online_learning(base_learning):
                 self.func_calib = np.zeros([len(self.alpha), 1, len(self.output_ca)])      
                 for a in range(len(self.alpha)):
                     self.func_calib[a,:,:] = np.dot(self.kernel_weight[a].T, self.calib_vector)
-                
-                #おまけ
-                #self.input_ca = self.input_ca.reshape(-1)
-                #self.func_calib[0] = self.func_calib[0].reshape(-1)
-                #self.func_calib[1] = self.func_calib[1].reshape(-1)
-                #savepath = 'beta'
-                #range_get(input_test=self.input_ca, func_est=self.func_calib, savepath=savepath)
-
-                #for i in range(self.Iter):        
-                    # Pinball Moreau
-                #キャリブレーションセットで適合性スコア計算
                  
                 self.func_low_c = self.func_calib[0].T
                 self.func_high_c = self.func_calib[1].T
@@ -1108,4 +1038,4 @@ class online_learning(base_learning):
         data_path = data_path + '/' + str(self.method['save_name']) + '.npz'
         print(data_path)
         self.box[:,-1] = self.coverage_db.flatten()
-        np.savez_compressed(data_path, coverage=, coverage_all=self.times, covX = self.coverage, range_ave=self.range_func_est_ave, coverage_db=self.coverage_db, func_est=self.func_est_final, func_est_all=self.func_est_final, input_te = self.input_te, input_test = self.input_test, range=self.range, box = self.box)
+        np.savez_compressed(data_path, coverage=self.coverage, coverage_all=self.times, covX = self.cov_all, range_ave=self.range_func_est_ave, coverage_db=self.coverage_db, func_est=self.func_est_final, func_est_all=self.func_est_final, input_te = self.input_te, input_test = self.input_test, range=self.range, box = self.box)
