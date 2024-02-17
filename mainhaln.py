@@ -78,7 +78,7 @@ elif config.optimize_flag == 'custom':
                     f.write('\n---------------------------------------------')
 
                 #for index_method, method in enumerate(config.methods):
-                    method = 'single_kernel'
+                    method = 'multi_kernel'
                     with open('log5.txt', 'a') as f:
                         f.write('\nMethod : ' + str(method))
 
@@ -107,8 +107,8 @@ elif config.optimize_flag == 'custom':
                             elif eval('address.' + str(method))['processing'] == 'online':
                                 #learn = Optimize_CQR.online_learning_lo(observation=observation, noise=noise, data=data, alpha=alpha, method=eval('address.' + str(method)), trial=i+1, outlier_rate=outlier_rate)
                                 #grd = Optimize_CQR.gtCQR(data_path=learn.data_path, observation=observation, noise=noise, data=data, alpha=alpha)
-                                learn = optimize_cqrX.online_learning_hal(observation=observation, noise=noise, data=data, alpha=alpha, method=eval('address.' + str(method)), trial=i+1, outlier_rate=outlier_rate)
-                                grd = optimize_cqrX.gtCQR(data_path=learn.data_path, observation=observation, noise=noise, data=data, alpha=alpha)
+                                learn = optimize_cqra.online_learning_hal(observation=observation, noise=noise, data=data, alpha=alpha, method=eval('address.' + str(method)), trial=i+1, outlier_rate=outlier_rate)
+                                grd = optimize_cqra.gtCQR(data_path=learn.data_path, observation=observation, noise=noise, data=data, alpha=alpha)
                                 grd_truth = grd[1]
                                 
                                 #truth_path = 'exp_data/dim=1/linear_expansion/sparse/outlier_rate=0.05/Iter=3000/trial=' + str(i+1) + '/outlier.npz'

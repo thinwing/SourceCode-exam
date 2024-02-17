@@ -30,7 +30,7 @@ def gtCQR(data_path, observation, noise, data, alpha):
     noise_x,noise_d = np.array_split(noise_c, 2, 0)
     sr, grd_truth, same_range, range_gt_ave = ground_truth(output_true_test=true_d, output_test=obse_d, noise=noise_d, alpha=alpha)
     sr2, grd_truth2, same_range2, range_gt_ave2 = ground_truth(output_true_test=data['output_true_test'], output_test=observation['output_test'], noise=noise['noise_test'], alpha=alpha)
-    data_path_temp = data_path + '/base/CQRFN'
+    data_path_temp = data_path + '/base/step=0.003/CQRFN'
     mkdir(data_path_temp, exist_ok=True)
     data_path = data_path_temp + '/' + str(address.same_range['save_name']) + '.npz'
     np.savez_compressed(data_path, func_est=sr2, range_ave=same_range2)
@@ -261,9 +261,9 @@ class online_learning_hi(base_learning_hi):
                 self.higher_t = self.func_high_t.reshape(-1, 1) + self.X_c.reshape(-1, 1)
                 if self.lower_t <= self.test_out <= self.higher_t:
                     self.times[i] = 1.0
-                    self.alphat += 0.0025*(config.alpha_range - 1)
+                    self.alphat += 0.003*(config.alpha_range - 1)
                 else:
-                    self.alphat += 0.0025*(config.alpha_range)
+                    self.alphat += 0.003*(config.alpha_range)
                 
                 self.test_in = self.test_in.reshape(-1, 1)
                 self.test_out = self.test_out.reshape(-1, 1)
@@ -307,7 +307,7 @@ class online_learning_hi(base_learning_hi):
 
 
     def save(self):
-        data_path = self.data_path + '/online/' + str(self.loss['loss']) + '/\u03b3=' + str(self.loss['gamma']) + '/CQRFN' 
+        data_path = self.data_path + '/online/' + str(self.loss['loss']) + '/\u03b3=' + str(self.loss['gamma']) + '/step=0.003/CQRFN' 
         mkdir(data_path, exist_ok=True) 
         data_path = data_path + '/' + str(self.method['save_name']) + '.npz'
         print(data_path)
@@ -535,9 +535,9 @@ class online_learning_lo(base_learning_lo):
                 self.higher_t = self.func_high_t.reshape(-1, 1) + self.X_c.reshape(-1, 1)
                 if self.lower_t <= self.test_out <= self.higher_t:
                     self.times[i] = 1.0
-                    self.alphat += 0.0025*(config.alpha_range - 1)
+                    self.alphat += 0.003*(config.alpha_range - 1)
                 else:
-                    self.alphat += 0.0025*(config.alpha_range)
+                    self.alphat += 0.003*(config.alpha_range)
                 
                 self.test_in = self.test_in.reshape(-1, 1)
                 self.test_out = self.test_out.reshape(-1, 1)
@@ -581,12 +581,12 @@ class online_learning_lo(base_learning_lo):
 
 
     def save(self):
-        data_path = self.data_path + '/online/' + str(self.loss['loss']) + '/\u03b3=' + str(self.loss['gamma']) + '/CQRFN' 
+        data_path = self.data_path + '/online/' + str(self.loss['loss']) + '/\u03b3=' + str(self.loss['gamma']) + '/step=0.003/CQRFN' 
         mkdir(data_path, exist_ok=True) 
         data_path = data_path + '/' + str(self.method['save_name']) + '.npz'
         print(data_path)
         self.box[:,-1] = self.coverage_db.flatten()
-        np.savez_compressed(data_path, coverage=self.coverage, coverage_all=self.times, range_ave=self.range_func_est_ave, coverage_db=self.coverage_db, func_est=self.func_est_final, func_est_all=self.func_est_final, input_te = self.input_te, input_test = self.input_test, range=self.range, box = self.box)
+    np.savez_compressed(data_path, coverage=, coverage_all=self.times, covX = self.coverage, range_ave=self.range_func_est_ave, coverage_db=self.coverage_db, func_est=self.func_est_final, func_est_all=self.func_est_final, input_te = self.input_te, input_test = self.input_test, range=self.range, box = self.box)
 
 class base_learning_hal():
     def __init__(self, observation, noise, data, alpha, method, trial, outlier_rate):
@@ -811,9 +811,9 @@ class online_learning_hal(base_learning_hal):
                 #self.higher_t = self.func_high_t.reshape(-1, 1)
                 if self.lower_t <= self.test_out <= self.higher_t:
                     self.times[i] = 1.0
-                    self.alphat += 0.0025*(config.alpha_range - 1)
+                    self.alphat += 0.003*(config.alpha_range - 1)
                 else:
-                    self.alphat += 0.0025*(config.alpha_range)
+                    self.alphat += 0.003*(config.alpha_range)
                 
                 self.test_in = self.test_in.reshape(-1, 1)
                 self.test_out = self.test_out.reshape(-1, 1)
@@ -857,12 +857,12 @@ class online_learning_hal(base_learning_hal):
 
 
     def save(self):
-        data_path = self.data_path + '/online/' + str(self.loss['loss']) + '/\u03b3=' + str(self.loss['gamma']) + '/CQRFN' 
+        data_path = self.data_path + '/online/' + str(self.loss['loss']) + '/\u03b3=' + str(self.loss['gamma']) + '/step=0.003/CQRFN' 
         mkdir(data_path, exist_ok=True) 
         data_path = data_path + '/' + str(self.method['save_name']) + '.npz'
         print(data_path)
         self.box[:,-1] = self.coverage_db.flatten()
-        np.savez_compressed(data_path, coverage=self.coverage, coverage_all=self.times, range_ave=self.range_func_est_ave, coverage_db=self.coverage_db, func_est=self.func_est_final, func_est_all=self.func_est_final, input_te = self.input_te, input_test = self.input_test, range=self.range, box = self.box)
+        np.savez_compressed(data_path, coverage=, coverage_all=self.times, covX = self.coverage, range_ave=self.range_func_est_ave, coverage_db=self.coverage_db, func_est=self.func_est_final, func_est_all=self.func_est_final, input_te = self.input_te, input_test = self.input_test, range=self.range, box = self.box)
 
 class base_learning():
     def __init__(self, observation, noise, data, alpha, method, trial, outlier_rate):
@@ -892,6 +892,7 @@ class base_learning():
         self.coverage_all = coverage(func_est=self.func_est_final, output_test=self.output_test, alpha=self.alpha, Iter=self.Iter, method=self.method)
         # print(self.coverage_all)
         self.coverage = coverage(func_est=self.func_est_final, output_test=self.output_test, alpha=self.alpha, Iter=self.Iter, method=self.method)
+        self.cov = np.sum(self.times)/(int(len(self.times)))
         print("-----------------------------------")
         num_div = int(len(self.coverage[0]) / 10)
         print("coverage_")
@@ -1056,9 +1057,9 @@ class online_learning(base_learning):
                 self.higher_t = self.func_high_t.reshape(-1, 1) + self.X_c.reshape(-1, 1)
                 if self.lower_t <= self.test_out <= self.higher_t:
                     self.times[i] = 1.0
-                    self.alphat += 0.0025*(config.alpha_range - 1)
+                    self.alphat += 0.003*(config.alpha_range - 1)
                 else:
-                    self.alphat += 0.0025*(config.alpha_range)
+                    self.alphat += 0.003*(config.alpha_range)
                 
                 self.test_in = self.test_in.reshape(-1, 1)
                 self.test_out = self.test_out.reshape(-1, 1)
@@ -1102,9 +1103,9 @@ class online_learning(base_learning):
 
 
     def save(self):
-        data_path = self.data_path + '/online/' + str(self.loss['loss']) + '/\u03b3=' + str(self.loss['gamma']) + '/CQRFN' 
+        data_path = self.data_path + '/online/' + str(self.loss['loss']) + '/\u03b3=' + str(self.loss['gamma']) + '/step=0.003/CQRFN' 
         mkdir(data_path, exist_ok=True) 
         data_path = data_path + '/' + str(self.method['save_name']) + '.npz'
         print(data_path)
         self.box[:,-1] = self.coverage_db.flatten()
-        np.savez_compressed(data_path, coverage=self.coverage, coverage_all=self.times, range_ave=self.range_func_est_ave, coverage_db=self.coverage_db, func_est=self.func_est_final, func_est_all=self.func_est_final, input_te = self.input_te, input_test = self.input_test, range=self.range, box = self.box)
+        np.savez_compressed(data_path, coverage=, coverage_all=self.times, covX = self.coverage, range_ave=self.range_func_est_ave, coverage_db=self.coverage_db, func_est=self.func_est_final, func_est_all=self.func_est_final, input_te = self.input_te, input_test = self.input_test, range=self.range, box = self.box)
