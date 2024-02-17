@@ -3,6 +3,7 @@ import configuration.config as config
 import configuration.address as address 
 from algorithms import *
 from os import makedirs as mkdir
+import csv
 
 def gt(data_path, observation, noise, data, alpha):
     sr, grd_truth, same_range, range_gt_ave = ground_truth(output_true_test=data['output_true_test'], output_test=observation['output_test'], noise=noise['noise_test'], alpha=alpha)
@@ -338,22 +339,37 @@ class online_learning_hal(base_learning_hal):
             print(self.func_est.shape)
             self.Iter_X = int(self.Iter * 4/5)
             self.errt = np.zeros((int(self.Iter * 1/5)))
+            self.errtX = np.zeros((int(self.Iter * 1/5)))
             t = 0
             for i in range(self.Iter_X, self.Iter):
                 if self.func_est[0,i-1,i] <= self.output_train[i] <= self.func_est[1,i-1,i]:
                     #self.errt += 1/(self.Iter - self.Iter_X + 1)
                     self.errt[t] = 1.0
                 t += 1
+
+            t = 0
+            for i in range(self.Iter_X, self.Iter):
+                if self.func_est[0,i,i] <= self.output_train[i] <= self.func_est[1,i,i]:
+                    #self.errt += 1/(self.Iter - self.Iter_X + 1)
+                    self.errtX[t] = 1.0
+                t += 1
+            
             self.kernel_weight = self.learned[1]
+            
+            self.func_check = self.func_est[0,:,:]
+            self.func_check_up = self.func_est[1,:,:]
+
             self.func_est_final = self.func_est[:, - 1, :]
             self.Iter = gd.Iter
+
+
 
     def save(self):
         data_path = self.data_path + '/online/' + str(self.loss['loss']) + '/\u03b3=' + str(self.loss['gamma']) 
         mkdir(data_path, exist_ok=True) 
         data_path = data_path + '/' + str(self.method['save_name']) + '.npz'
         print(data_path)
-        np.savez_compressed(data_path, coverage=self.coverage, coverage_all=self.coverage_all, range_ave=self.range_func_est_ave, coverage_db=self.coverage_db, func_est=self.func_est_final)
+        np.savez_compressed(data_path, coverage=self.coverage, covkari=self.errtX, coverage_all=self.coverage_all, range_ave=self.range_func_est_ave, coverage_db=self.coverage_db, func_est=self.func_est_final)
 
 # TEST
 if __name__ == '__main__':

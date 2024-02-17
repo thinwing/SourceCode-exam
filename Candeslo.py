@@ -45,7 +45,7 @@ for noise_type in config.noise_types:
                 learn = optimize_candes.ACIlearning_lo(observation=observation, noise=noise, Iter=config.Iter, alpha=alpha, trial=i+1, outlier_rate=outlier_rate)
                 grd_truth = optimize_candes.gt(data_path=learn.data_path, observation=observation, noise=noise, data=data, alpha=alpha)
                 data_path_gt = 'result/text/dim=1' + '/' + str(config.noise_type) + '/' + str(config.outlier_type) + '/=' + str(outlier_rate) + '/Iter=' + str(config.Iter) + '/alpha=' + str(config.alpha_range) + '/lo' + '/trial=' + str(i+1) + '/base/same_range.npz'
-                ACI_data = runACI3(Y=observation['output_test'], X=data['input_test'], alpha=alpha_range, gamma=0.005, tinit=4000, splitSize=0.75, data_path=data_path_gt)
+                ACI_data = runACI3(Y=observation['output_test'], X=data['input_test'], alpha=alpha_range, gamma=0.003, tinit=4000, splitSize=0.75, data_path=data_path_gt)
                 
                 coverage = ACI_data[0]
                 input_ACI = ACI_data[1]
@@ -64,7 +64,7 @@ for noise_type in config.noise_types:
                 #ground_result = np.load(sr_path)
                 #grd_truth = ground_result['func_est']
                 
-                learn.eval_ACI(ground_truth=grd_truth, coverage=coverage, func_est_final=func_est_final, input=input_ACI, adaptErrSeq=adaptErrSeq, rangeA=rangeA, box=box, gamma=0.0025)
+                learn.eval_ACI(ground_truth=grd_truth, coverage=coverage, func_est_final=func_est_final, input=input_ACI, adaptErrSeq=adaptErrSeq, rangeA=rangeA, box=box, gamma=0.003)
                 learn.save_ACI()
                 with open('log4.txt', 'a') as f:
                     f.write('\n' + '\t' + str(i + 1) + ' / ' + str(config.trial) + ' : ' + str(now))
