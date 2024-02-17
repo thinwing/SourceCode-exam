@@ -4,6 +4,7 @@ import optimize
 import Optimize_CQR
 import optimize_cqre
 import optimize_cqra
+import optimize_cqrX
 from integrate import data_integrate as integrate
 from integrate2 import data_integrate_CQRhal as integrate_CQR
 from algorithms.online.gradient_descent import online_learning as grad
