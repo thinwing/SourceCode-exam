@@ -77,8 +77,8 @@ elif config.optimize_flag == 'custom':
                     f.write('\noutlier_rate : ' + str(outlier_rate))
                     f.write('\n---------------------------------------------')
 
-                for index_method, method in enumerate(config.methods):
-                    #method = 'multi_kernel'
+                #for index_method, method in enumerate(config.methods):
+                    method = 'multi_kernel'
                     with open('log5.txt', 'a') as f:
                         f.write('\nMethod : ' + str(method))
 
@@ -88,7 +88,7 @@ elif config.optimize_flag == 'custom':
                             f.write('\n' +  str(index_alpha + 1) + ' / ' + str(len(alpha_all)) + ' : ' + str(alpha))
                             f.write('\n---------------------------------------------')
                             
-                        for i in range(25, config.trial):
+                        for i in range(config.trial):
                             data_path = 'exp_data/' + 'dim=' + str(config.input_dim) + '/' + str(noise_type) + '/' + str(outlier_type) + '/outlier_rate=' + str(outlier_rate) + '/Iter=' + str(config.Iter) + '/trial=' + str(i+1) + '/hal/' 
                             observation = np.load(data_path + 'outlier.npz')
                             noise = np.load(data_path + 'noise.npz')
