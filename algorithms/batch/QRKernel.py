@@ -33,6 +33,7 @@ class KQR():
     def pre_learning(self):
         npr.activate()
         for _, alpha_temp in enumerate(self.alpha):
+            print(alpha_temp)
             self.qr.append(self.kqr(self.input_train, self.output_train, kernel="rbfdot", kpar=self.list_R, tau=alpha_temp, C=self.regular))
 
     def predict(self, input_test):
