@@ -8,8 +8,8 @@ import optimize
 #from integrate import data_integrate_lo as integrate
 #from integrate import data_integrate_CQRlo as integrateCQR
 
-from integrate import data_integrate_hal as integrate
-from integrate2 import data_integrate_CQRhal as integrateCQR2
+from integrate import data_integrate_lo as integrate
+from integrate2 import data_integrate_CQRlo as integrateCQR2
 
 #from integrate import data_integrate_CQRhi as integrateCQR
 
