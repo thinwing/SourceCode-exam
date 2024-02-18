@@ -50,7 +50,7 @@ def data_integratehi(data_path, method, loss, gamma, trial=config.trial):
     cov_interval = st.t.interval(alpha_rel, deg_free, loc=cov_ave, scale=cov_scale)
     # save
     save_path = data_path + '/hi/online/pinball_moreau/step=0.003/ACI.npz'
-    save_path_add = '/hi/online/pinball_moreau/'
+    save_path_add = '/hi/online/pinball_moreau/step=0.003/'
     print(save_path)
     mkdir(data_path+save_path_add, exist_ok=True)
     #np.savez_compressed(save_path, coverage=coverage, coverage_all=coverage_all, coverage_interval=cov_interval, coverage_db=10 * np.log10(coverage_db), coverage_db_interval=(10 * np.log10(cov_db_interval)), range_ave=range_ave)
@@ -99,7 +99,7 @@ def data_integratelo(data_path, method, loss, gamma, trial=config.trial):
     cov_interval = st.t.interval(alpha_rel, deg_free, loc=cov_ave, scale=cov_scale)
     # save
     save_path = data_path + '/lo/online/pinball_moreau/step=0.003/ACI.npz'
-    save_path_add = '/lo/online/pinball_moreau/'
+    save_path_add = '/lo/online/pinball_moreau/step=0.003/'
     print(save_path)
     mkdir(data_path+save_path_add, exist_ok=True)
     #np.savez_compressed(save_path, coverage=coverage, coverage_all=coverage_all, coverage_interval=cov_interval, coverage_db=10 * np.log10(coverage_db), coverage_db_interval=(10 * np.log10(cov_db_interval)), range_ave=range_ave)
@@ -163,6 +163,6 @@ if __name__ == '__main__':
 
         for _, method in enumerate(config.methods):
             #data_integrate(data_path=data_path, method=method, loss=config.loss, gamma=config.gamma_default, trial=config.trial)
-            data_integratehal(data_path=data_path, method=method, loss=config.loss, gamma=config.gamma_default, trial=config.trial)
+            #data_integratehal(data_path=data_path, method=method, loss=config.loss, gamma=config.gamma_default, trial=config.trial)
             data_integratelo(data_path=data_path, method=method, loss=config.loss, gamma=config.gamma_default, trial=config.trial)
-            data_integratehi(data_path=data_path, method=method, loss=config.loss, gamma=config.gamma_default, trial=config.trial)
+            #data_integratehi(data_path=data_path, method=method, loss=config.loss, gamma=config.gamma_default, trial=config.trial)
