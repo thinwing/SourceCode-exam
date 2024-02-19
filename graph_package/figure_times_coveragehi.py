@@ -70,7 +70,7 @@ def time_coveragehi(data_path, loss_list, method='single_kernel', alpha=config.a
         ax1.plot(time, coverage , linestyle='-' , label='OQMKR', color='yellow', linewidth=grp.linewidth)
         
 # comparative ACI 
-        data_path_detail = 'result/text/dim=1/linear_expansion/sparse/=0.03/Iter=5000/alpha=0.95/hi/online/pinball_moreau/ACI.npz'
+        data_path_detail = 'result/text/dim=1/exp_wave/sparse/=0.03/Iter=5000/alpha=0.95/hi/online/pinball_moreau/step=0.003/ACI.npz'
 
         print(data_path_detail)
         method_result = np.load(data_path_detail)
@@ -78,10 +78,10 @@ def time_coveragehi(data_path, loss_list, method='single_kernel', alpha=config.a
         ave_cov = method_result['coverage'] - alpha
         
         ax1.hlines(ave_cov, 4001.0, 5000.0, linewidth=4, color='green',linestyle='dashed')
-        ax1.plot(time, coverage , linestyle='-' , label='ACI', color='green', linewidth=grp.linewidth)
-        #oposed OCQKR               
+        ax1.plot(time, coverage , linestyle='-' , label='ACI+QR', color='green', linewidth=grp.linewidth)
+        #oposed ACI+OQKR               
         # data load
-        data_path_detail = 'result/text/dim=1/linear_expansion/sparse/outlier_rate=0.03/Iter=1666/alpha=0.95/hi/online/pinball_moreau/' + '/\u03b3=' + str(gamma) + '/CQRF/single_kernel.npz'
+        data_path_detail = 'result/text/dim=1/exp_wave/sparse/outlier_rate=0.03/Iter=1666/alpha=0.95/hi/online/pinball_moreau/' + '/\u03b3=' + str(gamma) + '/step=0.003/CQRFN/single_kernel.npz'
         #'data_path_detail, _ = get_path_CQR(data_path=data_path_alpha, method=method, loss=item, gamma=gamma)'
         
         print(data_path_detail)
@@ -90,11 +90,11 @@ def time_coveragehi(data_path, loss_list, method='single_kernel', alpha=config.a
         ave_cov = method_result['coverage'] - alpha
         
         ax1.hlines(ave_cov, 4001.0, 5000.0, linewidth=4, color='blue',linestyle='dashed')
-        ax1.plot(time, coverage , linestyle='-' , label='OCQKR', color='blue', linewidth=grp.linewidth)
+        ax1.plot(time, coverage , linestyle='-' , label='ACI+OQKR', color='blue', linewidth=grp.linewidth)
         
-    # proposed OCQMKR               
+    # proposed ACI+OQMKR               
             # data load
-        data_path_detail = 'result/text/dim=1/linear_expansion/sparse/outlier_rate=0.03/Iter=1666/alpha=0.95/hi/online/pinball_moreau/' + '/\u03b3=' + str(gamma) + '/CQRF/multi_kernel.npz'
+        data_path_detail = 'result/text/dim=1/exp_wave/sparse/outlier_rate=0.03/Iter=1666/alpha=0.95/hi/online/pinball_moreau/' + '/\u03b3=' + str(gamma) + '/step=0.003/CQRFN/multi_kernel.npz'
         #'data_path_detail, _ = get_path_CQR(data_path=data_path_alpha, method=method, loss=item, gamma=gamma)'
         
         print(data_path_detail)
@@ -103,7 +103,7 @@ def time_coveragehi(data_path, loss_list, method='single_kernel', alpha=config.a
         ave_cov = method_result['coverage'] - alpha
         
         ax1.hlines(ave_cov, 4001.0, 5000.0, linewidth=4, color='orange',linestyle='dashed')
-        ax1.plot(time, coverage , linestyle='-' , label='OCQMKR', color='orange', linewidth=grp.linewidth)
+        ax1.plot(time, coverage , linestyle='-' , label='ACI+OQMKR', color='orange', linewidth=grp.linewidth)
         
     #ここまで追加パッチ
 
@@ -205,8 +205,8 @@ def time_coveragehi2(data_path, loss_list, method='single_kernel', alpha=config.
         ax1.plot(times, cov_cal , linestyle='-' , label='OQMKR', color='yellow', linewidth=grp.linewidth)
         
 # comparative ACI 
-        data_path_detail = 'result/text/dim=1/linear_expansion/sparse/=0.03/Iter=5000/alpha=0.95/hi/online/pinball_moreau/ACI.npz'
-
+        data_path_detail = 'result/text/dim=1/exp_wave/sparse/=0.03/Iter=5000/alpha=0.95/hi/online/pinball_moreau/step=0.003/ACI.npz'
+        
         print(data_path_detail)
         method_result = np.load(data_path_detail)
         coverage = (method_result['coverage_all'].reshape(-1) - alpha_all)
@@ -217,10 +217,10 @@ def time_coveragehi2(data_path, loss_list, method='single_kernel', alpha=config.
             cov_cal[i] = np.sum(cov_Z)/int(len(cov_Z))
 
         ax1.hlines(ave_cov, 1.0, 900.0, linewidth=4, color='green',linestyle='dashed')
-        ax1.plot(times, cov_cal, linestyle='-' , label='ACI', color='green', linewidth=grp.linewidth)
-        #oposed OCQKR               
+        ax1.plot(times, cov_cal, linestyle='-' , label='ACI+QR', color='green', linewidth=grp.linewidth)
+        #oposed ACI+OQKR               
         # data load
-        data_path_detail = 'result/text/dim=1/linear_expansion/sparse/outlier_rate=0.03/Iter=1666/alpha=0.95/hi/online/pinball_moreau/' + '/\u03b3=' + str(gamma) + '/CQRF/single_kernel.npz'
+        data_path_detail = 'result/text/dim=1/exp_wave/sparse/outlier_rate=0.03/Iter=1666/alpha=0.95/hi/online/pinball_moreau/' + '/\u03b3=' + str(gamma) + '/step=0.003/CQRFN/single_kernel.npz'
         #'data_path_detail, _ = get_path_CQR(data_path=data_path_alpha, method=method, loss=item, gamma=gamma)'
         
         print(data_path_detail)
@@ -233,11 +233,11 @@ def time_coveragehi2(data_path, loss_list, method='single_kernel', alpha=config.
             cov_cal[i] = np.sum(cov_Z)/int(len(cov_Z))
 
         ax1.hlines(ave_cov, 1.0, 900.0, linewidth=4, color='blue',linestyle='dashed')
-        ax1.plot(times, cov_cal , linestyle='-' , label='OCQKR', color='blue', linewidth=grp.linewidth)
+        ax1.plot(times, cov_cal , linestyle='-' , label='ACI+OQKR', color='blue', linewidth=grp.linewidth)
         
-    # proposed OCQMKR               
+    # proposed ACI+OQMKR               
             # data load
-        data_path_detail = 'result/text/dim=1/linear_expansion/sparse/outlier_rate=0.03/Iter=1666/alpha=0.95/hi/online/pinball_moreau/' + '/\u03b3=' + str(gamma) + '/CQRF/multi_kernel.npz'
+        data_path_detail = 'result/text/dim=1/exp_wave/sparse/outlier_rate=0.03/Iter=1666/alpha=0.95/hi/online/pinball_moreau/' + '/\u03b3=' + str(gamma) + '/step=0.003/CQRFN/multi_kernel.npz'
         #'data_path_detail, _ = get_path_CQR(data_path=data_path_alpha, method=method, loss=item, gamma=gamma)'
         
         print(data_path_detail)
@@ -250,7 +250,7 @@ def time_coveragehi2(data_path, loss_list, method='single_kernel', alpha=config.
             cov_cal[i] = np.sum(cov_Z)/int(len(cov_Z))
 
         ax1.hlines(ave_cov, 1.0, 900.0, linewidth=4, color='orange',linestyle='dashed')
-        ax1.plot(times, cov_cal , linestyle='-' , label='OCQMKR', color='orange', linewidth=grp.linewidth)
+        ax1.plot(times, cov_cal , linestyle='-' , label='ACI+OQMKR', color='orange', linewidth=grp.linewidth)
         
     #ここまで追加パッチ
 
@@ -326,7 +326,7 @@ def time_errorhi(data_path, loss_list, method='single_kernel', alpha=config.alph
                 
                 ax1.plot(time, coverage, linestyle='-' , label='OQKR', color=eval('grp.' + str(item))['color'][0], linewidth=grp.linewidth)
 #ここから追加パッチ
-# proposed OCQMKR
+# proposed ACI+OQMKR
             # data load
             method = 'multi_kernel'
             data_path_detail, _ = get_path(data_path=data_path_alpha, method=method, loss=item, gamma=gamma)
@@ -344,29 +344,29 @@ def time_errorhi(data_path, loss_list, method='single_kernel', alpha=config.alph
 
 # comparative ACI
             # data load
-            data_path_detail = 'result/text/dim=1/linear_expansion/sparse/=0.03/Iter=5000/alpha=0.95/hi//online/pinball_moreau/ACI.npz'
+            data_path_detail = 'result/text/dim=1/exp_wave/sparse/=0.03/Iter=5000/alpha=0.95/hi//online/pinball_moreau/step=0.003/ACI.npz'
             
             method_result = np.load(data_path_detail)
             coverage = method_result['coverage_db'][i,-1000:]
                 
-            ax1.plot(time, coverage, linestyle='-' , label='ACI', color='green', linewidth=grp.linewidth)
+            ax1.plot(time, coverage, linestyle='-' , label='ACI+QR', color='green', linewidth=grp.linewidth)
         #ここまで追加パッチ
-# proposed OCQKR
+# proposed ACI+OQKR
                 # data load
-            data_path_detail = 'result/text/dim=1/linear_expansion/sparse/outlier_rate=0.03/Iter=1666/alpha=0.95/hi/online/pinball_moreau/' + '/\u03b3=' + str(gamma) + '/CQRF/single_kernel.npz'
+            data_path_detail = 'result/text/dim=1/exp_wave/sparse/outlier_rate=0.03/Iter=1666/alpha=0.95/hi/online/pinball_moreau/' + '/\u03b3=' + str(gamma) + '/step=0.003/CQRFN/single_kernel.npz'
                 
             method_result = np.load(data_path_detail)
             coverage = method_result['coverage_db'][i,-1000:]
                 
-            ax1.plot(time, coverage, linestyle='-' , label='OCQKR', color='blue', linewidth=grp.linewidth)
-# proposed OCQKR
+            ax1.plot(time, coverage, linestyle='-' , label='ACI+OQKR', color='blue', linewidth=grp.linewidth)
+# proposed ACI+OQKR
             # data load
-            data_path_detail = 'result/text/dim=1/linear_expansion/sparse/outlier_rate=0.03/Iter=1666/alpha=0.95/hi/online/pinball_moreau/' + '/\u03b3=' + str(gamma) + '/CQRF/multi_kernel.npz'
+            data_path_detail = 'result/text/dim=1/exp_wave/sparse/outlier_rate=0.03/Iter=1666/alpha=0.95/hi/online/pinball_moreau/' + '/\u03b3=' + str(gamma) + '/step=0.003/CQRFN/multi_kernel.npz'
             
             method_result = np.load(data_path_detail)
             coverage = method_result['coverage_db'][i,-1000:]
                 
-            ax1.plot(time, coverage, linestyle='-' , label='OCQMKR', color='orange', linewidth=grp.linewidth)
+            ax1.plot(time, coverage, linestyle='-' , label='ACI+OQMKR', color='orange', linewidth=grp.linewidth)
 
         ax1.set_title('Error between ground truth and estimate result', fontsize=grp.font_size)
         ax1.set_ylabel('Error [dB]', fontsize=grp.font_size)
@@ -434,7 +434,7 @@ def time_rangehi(data_path, loss_list, method='single_kernel', alpha=config.alph
             print('check')
             ax1.plot(time, coverage, linestyle='-' , label='OQKR', color=eval('grp.' + str(item))['color'][0], linewidth=grp.linewidth)
 #ここから追加パッチ
-# proposed OCQMKR
+# proposed ACI+OQMKR
         # data load
         method = 'multi_kernel'
         data_path_detail, _ = get_path(data_path=data_path_alpha, method=method, loss=item, gamma=gamma)
@@ -449,29 +449,29 @@ def time_rangehi(data_path, loss_list, method='single_kernel', alpha=config.alph
 
 # comparative ACI
         # data load
-        data_path_detail = 'result/text/dim=1/linear_expansion/sparse/=0.03/Iter=5000/alpha=0.95/hi//online/pinball_moreau/ACI.npz'
+        data_path_detail = 'result/text/dim=1/exp_wave/sparse/=0.03/Iter=5000/alpha=0.95/hi//online/pinball_moreau/step=0.003/ACI.npz'
         
         method_result = np.load(data_path_detail)
         coverage = method_result['range_ave'][-1000:]
             
-        ax1.plot(time, coverage, linestyle='-' , label='ACI', color='green', linewidth=grp.linewidth)
+        ax1.plot(time, coverage, linestyle='-' , label='ACI+QR', color='green', linewidth=grp.linewidth)
     #ここまで追加パッチ
-# proposed OCQKR
+# proposed ACI+OQKR
             # data load
-        data_path_detail = 'result/text/dim=1/linear_expansion/sparse/outlier_rate=0.03/Iter=1666/alpha=0.95/hi/online/pinball_moreau/' + '/\u03b3=' + str(gamma) + '/CQRF/single_kernel.npz'
+        data_path_detail = 'result/text/dim=1/exp_wave/sparse/outlier_rate=0.03/Iter=1666/alpha=0.95/hi/online/pinball_moreau/' + '/\u03b3=' + str(gamma) + '/step=0.003/CQRFN/single_kernel.npz'
             
         method_result = np.load(data_path_detail)
         coverage = method_result['range_ave'][-1000:]
             
-        ax1.plot(time, coverage, linestyle='-' , label='OCQKR', color='blue', linewidth=grp.linewidth)
-# proposed OCQKR
+        ax1.plot(time, coverage, linestyle='-' , label='ACI+OQKR', color='blue', linewidth=grp.linewidth)
+# proposed ACI+OQKR
         # data load
-        data_path_detail = 'result/text/dim=1/linear_expansion/sparse/outlier_rate=0.03/Iter=1666/alpha=0.95/hi/online/pinball_moreau/' + '/\u03b3=' + str(gamma) + '/CQRF/multi_kernel.npz'
+        data_path_detail = 'result/text/dim=1/exp_wave/sparse/outlier_rate=0.03/Iter=1666/alpha=0.95/hi/online/pinball_moreau/' + '/\u03b3=' + str(gamma) + '/step=0.003/CQRFN/multi_kernel.npz'
         
         method_result = np.load(data_path_detail)
         coverage = method_result['range_ave'][-1000:]
             
-        ax1.plot(time, coverage, linestyle='-' , label='OCQMKR', color='orange', linewidth=grp.linewidth)
+        ax1.plot(time, coverage, linestyle='-' , label='ACI+OQMKR', color='orange', linewidth=grp.linewidth)
 
         ax1.set_title('Range', fontsize=grp.font_size)
         ax1.set_ylabel('Range', fontsize=grp.font_size)

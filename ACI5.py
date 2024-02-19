@@ -35,9 +35,11 @@ def runACI5(Y, X, alpha, gamma, tinit, splitSize, data_path):
         Ytrain = Y[trainPoints]
         XCal = X[calpoints]
         YCal = Y[calpoints]
+        print(calpoints)
         Ytrain_flat = np.array(Ytrain).flatten()
         Xtrain_flat = np.array(Xtrain).flatten()
 
+        print(t)
         XCal_t = X[:t]
 
         # 1次元に変換したYtrainとXtrainを使用してDataFrameを作成する
@@ -47,16 +49,21 @@ def runACI5(Y, X, alpha, gamma, tinit, splitSize, data_path):
         quant_up = quant_mod.fit(q=0.975)
         quant_low = quant_mod.fit(q=0.025)
         
-        lqrfitUpper = quant_up.predict(exog=dict(XCal_t))
-        lqrfitLower = quant_low.predict(exog=dict(XCal_t))
+        #lqrfitUpper = quant_up.predict(exog=dict(X=XCal_t))
+        lqrfitUpper = quant_up.predict(exog={'X': XCal_t})
+
+        lqrfitLower = quant_low.predict(exog={'X': XCal_t})
+
+        print(lqrfitUpper)
+        print(lqrfitUpper.shape)
         
         higher = lqrfitUpper[calpoints]
         lower = lqrfitLower[calpoints]
         scores = np.maximum(YCal - higher, lower - YCal)
         #qUp = np.dot(np.array([1] + list(X[t])), coef_up)
-        qUp = predUpForCal[-1]
+        qUp = lqrfitUpper[-1]
         #qLow = np.dot(np.array([1] + list(X[t])), coef_low)
-        qLow = predLowForCal[-1]
+        qLow = lqrfitLower[-1]
         newScore = max(Y[t] - qUp, qLow - Y[t])
 
         
@@ -76,9 +83,9 @@ def runACI5(Y, X, alpha, gamma, tinit, splitSize, data_path):
             coverage = coverage + adaptErrSeq[t - tinit]/1000
         
         gt_c = gt[:,:t]
-        XX = np.full([len(predLowForCal), 1], confQuantAdapt)
-        lower_all = predLowForCal.reshape(-1, 1) - XX
-        higher_all = predUpForCal.reshape(-1, 1) + XX
+        XX = np.full([len(lqrfitUpper), 1], confQuantAdapt)
+        lower_all = lqrfitLower.reshape(-1, 1) - XX
+        higher_all = lqrfitUpper.reshape(-1, 1) + XX
         range_X = higher_all -lower_all
         rangeA[t - tinit] = np.sum(range_X)/int(len(range_X))
 
@@ -90,8 +97,8 @@ def runACI5(Y, X, alpha, gamma, tinit, splitSize, data_path):
         
         print(f"Done {t} time steps")
     
-    low = np.dot(np.concatenate([np.ones((X.shape[0], 1)), X], axis=1), stats.coef(lqrfitLower))
-    high = np.dot(np.concatenate([np.ones((X.shape[0], 1)), X], axis=1), stats.coef(lqrfitUpper))
+    high = quant_up.predict(exog=dict(X=X))
+    low = quant_low.predict(exog=dict(X=X))
     XX = np.full([len(X), 1], confQuantAdapt)
     lower_n = low.reshape(-1, 1) - XX
     higher_n = high.reshape(-1, 1) + XX

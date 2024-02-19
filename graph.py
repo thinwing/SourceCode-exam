@@ -40,7 +40,7 @@ class _graph():
         #comp_proposed_range_ave(data_path=self.data_path, list=list, loss=loss, gamma=gamma)
         
     def o_gamma_coverage(self, loss_list, alpha, method='single_kernel'):
-        #gamma_coverage(data_path=self.data_path, loss_list=loss_list, method='single_kernel', alpha=alpha)
+        gamma_coverage(data_path=self.data_path, loss_list=loss_list, method='single_kernel', alpha=alpha)
         #gamma_error(data_path=self.data_path, loss_list=loss_list, method='single_kernel', alpha=alpha)
         
         #gamma_coveragehi(data_path=self.data_path, loss_list=loss_list, method='single_kernel', alpha=alpha)
@@ -52,14 +52,14 @@ class _graph():
         #gamma_coveragehal(data_path=self.data_path, loss_list=loss_list, method='single_kernel', alpha=alpha)
         #gamma_errorhal(data_path=self.data_path, loss_list=loss_list, method='single_kernel', alpha=alpha)
 
-        gamma_coveragehi2(data_path=self.data_path, loss_list=loss_list, method='single_kernel', alpha=alpha)
-        gamma_errorhi2(data_path=self.data_path, loss_list=loss_list, method='single_kernel', alpha=alpha)
+        #gamma_coveragehi2(data_path=self.data_path, loss_list=loss_list, method='single_kernel', alpha=alpha)
+        #gamma_errorhi2(data_path=self.data_path, loss_list=loss_list, method='single_kernel', alpha=alpha)
         
-        gamma_coveragelo2(data_path=self.data_path, loss_list=loss_list, method='single_kernel', alpha=alpha)
-        gamma_errorlo2(data_path=self.data_path, loss_list=loss_list, method='single_kernel', alpha=alpha)
+        #gamma_coveragelo2(data_path=self.data_path, loss_list=loss_list, method='single_kernel', alpha=alpha)
+        #gamma_errorlo2(data_path=self.data_path, loss_list=loss_list, method='single_kernel', alpha=alpha)
 
-        gamma_coveragehal2(data_path=self.data_path, loss_list=loss_list, method='single_kernel', alpha=alpha)
-        gamma_errorhal2(data_path=self.data_path, loss_list=loss_list, method='single_kernel', alpha=alpha)
+        #gamma_coveragehal2(data_path=self.data_path, loss_list=loss_list, method='single_kernel', alpha=alpha)
+        #gamma_errorhal2(data_path=self.data_path, loss_list=loss_list, method='single_kernel', alpha=alpha)
         
         #gamma_coverage3(data_path=self.data_path, loss_list=loss_list, method='single_kernel', alpha=alpha)
         #gamma_error3(data_path=self.data_path, loss_list=loss_list, method='single_kernel', alpha=alpha)
@@ -69,17 +69,17 @@ class _graph():
         # comp_proposed_coverage_db_gamma(data_path=self.data_path, loss_list=loss_list, method_list=method)
     
     def o_time_coverage(self, loss_list, alpha, method='single_kernel'):
-        #time_coveragehi2(data_path=self.data_path, loss_list=loss_list, method='single_kernel', alpha=alpha)
-        #time_rangehi(data_path=self.data_path, loss_list=loss_list, method='single_kernel', alpha=alpha)
+        time_coveragehi2(data_path=self.data_path, loss_list=loss_list, method='single_kernel', alpha=alpha)
+        time_rangehi(data_path=self.data_path, loss_list=loss_list, method='single_kernel', alpha=alpha)
         #time_errorhi(data_path=self.data_path, loss_list=loss_list, method='single_kernel', alpha=alpha)
         
-        #time_coveragelo2(data_path=self.data_path, loss_list=loss_list, method='single_kernel', alpha=alpha)
+        time_coveragelo2(data_path=self.data_path, loss_list=loss_list, method='single_kernel', alpha=alpha)
         #time_errorlo(data_path=self.data_path, loss_list=loss_list, method='single_kernel', alpha=alpha)
-        #time_rangelo(data_path=self.data_path, loss_list=loss_list, method='single_kernel', alpha=alpha)
+        time_rangelo(data_path=self.data_path, loss_list=loss_list, method='single_kernel', alpha=alpha)
 
         #time_coveragehal(data_path=self.data_path, loss_list=loss_list, method='single_kernel', alpha=alpha)
         time_coveragehal2(data_path=self.data_path, loss_list=loss_list, method='single_kernel', alpha=alpha)
-        time_errorhal(data_path=self.data_path, loss_list=loss_list, method='single_kernel', alpha=alpha)
+        #time_errorhal(data_path=self.data_path, loss_list=loss_list, method='single_kernel', alpha=alpha)
         time_rangehal(data_path=self.data_path, loss_list=loss_list, method='single_kernel', alpha=alpha)
     
     def outlier_coverage(self, list):
