@@ -16,15 +16,14 @@ def figX(data_path, trial , list=np.array([['same_range'],['ground_truth']]),  l
     # if you want to create another figure, please change trial number.
     
     # data install
-    
     data_path_temp = data_path + '/base/exp_data.npz'
     data_path_temp = data_path_temp.replace('alpha=0.95/', 'alpha=0.95/hal/')
     data = np.load(data_path_temp)
+    print(data_path_temp)
     
     output_test_true = data['output_true_test']
     observation_test = data['observation_test']
     input_test = data['input_test'].reshape(-1)
-    print(input_test)
     input_test_ord = np.argsort(input_test)
     
     input_test = input_test[input_test_ord].reshape(-1)
@@ -55,7 +54,8 @@ def figX(data_path, trial , list=np.array([['same_range'],['ground_truth']]),  l
     ax1 = fig.add_subplot(1, 2, 1)
 
     # get the path
-    data_path_detail = 'result/text/dim=1/exp_wave/sparse/=0.03/Iter=5000/alpha=0.95/hal/trial=11/online/pinball_moreau/γ=0.5/ACI.npz'
+    data_path_detail = 'result/text/dim=1/exp_wave/sparse/=0.03/Iter=5000/alpha=0.95/hal/trial=1/online/pinball_moreau/γ=0.5/step=0.003/ACI.npz'
+    #data_path_detail = 'result/text/dim=1/exp_wave/sparse/outlier_rate=0.03/Iter=5000/alpha=0.95/hal/trial=1/online/pinball_moreau/γ=0.1/single_kernel.npz'
     
     # load the data
     method = np.load(data_path_detail)
@@ -63,7 +63,7 @@ def figX(data_path, trial , list=np.array([['same_range'],['ground_truth']]),  l
     
     ax1.scatter(input_test, observation_test, s=grp.dot_size, label='observation', color='green')
     #ax.plot(input_test, output_test_true, label=r'true function $\psi$', color='black', linewidth=grp.linewidth, linestyle='dashed')
-    ax1.fill_between(input_test, method_func[0].reshape(-1), method_func[1].reshape(-1), label='OQKR', facecolor='red', alpha=0.4)
+    ax1.fill_between(input_test, method_func[0].reshape(-1), method_func[1].reshape(-1), label='ACI+QR', facecolor='red', alpha=0.4)
     # ax[index].plot(input_test, ground_truth_func[0], label='Ground truth : lower quantile', color='blue', linewidth=grp.linewidth, linestyle='dashed')
     # ax[index].plot(input_test, ground_truth_func[1], label='Ground truth : higher quantile', color='blue', linewidth=grp.linewidth, linestyle='dashed')
             
@@ -71,7 +71,7 @@ def figX(data_path, trial , list=np.array([['same_range'],['ground_truth']]),  l
     ax1.set_xlabel('$x$', fontsize=grp.font_size)
     ax1.set_ylabel('$y$', fontsize=grp.font_size)
     ax1.set_ylim(-5, 10)
-    #ax.set_xlim(0, 1)
+    ax1.set_xlim(0, 1)
     
     ax1.legend(fontsize=32)
     plt.tick_params(labelsize=32)
@@ -91,7 +91,7 @@ def figX(data_path, trial , list=np.array([['same_range'],['ground_truth']]),  l
     
 
     # get the path
-    data_path_detail = 'result/text/dim=1/exp_wave/sparse/outlier_rate=0.03/Iter=1666/alpha=0.95/hal/trial=' + str(trial + 1) + '/online/pinball_moreau' + '/\u03b3=0.1/CQRF/single_kernel.npz'
+    data_path_detail = 'result/text/dim=1/exp_wave/sparse/outlier_rate=0.03/Iter=1666/alpha=0.95/hal/trial=' + str(trial + 1) + '/online/pinball_moreau' + '/\u03b3=0.1/step=0.003/CQRFN/single_kernel.npz'
 
     # load the data
     method = np.load(data_path_detail)
@@ -99,7 +99,7 @@ def figX(data_path, trial , list=np.array([['same_range'],['ground_truth']]),  l
     
     ax2.scatter(input_test, observation_test, s=grp.dot_size, label='observation', color='green')
     #ax.plot(input_test, output_test_true, label=r'true function $\psi$', color='black', linewidth=grp.linewidth, linestyle='dashed')
-    ax2.fill_between(input_test, method_func[0].reshape(-1), method_func[1].reshape(-1), label='OCQKR', facecolor='red', alpha=0.4)
+    ax2.fill_between(input_test, method_func[0].reshape(-1), method_func[1].reshape(-1), label='ACI+OQKR', facecolor='red', alpha=0.4)
     # ax[index].plot(input_test, ground_truth_func[0], label='Ground truth : lower quantile', color='blue', linewidth=grp.linewidth, linestyle='dashed')
     # ax[index].plot(input_test, ground_truth_func[1], label='Ground truth : higher quantile', color='blue', linewidth=grp.linewidth, linestyle='dashed')
             
@@ -108,6 +108,7 @@ def figX(data_path, trial , list=np.array([['same_range'],['ground_truth']]),  l
     ax2.set_ylabel('$y$', fontsize=grp.font_size)
     
     #調整しよう
+    #ax2.set_ylim(-5, 10)
     ax2.set_ylim(-5, 10)
     ax2.set_xlim(0, 1)
     
@@ -175,7 +176,7 @@ def figX(data_path, trial , list=np.array([['same_range'],['ground_truth']]),  l
     list_flatten = list.flatten()
     width = int(round(len(list_flatten) / 2, 1))
     
-    data_path_detail = 'result/text/dim=1/exp_wave/sparse/=0.03/Iter=5000/alpha=0.95/hal/trial=11/online/pinball_moreau/γ=0.5/ACI.npz'
+    data_path_detail = 'result/text/dim=1/exp_wave/sparse/=0.03/Iter=5000/alpha=0.95/hal/trial=1/online/pinball_moreau/γ=0.5/ACI.npz'
     #ground_truth_path, _ = get_path(data_path=data_path, method='ground_truth')
     
     ground_truth = np.load(ground_truth_path)

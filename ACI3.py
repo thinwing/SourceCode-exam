@@ -50,18 +50,20 @@ def runACI3(Y, X, alpha, gamma, tinit, splitSize, data_path):
         #coef_low = stats.coef(lqrfitLower)
         #coef_up = stats.coef(lqrfitUpper)
 
-        #predLowForCal = np.dot(np.concatenate([np.ones((XCal.shape[0], 1)), XCal], axis=1), coef_low)
-        #predUpForCal = np.dot(np.concatenate([np.ones((XCal.shape[0], 1)), XCal], axis=1), coef_up)
-        predLowForCal = np.dot(np.concatenate([np.ones((X[:t].shape[0], 1)), X[:t]], axis=1), stats.coef(lqrfitLower))
-        predUpForCal = np.dot(np.concatenate([np.ones((X[:t].shape[0], 1)), X[:t]], axis=1), stats.coef(lqrfitUpper))
+        higher = np.dot(np.concatenate([np.ones((XCal.shape[0], 1)), XCal], axis=1), stats.coef(lqrfitLower))
+        lower = np.dot(np.concatenate([np.ones((XCal.shape[0], 1)), XCal], axis=1), stats.coef(lqrfitUpper))
+        
+        #predLowForCal = np.dot(np.concatenate([np.ones((X[:t].shape[0], 1)), X[:t]], axis=1), stats.coef(lqrfitLower))
+        #predUpForCal = np.dot(np.concatenate([np.ones((X[:t].shape[0], 1)), X[:t]], axis=1), stats.coef(lqrfitUpper))
         #scores = np.array([max(YCal[i] - predUpForCal[i], predLowForCal[i] - YCal[i]) for i in range(len(YCal))])
-        higher = predUpForCal[calpoints]
-        lower = predLowForCal[calpoints]
+        #higher = predUpForCal[calpoints]
+        #lower = predLowForCal[calpoints]
         scores = np.maximum(YCal - higher, lower - YCal)
-        #qUp = np.dot(np.array([1] + list(X[t])), coef_up)
-        qUp = predUpForCal[-1]
-        #qLow = np.dot(np.array([1] + list(X[t])), coef_low)
-        qLow = predLowForCal[-1]
+        
+        qUp = np.dot(np.array([1] + list(X[t])), stats.coef(lqrfitUpper))
+        #qUp = predUpForCal[-1]
+        qLow = np.dot(np.array([1] + list(X[t])), stats.coef(lqrfitLower))
+        #qLow = predLowForCal[-1]
         newScore = max(Y[t] - qUp, qLow - Y[t])
 
         
@@ -80,10 +82,10 @@ def runACI3(Y, X, alpha, gamma, tinit, splitSize, data_path):
             print(adaptErrSeq[t - tinit])
             coverage = coverage + adaptErrSeq[t - tinit]/1000
         
-        gt_c = gt[:,:t]
-        XX = np.full([len(predLowForCal), 1], confQuantAdapt)
-        lower_all = predLowForCal.reshape(-1, 1) - XX
-        higher_all = predUpForCal.reshape(-1, 1) + XX
+        gt_c = gt[:,calpoints]
+        XX = np.full([len(higher), 1], confQuantAdapt)
+        lower_all = lower.reshape(-1, 1) - XX
+        higher_all = higher.reshape(-1, 1) + XX
         range_X = higher_all -lower_all
         rangeA[t - tinit] = np.sum(range_X)/int(len(range_X))
 

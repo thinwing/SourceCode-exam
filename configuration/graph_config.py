@@ -51,7 +51,7 @@ list_graph_coverage = np.array(['single_kernel'])
 fig_size_observation_base = np.array([12, 8])
 linewidth = 3
 font_size = 36
-font_sizel = 18
+font_sizel = 14
 ticks = 36
 dot_size = 6
 

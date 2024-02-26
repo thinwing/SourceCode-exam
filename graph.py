@@ -15,7 +15,7 @@ class _graph():
     def bo_figure(self, list, alpha, trial=1):
         # batch and online
         #for trial_temp in range(trial):
-        trial_temp = 10
+        trial_temp = 0
         data_path = self.data_path + '/alpha=' + str(alpha) + '/trial=' + str(trial_temp + 1)
             #fig(data_path=data_path, list=list)
         figX(data_path=data_path, trial = trial_temp, list=list)
