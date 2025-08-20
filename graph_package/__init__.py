@@ -1,66 +1,45 @@
-from .figure_alpha_coverage import alpha_coverage
-from .figure_alpha_coverage import alpha_error
+from .figure_observationhal import fighal
+from .figure_observationhal2 import fighal2
+from .figure_observationhal3 import fighal3
 
-from .figure_coverage_online import comp_proposed_coverage
-from .figure_coverage_online import comp_proposed_coverage_both
-
-from .figure_observation import fig
-from .figure_observation import fig_range
-from .figure_observation2 import figACI
-from .figure_observation2 import fig_rangeACI
-from .figure_observation2 import figCQR
-from .figure_observation2 import fig_rangeCQR
-from .figure_observation3 import figX
-
-from .figure_range_error_online import comp_proposed_coverage_db
-from .figure_range_error_online import comp_proposed_range_ave
-
-from .figure_gamma_3 import gamma_coverage3
-from .figure_gamma_3 import gamma_error3
-
-from .figure_gamma_coverage import gamma_coverage
-from .figure_gamma_coverage import gamma_error
-
-from .figure_gamma_coveragehal import gamma_coveragehal
-from .figure_gamma_coveragehal import gamma_errorhal
-
-from .figure_gamma_coveragehal2 import gamma_coveragehal2
-from .figure_gamma_coveragehal2 import gamma_errorhal2
-
-from .figure_gamma_coveragehi import gamma_coveragehi
-from .figure_gamma_coveragehi import gamma_errorhi
-
-from .figure_gamma_coveragehi2 import gamma_coveragehi2
-from .figure_gamma_coveragehi2 import gamma_errorhi2
-
-from .figure_gamma_coveragelo import gamma_coveragelo
-from .figure_gamma_coveragelo import gamma_errorlo
-
-from .figure_gamma_coveragelo2 import gamma_coveragelo2
-from .figure_gamma_coveragelo2 import gamma_errorlo2
+from .figure_observationhal4 import fighal4
+from .figure_observationhi import fighi
+from .figure_observationlo import figlo
 
 from .figure_times_coveragehal import time_coveragehal
-from .figure_times_coveragehal import time_coveragehal2
-from .figure_times_coveragehal import time_errorhal
 from .figure_times_coveragehal import time_rangehal
 
+from .figure_times_coveragehal2 import time_coveragehal2
+from .figure_times_coveragehal2 import time_rangehal2
+
 from .figure_times_coveragehi import time_coveragehi
-from .figure_times_coveragehi import time_coveragehi2
-from .figure_times_coveragehi import time_errorhi
 from .figure_times_coveragehi import time_rangehi
 
 from .figure_times_coveragelo import time_coveragelo
-from .figure_times_coveragelo import time_coveragelo2
-from .figure_times_coveragelo import time_errorlo
 from .figure_times_coveragelo import time_rangelo
 
-from .figure_gamma_coverage_online import comp_proposed_coverage as comp_proposed_coverage_gamma
-from .figure_gamma_coverage_online import comp_proposed_coverage_db as comp_proposed_coverage_gamma_db
+from .figure3 import time_coveragehalX
+from .figure3 import time_rangeX
 
-from .figure_range_error_gamma_online import comp_proposed_coverage_db as comp_proposed_coverage_db_gamma
+from .figure4 import time_coveragehalX2
+from .figure4 import time_rangeX2
 
-from .figure_alpha_coverage_outlier import outlier_coverage as out_cov
-from .figure_alpha_coverage_outlier import outlier_error as out_err
+from .figure5 import time_coveragehalX3
+from .figure5 import time_rangeX3
 
-from .figure_range_error_gamma_online_gamma import comp_proposed_coverage_db as comp_proposed_coverage_db_gamma_online
-from .figure_gamma_coverage_online_gamma import comp_proposed_coverage as comp_proposed_coverage_gamma_online
+from .figure6 import time_coveragehalX4
+from .figure6 import time_rangeX4
+
+from .figure7 import time_coveragehalX5
+from .figure7 import time_rangeX5
+
+from .figure_8 import time_coveragehalX8
+from .figure_8 import time_rangeX8
+
+from .figure_X import time_coverageX
+
+from .figure_X2 import time_coverageX2
+
+from .figure_X3 import time_coverageX3
+
+from .figure_Xlog import time_coverageXlog

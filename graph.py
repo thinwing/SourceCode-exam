@@ -11,95 +11,39 @@ class _graph():
         self.data_path = 'result/text/dim=' + str(input_dim) + '/' + str(noise_type) + '/' + str(outlier_type) +'/outlier_rate=' + str(outlier_rate) +  '/Iter=' + str(Iter)
         print(self.data_path) 
 
-#ここ変えた
-    def bo_figure(self, list, alpha, trial=1):
+    def bo_figure(self, list, alpha, trial=config.trial):
         # batch and online
+        # batch and onlineは一ノ瀬さんの名残で，今はオンライン処理の手法のみです
         #for trial_temp in range(trial):
-        trial_temp = 0
-        data_path = self.data_path + '/alpha=' + str(alpha) + '/trial=' + str(trial_temp + 1)
-            #fig(data_path=data_path, list=list)
-        figX(data_path=data_path, trial = trial_temp, list=list)
-
-        #fig_range(data_path=data_path, list=list)
-
-        #figACI(data_path=data_path, trial = trial_temp, list=list)
-        #fig_rangeACI(data_path=data_path, trial = trial_temp, list=list)
-
-        #figCQR(data_path=data_path, trial = trial_temp, list=list)
-        #fig_rangeCQR(data_path=data_path, trial = trial_temp, list=list)    
-        
-    def bo_coverage(self, list):
-        alpha_coverage(data_path=self.data_path, list=list)
-        alpha_error(data_path=self.data_path, list=list)   
-        
-    def o_coverage(self, list, loss=grp.loss_base, gamma=eval('grp.' + str(grp.loss_base))['gamma']):
-        comp_proposed_coverage(data_path=self.data_path, list=list, loss=loss, gamma=gamma)
-        #comp_proposed_coverage_both(data_path=self.data_path, list=list, loss=loss, gamma=gamma)
-        
-        #comp_proposed_coverage_db(data_path=self.data_path, list=list, loss=loss, gamma=gamma)
-        #comp_proposed_range_ave(data_path=self.data_path, list=list, loss=loss, gamma=gamma)
-        
-    def o_gamma_coverage(self, loss_list, alpha, method='single_kernel'):
-        gamma_coverage(data_path=self.data_path, loss_list=loss_list, method='single_kernel', alpha=alpha)
-        #gamma_error(data_path=self.data_path, loss_list=loss_list, method='single_kernel', alpha=alpha)
-        
-        #gamma_coveragehi(data_path=self.data_path, loss_list=loss_list, method='single_kernel', alpha=alpha)
-        #gamma_errorhi(data_path=self.data_path, loss_list=loss_list, method='single_kernel', alpha=alpha)
-        
-        #gamma_coveragelo(data_path=self.data_path, loss_list=loss_list, method='single_kernel', alpha=alpha)
-        #gamma_errorlo(data_path=self.data_path, loss_list=loss_list, method='single_kernel', alpha=alpha)
-        
-        #gamma_coveragehal(data_path=self.data_path, loss_list=loss_list, method='single_kernel', alpha=alpha)
-        #gamma_errorhal(data_path=self.data_path, loss_list=loss_list, method='single_kernel', alpha=alpha)
-
-        #gamma_coveragehi2(data_path=self.data_path, loss_list=loss_list, method='single_kernel', alpha=alpha)
-        #gamma_errorhi2(data_path=self.data_path, loss_list=loss_list, method='single_kernel', alpha=alpha)
-        
-        #gamma_coveragelo2(data_path=self.data_path, loss_list=loss_list, method='single_kernel', alpha=alpha)
-        #gamma_errorlo2(data_path=self.data_path, loss_list=loss_list, method='single_kernel', alpha=alpha)
-
-        #gamma_coveragehal2(data_path=self.data_path, loss_list=loss_list, method='single_kernel', alpha=alpha)
-        #gamma_errorhal2(data_path=self.data_path, loss_list=loss_list, method='single_kernel', alpha=alpha)
-        
-        #gamma_coverage3(data_path=self.data_path, loss_list=loss_list, method='single_kernel', alpha=alpha)
-        #gamma_error3(data_path=self.data_path, loss_list=loss_list, method='single_kernel', alpha=alpha)
-        
-        # comp_proposed_coverage_gamma(data_path=self.data_path, loss_list=loss_list, method_list=method)
-        # comp_proposed_coverage_gamma_db(data_path=self.data_path, loss_list=loss_list, method_list=method)
-        # comp_proposed_coverage_db_gamma(data_path=self.data_path, loss_list=loss_list, method_list=method)
-    
+        # config.trialでは画像の量が多すぎる，1まいだけでいいという時は↓のコードでtrialを指定しましょう
+        trial = 0
+        data_path = self.data_path + '/alpha=' + str(alpha) + '/trial=' + str(trial + 1)
+        fighal4(data_path=data_path,trial = trial, list=list)
+        #fighi(data_path=data_path, trial = trial_temp, list=list)
+        #figlo(data_path=data_path, trial = trial_temp, list=list)
+                    
     def o_time_coverage(self, loss_list, alpha, method='single_kernel'):
-        time_coveragehi2(data_path=self.data_path, loss_list=loss_list, method='single_kernel', alpha=alpha)
-        time_rangehi(data_path=self.data_path, loss_list=loss_list, method='single_kernel', alpha=alpha)
-        #time_errorhi(data_path=self.data_path, loss_list=loss_list, method='single_kernel', alpha=alpha)
+        #time_coveragehi(data_path=self.data_path, loss_list=loss_list, method='single_kernel', alpha=alpha)
+        #time_rangehi(data_path=self.data_path, loss_list=loss_list, method='single_kernel', alpha=alpha)
         
-        time_coveragelo2(data_path=self.data_path, loss_list=loss_list, method='single_kernel', alpha=alpha)
-        #time_errorlo(data_path=self.data_path, loss_list=loss_list, method='single_kernel', alpha=alpha)
-        time_rangelo(data_path=self.data_path, loss_list=loss_list, method='single_kernel', alpha=alpha)
+        #time_coveragelo(data_path=self.data_path, loss_list=loss_list, method='single_kernel', alpha=alpha)
+        #time_rangelo(data_path=self.data_path, loss_list=loss_list, method='single_kernel', alpha=alpha)
 
-        #time_coveragehal(data_path=self.data_path, loss_list=loss_list, method='single_kernel', alpha=alpha)
-        time_coveragehal2(data_path=self.data_path, loss_list=loss_list, method='single_kernel', alpha=alpha)
-        #time_errorhal(data_path=self.data_path, loss_list=loss_list, method='single_kernel', alpha=alpha)
-        time_rangehal(data_path=self.data_path, loss_list=loss_list, method='single_kernel', alpha=alpha)
-    
-    def outlier_coverage(self, list):
-        data_path = self.data_path.replace('outlier_rate=' + str(config.outlier_rate_single), 'outlier_rate=' + str(config.outlier_rate[0]))
-        out_cov(data_path=data_path, list=list)
-        out_err(data_path=data_path, list=list)
+        #time_coveragehal2(data_path=self.data_path, loss_list=loss_list, method='single_kernel', alpha=alpha)
+        #time_rangehal2(data_path=self.data_path, loss_list=loss_list, method='single_kernel', alpha=alpha)
 
-    
+        #time_coverageX(data_path=self.data_path, loss_list=loss_list, method='multi_kernel', alpha=alpha)
+        #time_coverageX2(data_path=self.data_path, loss_list=loss_list, method='multi_kernel', alpha=alpha)
+        time_coverageX3(data_path=self.data_path, loss_list=loss_list, method='multi_kernel', alpha=alpha)
+        #time_coverageXlog(data_path=self.data_path, loss_list=loss_list, method='multi_kernel', alpha=alpha)
+        #time_coveragehalX2(data_path=self.data_path, loss_list=loss_list, method='multi_kernel', alpha=alpha)
+        #time_coveragehalX3(data_path=self.data_path, loss_list=loss_list, method='multi_kernel', alpha=alpha)
+        #time_coveragehalX4(data_path=self.data_path, loss_list=loss_list, method='multi_kernel', alpha=alpha)
+        #time_rangeX(data_path=self.data_path, loss_list=loss_list, method='multi_kernel', alpha=alpha)
+
 if __name__ == '__main__':
     gr = _graph()
     
-    #gr.bo_figure(list=grp.list_graph, alpha=0.95)
+    #gr.bo_figure(list=grp.list_graph, alpha=0.9)
 
-    #gr.bo_coverage(list=grp.list_graph_coverage)    
-    #for index, item in enumerate(grp.loss_list):
-        #gr.o_coverage(list=grp.list_graph_online, loss=item, gamma=eval('grp.' + str(item))['gamma'])
-        #print(index + 1)
-
-    #ここフォントの問題あり    
-    #gr.o_gamma_coverage(loss_list=grp.loss_list, alpha=config.alpha_range, method=grp.list_graph_online)
     gr.o_time_coverage(loss_list=grp.loss_list, alpha=config.alpha_range, method=grp.list_graph_online)
-    
-    #gr.outlier_coverage(list=grp.list_graph_coverage)

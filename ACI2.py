@@ -1,106 +1,203 @@
 import numpy as np
-import algorithms.batch.QRNeuralNetwork
+from numpy import percentile
+import rpy2.robjects as r2
+import rpy2.robjects.numpy2ri as npr
+import rpy2.robjects.packages as rpackages
+from rpy2.robjects import pandas2ri
+from algorithms import *
+pandas2ri.activate()
+import pandas as pd
 import configuration.config as config
-import tensorflow as tf
-import algorithms.evaluation.coverage
-from algorithms.batch.QuantileRandomForest import QRF
 
-def runACI(output, input, alpha, alpha_range, step, tinit, splitSize):
-    T = len(output)    
-    alpha = alpha.T
+def runACI(Y, X, alpha, gamma, tinit, splitSize, data_path):
+    T = len(Y)
+    print('alpha')
+    print(alpha)
     alphaTrajectory = np.zeros(T - tinit)
     adaptErrSeq = np.zeros(T - tinit)
-    #range = np.zeros(T - tinit)
-    alphat = alpha_range
-    coverage = 0.0
-    coverage_all = 0.0
-    
-    for t in range(tinit, T):
-        print(f"Done {t} time steps")
-        trainPoints = np.random.choice(np.arange(t - 1), size=int(splitSize * (t - 1)), replace=False)
-        calpoints = np.delete(np.arange(t - 1), trainPoints)
-        Xtrain = input[trainPoints, :]
-        Ytrain = output[trainPoints]
-        XCal = input[calpoints, :]
-        YCal = output[calpoints]
+    coverage = 0
+    alpha = 1 - alpha
+    alphat = alpha
+    rangeA = np.zeros(T - tinit)
+    box = np.zeros((3,T - tinit))
+    func_est_c_data = {}
 
-        # Fit quantile regression on the training set
+    # 多次元の場合のXのサイズ
+    d = X.shape[1]  # Xの次元数
+    if d == 1:
+        for t in range(tinit, T):
+            trainPoints = np.random.choice(np.arange(t - 1), size=int(round(splitSize * (t - 1))), replace=False)
+            calpoints = np.delete(np.arange(t - 1), trainPoints)
+            
+                    
+            Xtrain = X[trainPoints]
+            Ytrain = Y[trainPoints]
+            XCal = X[calpoints]
+            YCal = Y[calpoints]
+            Ytrain_flat = np.array(Ytrain).flatten()
+            Xtrain_flat = np.array(Xtrain).flatten()
+
+            # 1次元に変換したYtrainとXtrainを使用してDataFrameを作成する
+            df = pd.DataFrame({'Ytrain': Ytrain_flat, 'Xtrain': Xtrain_flat})
+            r_dataframe = pandas2ri.py2rpy(df)
+
+            #トレーニングセットで線形の分位点回帰
+            quantreg = rpackages.importr('quantreg')
+            stats = rpackages.importr('stats')
+            lqrfitUpper = quantreg.rq('Ytrain ~ Xtrain', data=r_dataframe, tau=1-alpha/2)
+            lqrfitLower = quantreg.rq('Ytrain ~ Xtrain', data=r_dataframe, tau=alpha/2)
+
+            #print('Yo')
+            #print(lqrfitLower)
+            #print(X[:t].shape[0])
+            #print(np.concatenate([np.ones((X[:t].shape[0], 1)), X[:t]], axis=1))
+            
+            #predLowForCal = np.dot(np.concatenate([np.ones((XCal.shape[0], 1)), XCal], axis=1), stats.coef(lqrfitLower))
+            #predUpForCal = np.dot(np.concatenate([np.ones((XCal.shape[0], 1)), XCal], axis=1), stats.coef(lqrfitUpper))
+            
+            predLowForCal = np.dot(np.concatenate([np.ones((X[:t].shape[0], 1)), X[:t]], axis=1), stats.coef(lqrfitLower))
+            predUpForCal = np.dot(np.concatenate([np.ones((X[:t].shape[0], 1)), X[:t]], axis=1), stats.coef(lqrfitUpper))
+            #print(predUpForCal)
+            scores = np.array([max(YCal[i] - predUpForCal[i], predLowForCal[i] - YCal[i]) for i in range(len(YCal))])
+            #キャリブレーションセット
+            higher = predUpForCal[calpoints]
+            lower = predLowForCal[calpoints]
+            
+            #higher = predUpForCal
+            #lower = predLowForCal
+            #適合性スコア計算
+            scores = np.maximum(YCal - higher, lower - YCal)
+            #次の時刻のデータを読み取る
+            qUp = predUpForCal[-1]
+            qLow = predLowForCal[-1]
+            newScore = max(Y[t] - qUp, qLow - Y[t])
+
+            #alpha_t更新
+            if alphat >= 1:
+                adaptErrSeq[t - tinit] = 1
+            elif alphat <= 0:
+                adaptErrSeq[t - tinit] = 0
+            else:
+                confQuantAdapt = percentile(scores, 100 * (1 - alphat))
+                adaptErrSeq[t - tinit] = int(confQuantAdapt < newScore)
+
+            alphaTrajectory[t - tinit] = alphat
+
+            alphat = alphat + gamma * (alpha - adaptErrSeq[t - tinit])
+
+            #区間幅を計算
+            print(float(1-alphat))
+            #print(confQuantAdapt)
+            XX = np.full([len(predLowForCal), 1], confQuantAdapt)
+            lower_all = predLowForCal.reshape(-1, 1) - XX
+            higher_all = predUpForCal.reshape(-1, 1) + XX
+            range_X = higher_all -lower_all
+            rangeA[t - tinit] = np.sum(range_X)/int(len(range_X))
+
+            func_est_c = np.hstack((lower_all, higher_all)).T
+            func_est_c_data[f"time_{t}"] = func_est_c
+            ACI = {'method':'Kernel', 'variable':config.coherence, 'dict_band':config.dict_band_multi, 'save_name':'multi_kernel', 'processing':'online'}
+            coverage_db = np.zeros(1)
+            #coverage_db = np.array(coverage_db)
+            box[:,int(t - tinit)] = coverage_db.flatten() 
+            
+            print(f"Done {t} time steps")
         
-        #QR = algorithms.batch.QRNeuralNetwork.QRNN(alpha=alpha, input_train=Xtrain, output_train=Ytrain)
-        #QR.__init__(alpha=alpha, input_train=Xtrain, output_train=Ytrain)
-        #QR.pre_learning()
-        #low = QR.predict(input_test=XCal)[0]
-        #high = QR.predict(input_test=XCal)[1]
-        QR = QRF(alpha=alpha, input_train=Xtrain, output_train=Ytrain)
-        QR.pre_learning()
-        QRcal = QR.predict(input_test=XCal, num_split=config.num_split, num_estimator=config.num_estimator, max_depth=config.max_depth)
-        low = QRcal[0]
-        high = QRcal[1]
-        lower = low.reshape(-1, 1)
-        higher = high.reshape(-1, 1)        
-        scores = np.maximum(YCal - higher, lower - YCal)
-        #コンフォーマル予測
-        if alphat >= 1:
-            confQuantAdapt = max(scores)
-        elif alphat <= 0:
-            confQuantAdapt = min(scores)
-        else:
-            confQuantAdapt = np.percentile(scores, alphat * 100)
-        X = np.full([len(scores), 1], confQuantAdapt)
-        higher = higher + X.reshape(-1, 1)
-        lower = lower - X.reshape(-1, 1)
-        scores = np.maximum(YCal - higher, lower - YCal)
-
-        #lqrfitUpper = model.fit(q=1 - alpa / 2)
-        #lqrfitLower = model.fit(q=alpa / 2)
-        #Up_Array=np.vstack((lqrfitUpper.params, lqrfitUpper.params))
-        #Low_Array=np.vstack((lqrfitLower.params, lqrfitLower.params))
-        #onesA = np.array(np.ones(XCal.shape[0]))
-        #ones = onesA.reshape(-1, 1)
-
-        # Compute conformity score on the calibration set
-        #predLowForCal = np.dot(np.hstack((ones, XCal)), Up_Array)
-        #predUpForCal = np.dot(np.hstack((ones, XCal)), Low_Array)
-        #scores = np.maximum(YCal - higher, lower - YCal)
-
-        low = QR.predict(input_test=[input[t]], num_split=config.num_split, num_estimator=config.num_estimator, max_depth=config.max_depth)[0]
-        high = QR.predict(input_test=[input[t]], num_split=config.num_split, num_estimator=config.num_estimator, max_depth=config.max_depth)[1]        
-        lower_n = low.reshape(-1, 1) - confQuantAdapt
-        higher_n = high.reshape(-1, 1) + confQuantAdapt
-        newScore = max(output[t] - higher_n, lower_n - output[t])
+        low = np.dot(np.concatenate([np.ones((X.shape[0], 1)), X], axis=1), stats.coef(lqrfitLower))
+        high = np.dot(np.concatenate([np.ones((X.shape[0], 1)), X], axis=1), stats.coef(lqrfitUpper))
+        XX = np.full([len(X), 1], confQuantAdapt)
+        lower_n = low.reshape(-1, 1) - XX
+        higher_n = high.reshape(-1, 1) + XX
+        func_est_final = np.hstack((lower_n, higher_n)).T
+        coverage = np.sum(adaptErrSeq)/len(adaptErrSeq)
+        coverage = 1 - coverage
+        print(coverage)
+        return coverage, X, func_est_final, adaptErrSeq, rangeA, box, func_est_c_data
     
-        if alphat >= 1:
-            adaptErrSeq[t - tinit] = 0
-        elif alphat <= 0:
-            adaptErrSeq[t - tinit] = 1
-        else:
-            confQuantAdapt = np.percentile(scores, alphat * 100)
-            adaptErrSeq[t - tinit] = int(confQuantAdapt < newScore)
+    else:
+        for t in range(tinit, T):
+            trainPoints = np.random.choice(np.arange(t - 1), size=int(round(splitSize * (t - 1))), replace=False)
+            calpoints = np.delete(np.arange(t - 1), trainPoints)
+            
+            Xtrain = X[trainPoints]
+            Ytrain = Y[trainPoints]
+            XCal = X[calpoints]
+            YCal = Y[calpoints]
+            zak = len(XCal)
+            Ytrain_flat = np.array(Ytrain).flatten()
 
-        alphaTrajectory[t - tinit] = alphat
-        
-        #range[t - tinit] = np.sum()/int(len(XCal)) + 2*confQuantAdapt
-        alphat += step * (adaptErrSeq[t - tinit] - 1 + alpha_range)
+            # Xtrainを2次元に変換 (trainPoints数, 変数数)にreshape
+            Xtrain_flat = Xtrain.reshape(Xtrain.shape[0], -1)
 
-        if t >= (T - 1000):
-            print(adaptErrSeq[t - tinit])
-            coverage_all = coverage_all + adaptErrSeq[t - tinit]/1000
-        if t >= (T - 600):
-            print(adaptErrSeq[t - tinit])
-            coverage = coverage + adaptErrSeq[t - tinit]/600
-        #covlen = (np.where((scores <= 0), 1, 0))
-        #print(t)
-        #print(covlen)
-        #Covrate = (np.sum(covlen) + int(newScore <= 0))/(t - len(trainPoints))
-    
-    low = QR.predict(input_test=input, num_split=config.num_split, num_estimator=config.num_estimator, max_depth=config.max_depth)[0]
-    high = QR.predict(input_test=input, num_split=config.num_split, num_estimator=config.num_estimator, max_depth=config.max_depth)[1]
-    XX = np.full([len(input), 1], confQuantAdapt)
-    lower_n = low.reshape(-1, 1) - XX
-    higher_n = high.reshape(-1, 1) + XX
-    func_est_final = np.hstack((lower_n, higher_n)).T
-    coverage = 1 - coverage
-    coverage_all = 1 - coverage_all
+            # 1次元に変換したYtrainとXtrainを使用してDataFrameを作成する
+            df = pd.DataFrame({'Ytrain': Ytrain_flat, **{f'Xtrain_{i}': Xtrain_flat[:, i] for i in range(Xtrain_flat.shape[1])}})
+            r_dataframe = pandas2ri.py2rpy(df)
 
-    return coverage, X, func_est_final, coverage_all
-    #return coverage, X, func_est_final, coverage_all, adaptErrSeq
+            # トレーニングセットで線形の分位点回帰
+            quantreg = rpackages.importr('quantreg')
+            stats = rpackages.importr('stats')
+            formula = 'Ytrain ~ ' + ' + '.join([f'Xtrain_{i}' for i in range(Xtrain_flat.shape[1])])
+            lqrfitUpper = quantreg.rq(formula, data=r_dataframe, tau=1-alpha/2)
+            lqrfitLower = quantreg.rq(formula, data=r_dataframe, tau=alpha/2)
+
+            # X[:t]を2次元に変換 (t時点, 変数数)にreshape
+            X_flat = X[:t].reshape(t, -1)
+            #keisansyouryaku
+            #zak = len(XCal)
+            #X_flat = XCal.reshape(zak, -1)
+            X_with_intercept = np.concatenate([np.ones((X_flat.shape[0], 1)), X_flat], axis=1)
+
+            predLowForCal = np.dot(X_with_intercept, stats.coef(lqrfitLower))
+            predUpForCal = np.dot(X_with_intercept, stats.coef(lqrfitUpper))
+
+            higher = predUpForCal[calpoints]
+            #higher = predUpForCal
+            lower = predLowForCal[calpoints]
+            #lower = predLowForCal
+            scores = np.maximum(YCal - higher, lower - YCal)
+            
+            qUp = predUpForCal[-1]
+            qLow = predLowForCal[-1]
+            newScore = max(Y[t] - qUp, qLow - Y[t])
+
+            if alphat >= 1:
+                adaptErrSeq[t - tinit] = 0
+                confQuantAdapt = np.max(scores)
+            elif alphat <= 0:
+                adaptErrSeq[t - tinit] = 1
+                confQuantAdapt = np.min(scores)
+            else:
+                confQuantAdapt = np.percentile(scores, 100 * (1 - alphat))
+                adaptErrSeq[t - tinit] = int(confQuantAdapt < newScore)
+
+            alphaTrajectory[t - tinit] = alphat
+
+            alphat = alphat + gamma * (alpha - adaptErrSeq[t - tinit])
+            
+            # 区間幅を計算
+            XX = np.full([len(predLowForCal), 1], confQuantAdapt)
+            lower_all = predLowForCal.reshape(-1, 1) - XX
+            higher_all = predUpForCal.reshape(-1, 1) + XX
+            range_X = higher_all - lower_all
+            rangeA[t - tinit] = np.sum(range_X) / len(range_X)
+
+            func_est_c = np.hstack((lower_all, higher_all)).T
+            func_est_c_data[f"time_{t}"] = func_est_c
+            
+            ACI = {'method': 'Kernel', 'variable': config.coherence, 'dict_band': config.dict_band_multi, 'save_name': 'multi_kernel', 'processing': 'online'}
+            coverage_db = np.zeros(1)
+            box[:, int(t - tinit)] = np.array(coverage_db).flatten()
+
+            print(f"Done {t} time steps")
+
+        low = np.dot(np.concatenate([np.ones((X.shape[0], 1)), X.reshape(X.shape[0], -1)], axis=1), stats.coef(lqrfitLower))
+        high = np.dot(np.concatenate([np.ones((X.shape[0], 1)), X.reshape(X.shape[0], -1)], axis=1), stats.coef(lqrfitUpper))
+        XX = np.full([len(X), 1], confQuantAdapt)
+        lower_n = low.reshape(-1, 1) - XX
+        higher_n = high.reshape(-1, 1) + XX
+        func_est_final = np.hstack((lower_n, higher_n)).T
+        coverage = np.sum(adaptErrSeq)/len(adaptErrSeq)
+
+        coverage = 1 - coverage
+        return coverage, X, func_est_final, adaptErrSeq, rangeA, box, func_est_c_data
+        #return coverage, X, func_est_final, adaptErrSeq, rangeA, box

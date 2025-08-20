@@ -51,24 +51,14 @@ list_graph_coverage = np.array(['single_kernel'])
 fig_size_observation_base = np.array([12, 8])
 linewidth = 3
 font_size = 36
-font_sizel = 14
+# font_sizel→凡例の大きさ，大きすぎるとグラフの線の上に表示されるので注意
+font_sizel = 28
 ticks = 36
 dot_size = 6
-
-
-## figure_coverage
-
 
 ## figure_alpha_coverage
 marker_size = 12
 title_coverage_db = ('range_error_alpha.png','error_low_alpha.png','error_high_alpha.png',)
-#title_outlier_coverage_db = ('range_error_outlier.png','error_low_outlier.png','error_high_outlier.png',)
 title_outlier_coverage_db = ('range_error_outlier.pdf','error_low_outlier.pdf','error_high_outlier.pdf',)
 title_db = ('Range error [dB]', 'Quantile estimation error [dB]', 'Quantile estimation error [dB]')
-#title_coverage_db_gamma = ('range_error_gamma.png','error_low_gamma.png','error_high_gamma.png',)
 title_coverage_db_gamma = ('range_error_gamma.pdf','error_low_gamma.pdf','error_high_gamma.pdf',)
-
-## figure_online
-
-
-## figure_range

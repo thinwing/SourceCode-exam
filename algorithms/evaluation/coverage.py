@@ -8,7 +8,6 @@ def cov(func_est, output_test, alpha, Iter, method):
         for i in range(len(alpha)):
             coverage_temp = np.where((func_est[i].T - output_test.T > 0), 1, 0)
             coverage[i] = np.sum(coverage_temp, axis=1) / len(coverage_temp[0])
-            #ここにfor文で繰り返しさせれば行けそうじゃない？
     else:
         for i in range(len(alpha)):
             coverage_temp = np.where((func_est[i] - output_test.reshape(-1) > 0), 1, 0)

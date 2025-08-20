@@ -1,8 +1,13 @@
 import numpy as np
+import configuration.config as config
 
 class loss_func():
     def __init__(self, x, alpha):
         self.x = x
+        # if isinstance(alpha, (int, float)):
+        #     self.alpha = alpha
+        # else:
+        #     self.alpha = alpha[1] - alpha[0]
         self.alpha = alpha
 
     def pinball(self, gamma):
@@ -19,7 +24,8 @@ class loss_func():
 
     def pinball_moreau(self, gamma):
         x = self.x / gamma
-        
+        #print(x)
+        #print(self.alpha)
         if x > self.alpha:
             result = self.alpha
         
@@ -56,13 +62,26 @@ class loss_func():
         return result
     
 def updating(output, kernel_vector, step_size, alpha, kernel_weight, loss):
-    kernel_vector = kernel_vector.reshape(-1, 1)
+    #print(kernel_weight.T.shape)
     grad_temp = (output - np.dot(kernel_weight.T, kernel_vector))
+    #print(output)
+    #print(np.dot(kernel_weight.T, kernel_vector))
+    #print(grad_temp)
     
-    ls = loss_func(x=grad_temp, alpha=alpha)
-    
+    if grad_temp.ndim == 1:
+        ls = loss_func(x=grad_temp[0], alpha=alpha)
+    else:
+        ls = loss_func(x=grad_temp[0,0], alpha=alpha)
     kernel_weight_update = step_size * eval('ls.' + loss['loss'])(loss['gamma']) * kernel_vector
+    # print(kernel_weight_update.shape)
     
-    kernel_weight_new = kernel_weight + kernel_weight_update
+    kernel_weight_new = kernel_weight + kernel_weight_update.reshape(-1,1)
     
+    kernel_weight_new = (1-config.step_size*config.smooth)*kernel_weight + kernel_weight_update.reshape(-1,1)
+        #kokoiran
+    #print(kernel_weight_update)
+    #kernel_weight_new = kernel_weight + kernel_weight_update
+    
+    #print('weight')
+    #print(kernel_weight_new)
     return kernel_weight_new

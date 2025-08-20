@@ -6,11 +6,6 @@ import configuration.config as config
 same_range = {'save_name':'same_range'}
 ground_truth = {'save_name':'ground_truth'}
 
-## Batch
-NN = {'method':'QRNN', 'save_name':'QRNeuralNetwork', 'processing':'batch'}
-QRF = {'method':'QRF', 'save_name':'QuantileRandomForest', 'processing':'batch'}
-KQR = {'method':'KQR', 'save_name':'KernelQR', 'processing':'batch'}
-
 ## Online
 single_kernel = {'method':'Kernel', 'variable':config.coherence, 'dict_band':config.dict_band_single, 'save_name':'single_kernel', 'processing':'online'}
 single_rff = {'method':'RFF', 'variable':config.num_rff, 'dict_band':config.dict_band_single, 'save_name':'single_rff', 'processing':'online'}

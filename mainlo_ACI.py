@@ -1,0 +1,60 @@
+import optimize_ACI
+import datetime
+from ACI import runACI
+
+import configuration.config as config
+
+import numpy as np
+# data 
+
+alpha_all = config.alpha_all[config.start:config.limit]
+alpha_range = config.alpha_range
+step = config.step_ACI
+
+with open('logACI_lo.txt', 'a') as f:
+    f.write('start')
+    f.write('\n---------------------------------------------')
+for noise_type in config.noise_types:
+    for outlier_type in config.outlier_types:
+        outlier_rate = config.outlier_rate
+        with open('logACI_lo.txt', 'a') as f:
+            f.write('\nlo')
+            f.write('\nnoise_type : ' + str(noise_type))
+            f.write('\noutlier_type : ' + str(outlier_type))
+            f.write('\noutlier_rate : ' + str(outlier_rate))
+            f.write('\n---------------------------------------------')
+        
+        for index_alpha, alpha in enumerate(alpha_all):
+            with open('logACI_lo.txt', 'a') as f:
+                f.write('\n---------------------------------------------')
+                f.write('\n' +  str(index_alpha + 1) + ' / ' + str(len(alpha_all)) + ' : ' + str(alpha))
+                f.write('\n---------------------------------------------')
+
+            for i in range(config.trial):
+                data_path = 'exp_data/' + 'dim=' + str(config.input_dim) + '/' + str(noise_type) + '/' + str(outlier_type) + '/outlier_rate=' + str(outlier_rate) + '/Iter=' + str(config.Iter) + '/trial=' + str(i+1) + '/lo/' 
+                observation = np.load(data_path + 'outlier.npz')
+                noise = np.load(data_path + 'noise.npz')
+                data = np.load(data_path + 'data.npz')
+
+                learn = optimize_ACI.ACIlearning_lo(observation=observation, noise=noise, Iter=config.Iter, alpha=alpha, trial=i+1, outlier_rate=outlier_rate)
+                grd_truth = optimize_ACI.gt(data_path=learn.data_path, observation=observation, noise=noise, data=data, alpha=alpha)
+                data_path_gt = 'result/text/dim=1' + '/' + str(config.noise_type) + '/' + str(config.outlier_type) + '/outlier_rate=' + str(outlier_rate) + '/Iter=' + str(config.Iter) + '/alpha=' + str(config.alpha_range) + '/lo' + '/trial=' + str(i+1) + '/base/same_range.npz'
+                tinit = int(config.Iter*4/5)
+                ACI_data = runACI(Y=observation['output_test'], X=data['input_test'], alpha=alpha_range, gamma=step, tinit=tinit, splitSize=0.75, data_path=data_path_gt)
+                coverage = ACI_data[0]
+                input_ACI = ACI_data[1]
+                func_est_final = ACI_data[2]
+                adaptErrSeq = ACI_data[3]
+                rangeA = ACI_data[4]
+                box = ACI_data[5]
+
+                now = datetime.datetime.now()
+                learn.eval_ACI(ground_truth=grd_truth, coverage=coverage, func_est_final=func_est_final, input=input_ACI, adaptErrSeq=adaptErrSeq, rangeA=rangeA, box=box, gamma=step)
+                learn.save_ACI()
+                with open('logACI_lo.txt', 'a') as f:
+                    f.write('\n' + '\t' + str(i + 1) + ' / ' + str(config.trial) + ' : ' + str(now))
+                    f.write('\n' + '\t\tCoverage rate = ' + str(coverage))
+                                
+        with open('logACI_lo.txt', 'a') as f:
+            f.write('\n---------------------------------------------')
+            f.write('END')

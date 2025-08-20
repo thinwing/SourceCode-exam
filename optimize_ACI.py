@@ -6,7 +6,6 @@ from os import makedirs as mkdir
 
 def gt(data_path, observation, noise, data, alpha):
     sr, grd_truth, same_range, range_gt_ave = ground_truth(output_true_test=data['output_true_test'], output_test=observation['output_test'], noise=noise['noise_test'], alpha=alpha)
-    #sr, grd_truth, same_range, range_gt_ave = ground_truth2(output_true_test=data['output_true_test'], output_test=observation['output_test'], noise=noise['noise_test'], alpha=alpha)
     data_path_temp = data_path + '/base'
     mkdir(data_path_temp, exist_ok=True)
     data_path = data_path_temp + '/' + str(address.same_range['save_name']) + '.npz'
@@ -21,22 +20,19 @@ def gt(data_path, observation, noise, data, alpha):
 
 class ACIlearning():
     def __init__(self, observation, noise, Iter, alpha, trial, outlier_rate):
-    #def __init__(self, observation, noise, data, alpha, method, trial, outlier_rate, observation_c, data_c):
-        # Data LOADING
         alpha_range = round(alpha[1] - alpha[0], 3)
-        #self.output_c = observation_c['output_test']
-        #self.input_c = data_c['input_test']
         
         self.alpha = alpha
         self.Iter = Iter
         
-        self.data_path_temp = 'result/text/dim=1' + '/' + str(noise['noise_type']) + '/' + str(observation['outlier_type']) + '/=' + str(outlier_rate) + '/Iter=' + str(self.Iter) + '/alpha=' + str(alpha_range) 
+        self.data_path_temp = 'result/text/dim=' + str(config.input_dim) + '/' + str(noise['noise_type']) + '/' + str(observation['outlier_type']) + '/outlier_rate=' + str(outlier_rate) + '/Iter=' + str(self.Iter) + '/alpha=' + str(alpha_range) 
         self.data_path = self.data_path_temp + '/trial=' + str(trial) + '/'
         mkdir(self.data_path, exist_ok=True)
              
-    def eval_ACI(self, ground_truth, coverage, coverage_all, func_est_final, input):
+    def eval_ACI(self, ground_truth, coverage, coverage_all, func_est_final, input, box, gamma):
         self.coverage = coverage
         self.coverage_all = coverage_all
+        self.gamma = gamma
         self.grd_truth = ground_truth
         self.func_est_final = func_est_final
         self.input = input
@@ -45,7 +41,9 @@ class ACIlearning():
         print("coverage")
         for i in range(10):
             print(self.coverage)
-        self.ACI = {'method':'Kernel', 'variable':config.coherence, 'dict_band':config.dict_band_multi, 'save_name':'multi_kernel', 'processing':'online'}
+        #self.ACIでは'processing':'online'以外の情報は使いません
+        self.ACI = {'method':'Kernel', 'variable':config.coherence, 'dict_band':config.dict_band_multi, 'save_name':'ACI', 'processing':'online'}
+        #ACIでは'gamma'の値を使わないので適当に0.5と置いています
         self.loss = {'loss':'pinball_moreau', 'gamma':0.5}
         self.range_func_est_ave, self.coverage_db = error(func_est=self.func_est_final, gt=self.grd_truth, Iter=self.Iter, method = self.ACI)
         print("-----------------------------------")
@@ -55,34 +53,34 @@ class ACIlearning():
         print(np.min(10 * np.log10(self.coverage_db[2])).reshape(1, -1))
 
     def save_ACI(self):
-        data_path = self.data_path + '/online/' + str(self.loss['loss']) + '/\u03b3=' + str(self.loss['gamma']) 
+        data_path = self.data_path + '/online/' + str(self.loss['loss']) + '/\u03b3=' + str(self.loss['gamma'])+ '/step=' + str(self.gamma) 
         mkdir(data_path, exist_ok=True) 
-        data_path = data_path + '/ACI2.npz'
-        np.savez_compressed(data_path, coverage=self.coverage, coverage_all=self.coverage_all, range_ave=self.range_func_est_ave, coverage_db=self.coverage_db, func_est=self.func_est_final, input=self.input)
+        data_path = data_path + '/ACI.npz'
+        np.savez_compressed(data_path, coverage=self.coverage, coverage_all=self.coverage_all, range_ave=self.range_func_est_ave, coverage_db=self.coverage_db, func_est=self.func_est_final, input=self.input, rangeA=self.rangeA, box = self.box)
 
 class ACIlearning_hi():
     def __init__(self, observation, noise, Iter, alpha, trial, outlier_rate):
-    #def __init__(self, observation, noise, data, alpha, method, trial, outlier_rate, observation_c, data_c):
         # Data LOADING
         alpha_range = round(alpha[1] - alpha[0], 3)
-        #self.output_c = observation_c['output_test']
-        #self.input_c = data_c['input_test']
         
         self.alpha = alpha
         self.Iter = Iter
         
-        self.data_path_temp = 'result/text/dim=1' + '/' + str(noise['noise_type']) + '/' + str(observation['outlier_type']) + '/=' + str(outlier_rate) + '/Iter=' + str(self.Iter) + '/alpha=' + str(alpha_range) 
+        self.data_path_temp = 'result/text/dim=' + str(config.input_dim) + '/' + str(noise['noise_type']) + '/' + str(observation['outlier_type']) + '/outlier_rate=' + str(outlier_rate) + '/Iter=' + str(self.Iter) + '/alpha=' + str(alpha_range) 
         self.data_path = self.data_path_temp + '/hi/trial=' + str(trial) + '/'
         mkdir(self.data_path, exist_ok=True)
              
-    def eval_ACI(self, ground_truth, coverage, func_est_final, input, adaptErrSeq, rangeA, box):
+    def eval_ACI(self, ground_truth, coverage, func_est_final, input, adaptErrSeq, rangeA, box, gamma):
         self.coverage = coverage
-        self.adaptErrSeq = adaptErrSeq
+        self.coverage_all = adaptErrSeq
         self.grd_truth = ground_truth
         self.func_est_final = func_est_final
         self.input = input
         self.rangeA = rangeA
+        #self.boxは区間幅，上限，下限のエラーを格納するものです
+        #これらのデータを纏めてグラフに出力していたころの名残であり，現在は使用していません        
         self.box = box
+        self.gamma = gamma
         self.ACI = {'method':'Kernel', 'variable':config.coherence, 'dict_band':config.dict_band_multi, 'save_name':'multi_kernel', 'processing':'online'}
         self.loss = {'loss':'pinball_moreau', 'gamma':0.5}
         self.range_func_est_ave, self.coverage_db = error(func_est=self.func_est_final, gt=self.grd_truth, Iter=self.Iter, method = self.ACI)
@@ -93,35 +91,31 @@ class ACIlearning_hi():
         print(np.min(10 * np.log10(self.coverage_db[2])).reshape(1, -1))
 
     def save_ACI(self):
-        data_path = self.data_path + '/online/' + str(self.loss['loss']) + '/\u03b3=' + str(self.loss['gamma']) 
+        data_path = self.data_path + '/online/' + str(self.loss['loss']) + '/\u03b3=' + str(self.loss['gamma'])+ '/step=' + str(self.gamma) 
         mkdir(data_path, exist_ok=True) 
-        data_path = data_path + '/ACI2.npz'
-        np.savez_compressed(data_path, coverage=self.coverage, adaptErrSeq=self.adaptErrSeq, range_ave=self.range_func_est_ave, coverage_db=self.coverage_db, func_est=self.func_est_final, input=self.input, rangeA=self.rangeA, box=self.box)
-
+        data_path = data_path + '/ACI.npz'
+        np.savez_compressed(data_path, coverage=self.coverage, coverage_all=self.coverage_all, range_ave=self.range_func_est_ave, coverage_db=self.coverage_db, func_est=self.func_est_final, input=self.input, rangeA=self.rangeA, box = self.box)
 
 class ACIlearning_lo():
     def __init__(self, observation, noise, Iter, alpha, trial, outlier_rate):
-    #def __init__(self, observation, noise, data, alpha, method, trial, outlier_rate, observation_c, data_c):
         # Data LOADING
         alpha_range = round(alpha[1] - alpha[0], 3)
-        #self.output_c = observation_c['output_test']
-        #self.input_c = data_c['input_test']
-        
         self.alpha = alpha
         self.Iter = Iter
         
-        self.data_path_temp = 'result/text/dim=1' + '/' + str(noise['noise_type']) + '/' + str(observation['outlier_type']) + '/=' + str(outlier_rate) + '/Iter=' + str(self.Iter) + '/alpha=' + str(alpha_range) 
+        self.data_path_temp = 'result/text/dim=' + str(config.input_dim) + '/' + str(noise['noise_type']) + '/' + str(observation['outlier_type']) + '/outlier_rate=' + str(outlier_rate) + '/Iter=' + str(self.Iter) + '/alpha=' + str(alpha_range) 
         self.data_path = self.data_path_temp + '/lo/trial=' + str(trial) + '/'
         mkdir(self.data_path, exist_ok=True)
              
-    def eval_ACI(self, ground_truth, coverage, func_est_final, input, adaptErrSeq, rangeA, box):
+    def eval_ACI(self, ground_truth, coverage, func_est_final, input, adaptErrSeq, rangeA, box, gamma):
         self.coverage = coverage
-        self.adaptErrSeq = adaptErrSeq
+        self.coverage_all = adaptErrSeq
         self.grd_truth = ground_truth
         self.func_est_final = func_est_final
         self.input = input
         self.rangeA = rangeA
         self.box = box
+        self.gamma = gamma
         self.ACI = {'method':'Kernel', 'variable':config.coherence, 'dict_band':config.dict_band_multi, 'save_name':'multi_kernel', 'processing':'online'}
         self.loss = {'loss':'pinball_moreau', 'gamma':0.5}
         self.range_func_est_ave, self.coverage_db = error(func_est=self.func_est_final, gt=self.grd_truth, Iter=self.Iter, method = self.ACI)
@@ -131,36 +125,32 @@ class ACIlearning_lo():
         print(np.argmin(self.coverage_db[2]).reshape(1, -1))
         print(np.min(10 * np.log10(self.coverage_db[2])).reshape(1, -1))
 
-    def save_ACI(self):
-        data_path = self.data_path + '/online/' + str(self.loss['loss']) + '/\u03b3=' + str(self.loss['gamma']) 
+    def save_ACI(self, savename):
+        data_path = self.data_path + '/online/' + str(self.loss['loss']) + '/\u03b3=' + str(self.loss['gamma'])+ '/step=' + str(self.gamma) + '/' + str(savename)
         mkdir(data_path, exist_ok=True) 
-        data_path = data_path + '/ACI2.npz'
-        np.savez_compressed(data_path, coverage=self.coverage, adaptErrSeq=self.adaptErrSeq, range_ave=self.range_func_est_ave, coverage_db=self.coverage_db, func_est=self.func_est_final, input=self.input, rangeA=self.rangeA, box=self.box)
-
+        data_path = data_path + '/ACI.npz'
+        np.savez_compressed(data_path, coverage=self.coverage, coverage_all=self.coverage_all, range_ave=self.range_func_est_ave, coverage_db=self.coverage_db, func_est=self.func_est_final, input=self.input, rangeA=self.rangeA, box = self.box)
 
 class ACIlearning_hal():
     def __init__(self, observation, noise, Iter, alpha, trial, outlier_rate):
-    #def __init__(self, observation, noise, data, alpha, method, trial, outlier_rate, observation_c, data_c):
         # Data LOADING
         alpha_range = round(alpha[1] - alpha[0], 3)
-        #self.output_c = observation_c['output_test']
-        #self.input_c = data_c['input_test']
-        
         self.alpha = alpha
         self.Iter = Iter
         
-        self.data_path_temp = 'result/text/dim=1' + '/' + str(noise['noise_type']) + '/' + str(observation['outlier_type']) + '/=' + str(outlier_rate) + '/Iter=' + str(self.Iter) + '/alpha=' + str(alpha_range) 
+        self.data_path_temp = 'result/text/dim=' + str(config.input_dim) + '/' + str(noise['noise_type']) + '/' + str(observation['outlier_type']) + '/outlier_rate=' + str(outlier_rate) + '/Iter=' + str(self.Iter) + '/alpha=' + str(alpha_range) 
         self.data_path = self.data_path_temp + '/hal/trial=' + str(trial) + '/'
         mkdir(self.data_path, exist_ok=True)
              
-    def eval_ACI(self, ground_truth, coverage, func_est_final, input, adaptErrSeq, rangeA, box):
+    def eval_ACI(self, ground_truth, coverage, func_est_final, input, adaptErrSeq, rangeA, box, gamma):
         self.coverage = coverage
-        self.adaptErrSeq = adaptErrSeq
+        self.coverage_all = adaptErrSeq
         self.grd_truth = ground_truth
         self.func_est_final = func_est_final
         self.input = input
         self.rangeA = rangeA
         self.box = box
+        self.gamma = gamma
         self.ACI = {'method':'Kernel', 'variable':config.coherence, 'dict_band':config.dict_band_multi, 'save_name':'multi_kernel', 'processing':'online'}
         self.loss = {'loss':'pinball_moreau', 'gamma':0.5}
         self.range_func_est_ave, self.coverage_db = error(func_est=self.func_est_final, gt=self.grd_truth, Iter=self.Iter, method = self.ACI)
@@ -170,8 +160,8 @@ class ACIlearning_hal():
         print(np.argmin(self.coverage_db[2]).reshape(1, -1))
         print(np.min(10 * np.log10(self.coverage_db[2])).reshape(1, -1))
 
-    def save_ACI(self):
-        data_path = self.data_path + '/online/' + str(self.loss['loss']) + '/\u03b3=' + str(self.loss['gamma']) 
+    def save_ACI_trial(self):
+        data_path = self.data_path + '/online/' + str(self.loss['loss']) + '/\u03b3=' + str(self.loss['gamma'])+ '/step=' + str(self.gamma) 
         mkdir(data_path, exist_ok=True) 
-        data_path = data_path + '/ACI2.npz'
-        np.savez_compressed(data_path, coverage=self.coverage, adaptErrSeq=self.adaptErrSeq, range_ave=self.range_func_est_ave, coverage_db=self.coverage_db, func_est=self.func_est_final, input=self.input, rangeA=self.rangeA, box=self.box)
+        data_path = data_path + '/ACI.npz'
+        np.savez_compressed(data_path, coverage=self.coverage, coverage_all=self.coverage_all, range_ave=self.range_func_est_ave, coverage_db=self.coverage_db, func_est=self.func_est_final, input=self.input, rangeA=self.rangeA, box = self.box)

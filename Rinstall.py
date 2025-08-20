@@ -3,6 +3,7 @@ from rpy2.robjects import numpy2ri
 import rpy2.robjects as r2
 import rpy2.robjects.numpy2ri as npr
 # Rのインストールを起動
+# これらはACIのプログラムに必要
 utils = rpackages.importr('utils')
 
 # 'kernlab'パッケージをインストール
